@@ -12,10 +12,12 @@ import { PROJECTS, type ProjectKey } from "../data/verticals";
 // active site's mobile version. Styles and the motion itself are in
 // styles/works-deck.css.
 //
-// Desktop (lg+, tall enough): the section is pinned while the page scrolls
-// through it, and the scroll position picks the front project. The deck
-// steps toward it one window at a time. Elsewhere it advances every 3s
-// (paused on hover, focus or touch) and can be swiped.
+// Screens tall enough (see PIN_QUERY): the section is pinned while the page
+// scrolls through a tall track, and the scroll position picks the front
+// project. The deck steps toward it one window at a time. On phones the
+// pinned view is compact: the heading scrolls by first, and the list gives
+// way to progress bars plus the active project. Elsewhere (short screens)
+// it advances every 3s (paused on hover, focus or touch) and can be swiped.
 //
 // The deck is driven imperatively (classes and --slot on the windows) so a
 // step never waits on a React render; React state only follows the front
@@ -26,8 +28,13 @@ const N = KEYS.length;
 const AUTO_MS = 3000; // auto mode: time per project
 const STEP_MS = 520; // fly-out duration (matches .wd-win.is-out)
 const PHONE_SWAP_MS = 380; // phone drop-away (matches .wd-phone.is-swap)
-const PIN_QUERY = "(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)";
+// Pinned on desktops at least 760px tall, and on phones/tablets at least
+// 600px tall (compact layout, see works-deck.css). Keep in sync with the CSS.
+const PIN_QUERY =
+  "(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference), " +
+  "(max-width: 1023.98px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
 
+const pad = (n: number) => String(n).padStart(2, "0");
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -52,6 +59,7 @@ export function DeployedSystems() {
   const reduce = useReducedMotion();
 
   const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null); // the tall scroll track while pinned
   const stageRef = useRef<HTMLDivElement>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
@@ -62,8 +70,8 @@ export function DeployedSystems() {
   const [active, setActive] = useState(0);
   const [shown, setShown] = useState(0); // project on the phone screen
 
-  // Pinned mode: progress through the tall section picks the project.
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  // Pinned mode: progress through the tall track picks the project.
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (p) => engine.current?.onScroll(p));
 
   // The deck unfolds from a flat stack as it comes into view. (Reduced
@@ -75,9 +83,10 @@ export function DeployedSystems() {
 
   useEffect(() => {
     const section = sectionRef.current;
+    const track = trackRef.current;
     const stage = stageRef.current;
     const cards = cardRefs.current;
-    if (!section || !stage || cards.some((c) => !c)) return;
+    if (!section || !track || !stage || cards.some((c) => !c)) return;
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mqPin = matchMedia(PIN_QUERY);
@@ -173,8 +182,8 @@ export function DeployedSystems() {
     const go = (i: number) => {
       if (i === cur) return;
       if (pin) {
-        const top = section.getBoundingClientRect().top + window.scrollY;
-        const span = section.offsetHeight - window.innerHeight;
+        const top = track.getBoundingClientRect().top + window.scrollY;
+        const span = track.offsetHeight - window.innerHeight;
         window.scrollTo({ top: top + (i / (N - 1)) * span + 1, behavior: reduced ? "auto" : "smooth" });
       } else step(i);
     };
@@ -227,7 +236,11 @@ export function DeployedSystems() {
       if (sx === null) return;
       const dx = e.clientX - sx;
       sx = null;
-      if (!pin && Math.abs(dx) > 40) step(cur + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40) {
+        const next = cur + (dx < 0 ? 1 : -1);
+        if (!pin) step(next);
+        else if (next >= 0 && next < N) go(next);
+      }
       if (e.pointerType !== "mouse") later(() => hold(false), 1500);
     };
     section.addEventListener("pointerenter", enterH);
@@ -313,6 +326,17 @@ export function DeployedSystems() {
 
   const current = PROJECTS[KEYS[active]];
 
+  const heading = (
+    <>
+      <div className="flex items-center gap-3 mb-4">
+        <div className="w-1.5 h-1.5 bg-primary" aria-hidden="true" />
+        <div className="font-mono text-xs tracking-[0.2em] text-primary uppercase">{t("eyebrow")}</div>
+      </div>
+      <h2 className="font-logo text-4xl md:text-5xl text-primary uppercase tracking-tighter">{t("title2")}</h2>
+      <p className="mt-4 max-w-xl text-neutral-400 leading-relaxed">{t("subtitle")}</p>
+    </>
+  );
+
   return (
     <section
       ref={sectionRef}
@@ -324,18 +348,49 @@ export function DeployedSystems() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[480px]"
         style={{ background: "radial-gradient(40% 60% at 15% 0%, rgba(92,156,255,0.12), transparent)" }}
       />
+      {/* Phones while pinned: the heading scrolls by before the pinned part */}
+      <div className="wd-head-out relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-2">{heading}</div>
+
+      <div ref={trackRef} className="wd-track">
       <div className="wd-pin">
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 py-24 md:py-32 lg:py-16 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:items-center">
+        <div className="wd-grid relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 py-24 md:py-32 lg:py-16 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:items-center">
           {/* Left: heading and the project list */}
           <div className="flex flex-col">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-1.5 h-1.5 bg-primary" aria-hidden="true" />
-              <div className="font-mono text-xs tracking-[0.2em] text-primary uppercase">{t("eyebrow")}</div>
-            </div>
-            <h2 className="font-logo text-4xl md:text-5xl text-primary uppercase tracking-tighter">{t("title2")}</h2>
-            <p className="mt-4 max-w-xl text-neutral-400 leading-relaxed">{t("subtitle")}</p>
+            <div className="wd-head-in">{heading}</div>
 
-            <div role="tablist" aria-label={t("eyebrow")} aria-orientation="vertical" className="mt-6 flex flex-col gap-1" onKeyDown={onTabKey}>
+            {/* Phones while pinned: progress bars and the active project only */}
+            <div className="wd-active">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex gap-1" role="group" aria-label={t("eyebrow")}>
+                  {KEYS.map((key, i) => (
+                    <button
+                      key={key}
+                      type="button"
+                      className="wd-dot"
+                      aria-label={PROJECTS[key].name}
+                      aria-current={i === active ? "true" : undefined}
+                      onClick={() => engine.current?.go(i)}
+                      style={vars({ "--c": PROJECTS[key].accent })}
+                    />
+                  ))}
+                </div>
+                <span className="font-mono text-[11px] text-neutral-500" aria-hidden="true">
+                  {pad(active + 1)} / {pad(N)}
+                </span>
+              </div>
+              <div key={active} className="wd-active-body" aria-live="polite">
+                <div className="mt-3 flex items-baseline justify-between gap-3">
+                  <span className="font-heading font-bold text-lg text-neutral-50">{current.name}</span>
+                  <span className="font-mono text-[11px] text-right" style={{ color: current.accent }}>
+                    {t(`h${current.msg}`)}
+                  </span>
+                </div>
+                <div className="mt-0.5 font-mono text-[11px] tracking-[0.08em] text-neutral-400">{t(`c${current.msg}`)}</div>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-400 line-clamp-2">{t(`m${current.desc ?? current.msg}`)}</p>
+              </div>
+            </div>
+
+            <div role="tablist" aria-label={t("eyebrow")} aria-orientation="vertical" className="wd-list mt-6 flex flex-col gap-1" onKeyDown={onTabKey}>
               {KEYS.map((key, i) => {
                 const p = PROJECTS[key];
                 const selected = i === active;
@@ -381,7 +436,7 @@ export function DeployedSystems() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t("visit")}: ${current.name}`}
-              className="group/link mt-6 inline-flex w-fit items-center gap-2 border-b pb-1 font-mono text-xs uppercase tracking-[0.12em] transition-colors"
+              className="wd-visit group/link mt-6 inline-flex w-fit items-center gap-2 border-b pb-1 font-mono text-xs uppercase tracking-[0.12em] transition-colors"
               style={{ color: current.accent, borderColor: `color-mix(in srgb, ${current.accent} 45%, transparent)` }}
             >
               {t("visit")}
@@ -475,6 +530,7 @@ export function DeployedSystems() {
             </motion.div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

@@ -5,22 +5,29 @@
    from that same spot. A phone in front of the active window shows the
    site's mobile version, slowly scrolling.
 
-   Desktop (lg+, tall enough screens): the section is several screens tall
-   and its content sticks to the viewport, so scrolling steps through the
-   projects. Elsewhere it advances by itself every few seconds (JS).
+   Tall enough screens: .wd-track is several screens tall and .wd-pin
+   sticks to the viewport inside it, so scrolling steps through the
+   projects. On phones the pinned view is compact (heading scrolls by
+   first; progress bars and the active project replace the list). Short
+   screens: it advances by itself every few seconds (JS). Keep the media
+   queries in sync with PIN_QUERY in DeployedSystems.tsx.
    --sp unfolds the deck as it comes into view; --px/--py/--gx are the
    pointer tilt and glare. */
 
-.wd-section {
-  position: relative;
-}
-
+.wd-section,
+.wd-track,
 .wd-pin {
   position: relative;
 }
 
+/* Only used by the compact phone layout */
+.wd-head-out,
+.wd-active {
+  display: none;
+}
+
 @media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-  .wd-section {
+  .wd-track {
     /* one screen, plus 80vh of scrolling per step */
     height: calc(100vh + (var(--wd-n, 4) - 1) * 80vh);
   }
@@ -46,6 +53,85 @@
     display: block !important;
   }
 }
+
+/* Phones and tablets, tall enough: compact pinned view. 100svh (the
+   smallest viewport) so the address bar showing or hiding never resizes
+   it; the top padding leaves room for the nav, which slides back in when
+   scrolling up. */
+@media (max-width: 1023.98px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .wd-track {
+    /* one screen, plus 55svh of scrolling per step */
+    height: calc(100svh + (var(--wd-n, 4) - 1) * 55svh);
+  }
+
+  .wd-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    box-sizing: border-box;
+    padding-top: 56px;
+    display: flex;
+    align-items: center;
+  }
+
+  .wd-grid {
+    padding-block: 8px 16px !important;
+    row-gap: 14px !important;
+  }
+
+  .wd-head-out,
+  .wd-active {
+    display: block;
+  }
+
+  .wd-head-in,
+  .wd-list {
+    display: none !important;
+  }
+
+  .wd-visit {
+    margin-top: 14px !important;
+  }
+
+  .wd-stage {
+    height: min(70vw, 44svh) !important;
+  }
+}
+
+/* Progress bars: one per project, tap to jump there */
+.wd-dot {
+  position: relative;
+  width: 28px;
+  height: 24px;
+}
+
+.wd-dot::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: rgba(112, 137, 192, 0.35);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.wd-dot[aria-current="true"]::before {
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+
+.wd-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+.wd-active-body {
+  animation: wd-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wd-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ---- Project list (tabs) ---- */
 .wd-tab {
