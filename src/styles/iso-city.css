@@ -1,0 +1,380 @@
+/* ---- Home hero: isometric city (components/effects/IsoCity.tsx) ---------
+   Eight businesses stand on two rows of lots either side of a street. The
+   blueprint lifts into 3D (--rx/--rz), a beam visits every lot in turn and
+   each building rises and lights up as it is reached; afterwards packets
+   arc from roof to roof. Timings arrive per element as --d (when the beam
+   arrives), --bd (when a packet lands), --f (comet length as a fraction of
+   its path) and --t (duration). Plain CSS so it plays from first paint;
+   IsoCity only adds the pointer tilt (--px/--pz). Desktop (lg+) only. */
+
+@property --rx { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+@property --rz { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+.iso-stage {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  right: max(0px, calc((100% - 1280px) / 2 - 40px));
+  width: 640px;
+  height: 560px;
+  display: none;
+  transform: translateY(-44%) scale(var(--iso-s, 1));
+  transform-origin: 100% 50%;
+  perspective: 2200px;
+  perspective-origin: 50% 30%;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .iso-stage { display: block; --iso-s: 0.64; }
+}
+@media (min-width: 1280px) {
+  .iso-stage { --iso-s: 0.84; }
+}
+@media (min-width: 1536px) {
+  /* full size, nudged right so the city clears the copy column */
+  .iso-stage { --iso-s: 1; right: max(0px, calc((100% - 1280px) / 2 - 120px)); }
+}
+
+.iso-city {
+  --px: 0deg;
+  --pz: 0deg;
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 500px;
+  height: 240px;
+  margin: -120px 0 0 -250px;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--rx) + var(--px))) rotateZ(calc(var(--rz) + var(--pz)));
+  animation: iso-in 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+}
+
+.iso-floor {
+  position: absolute;
+  inset: -100px -140px;
+  transform: translateZ(-1px);
+  background-image:
+    linear-gradient(to right, rgba(92, 156, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(92, 156, 255, 0.22) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 140px 100px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+
+.iso-street {
+  position: absolute;
+  left: -140px;
+  right: -140px;
+  top: 80px;
+  height: 80px;
+  transform: translateZ(-0.5px);
+  background: linear-gradient(to right, transparent, rgba(92, 156, 255, 0.07) 20%, rgba(92, 156, 255, 0.07) 80%, transparent);
+}
+
+.iso-plan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translateZ(0.5px);
+}
+
+.iso-plan path { fill: none; }
+
+.iso-trace {
+  stroke: url(#iso-trace);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: iso-draw var(--t) linear var(--d) both;
+}
+
+.iso-comet {
+  stroke: #5c9cff;
+  stroke-width: 2.5;
+  stroke-dasharray: var(--f) 2;
+  stroke-dashoffset: var(--f);
+  animation: iso-run var(--t) linear var(--d) both;
+}
+
+.iso-head {
+  stroke: #e6f0ff;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 6px #5c9cff) drop-shadow(0 0 14px #5c9cff);
+}
+
+/* Short connector in the building's colour, from the street to its door */
+.iso-spur {
+  stroke: var(--c);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: iso-draw 0.25s linear var(--d) both;
+}
+
+/* ---- Buildings: a footprint plus four walls and a roof that rise from it */
+.iso-bld {
+  position: absolute;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+  color: var(--c);
+  outline: none;
+}
+
+.iso-foot {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(112, 137, 192, 0.55);
+  animation: iso-fade-out 0.3s var(--d) both;
+}
+
+.iso-glow {
+  position: absolute;
+  inset: -30px;
+  transform: translateZ(0.2px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 45%, transparent), transparent);
+  opacity: 0;
+  animation: iso-glow 1.4s ease-out var(--d) both;
+}
+
+.iso-shadow {
+  position: absolute;
+  inset: 4px;
+  transform: translate3d(18px, -16px, 0.3px);
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(10px);
+  opacity: 0;
+  animation: iso-fade-in 0.8s var(--d) both;
+}
+
+.iso-face {
+  position: absolute;
+  transform-origin: 0 0;
+  backface-visibility: visible;
+  border: 1px solid var(--c);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, rgba(8, 13, 44, 0.86) 7px 12px),
+    repeating-linear-gradient(0deg, rgba(8, 13, 44, 0.86) 0 5px, transparent 5px 11px),
+    color-mix(in srgb, var(--c) 70%, #fff 10%);
+}
+
+/* Windows switch on floor by floor once the walls are up */
+.iso-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--c) 24%, #0b1236);
+  animation: iso-windows 1.2s steps(4) calc(var(--d) + 0.35s) both;
+}
+
+/* Brief flash when a packet lands on this building */
+.iso-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #fff;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  animation: iso-rx var(--iso-cyc) ease-out var(--bd, 99s) infinite;
+}
+
+.iso-fx {
+  left: 0;
+  width: 100%;
+  height: var(--H);
+  animation: iso-rise-x 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d) both;
+}
+
+.iso-fy {
+  top: 0;
+  width: var(--H);
+  height: 100%;
+  animation: iso-rise-y 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d) both;
+}
+
+.iso-f-back { top: 0; }
+.iso-f-front { top: 100%; filter: brightness(1.05); }
+.iso-f-left { left: 0; filter: brightness(0.7); }
+.iso-f-right { left: 100%; filter: brightness(0.85); }
+
+.iso-roof {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(112, 137, 192, 0.55);
+  color: #3d5181;
+  animation:
+    iso-roof-up 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) var(--d) both,
+    iso-roof-lit 0.4s var(--d) both;
+  transition: filter 0.25s;
+}
+
+.iso-roof svg {
+  width: 30px;
+  height: 30px;
+  transform: rotateZ(30deg);
+}
+
+.iso-bld:hover .iso-roof,
+.iso-bld:focus-visible .iso-roof {
+  filter: brightness(1.5);
+}
+
+.iso-bld:focus-visible .iso-roof {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Ring that pops off the roof as a packet lands */
+.iso-beacon {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--c);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 18px var(--c), inset 0 0 12px var(--c);
+  animation: iso-beacon var(--iso-cyc) ease-out var(--bd, 99s) infinite;
+}
+
+/* Name tag: floats above the roof (--tl) and is counter-rotated so it
+   always faces the viewer, whatever the tilt. */
+.iso-tag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: flat;
+  transform:
+    translateZ(calc(var(--H) + var(--tl, 14px)))
+    rotateZ(calc(-1 * (var(--rz) + var(--pz))))
+    rotateX(calc(-1 * (var(--rx) + var(--px))))
+    translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.iso-tag > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 4px 8px;
+  background: rgba(8, 13, 44, 0.9);
+  border: 1px solid var(--c);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.1;
+  color: #fff;
+  animation: iso-tag-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d) + 0.45s) both;
+  transition: background 0.25s;
+}
+
+.iso-tag > span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--c);
+  box-shadow: 0 0 6px var(--c);
+}
+
+.iso-tag > span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: var(--tl, 14px);
+  background: linear-gradient(var(--c), transparent);
+}
+
+.iso-bld:hover .iso-tag > span,
+.iso-bld:focus-visible .iso-tag > span {
+  background: color-mix(in srgb, var(--c) 30%, #080d2c);
+}
+
+/* Packets: a bright head plus three trailing copies, each flying the same
+   arc (keyframes iso-pk<n>, generated in IsoCity) a little later. */
+.iso-pk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 3px var(--c), 0 0 26px 8px var(--c);
+  opacity: 0;
+  pointer-events: none;
+  animation: var(--kf) var(--iso-cyc) linear var(--d) infinite;
+}
+
+.iso-pk.iso-t1 { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--c); box-shadow: 0 0 10px 3px var(--c); }
+.iso-pk.iso-t2 { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: var(--c); box-shadow: 0 0 8px 2px var(--c); }
+.iso-pk.iso-t3 { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: var(--c); box-shadow: 0 0 6px 1px var(--c); }
+
+.iso-route {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  margin: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #7089c0;
+  animation: iso-fade-in 0.6s var(--hc-p, 6s) both;
+}
+
+.iso-route b {
+  color: #5c9cff;
+  font-weight: 400;
+}
+
+/* Off screen: stop the repeating packets */
+.hc-host[data-offscreen] .iso-pk,
+.hc-host[data-offscreen] .iso-beacon,
+.hc-host[data-offscreen] .iso-face::before {
+  animation-play-state: paused;
+}
+
+@keyframes iso-in { from { --rx: 0deg; --rz: 0deg; } to { --rx: 58deg; --rz: -32deg; } }
+@keyframes iso-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes iso-run { to { stroke-dashoffset: -1; } }
+@keyframes iso-fade-out { to { opacity: 0; } }
+@keyframes iso-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes iso-glow { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0.55; } }
+@keyframes iso-rise-x { from { transform: rotateX(90deg) scaleY(0.01); opacity: 0; } 10% { opacity: 1; } to { transform: rotateX(90deg) scaleY(1); opacity: 1; } }
+@keyframes iso-rise-y { from { transform: rotateY(-90deg) scaleX(0.01); opacity: 0; } 10% { opacity: 1; } to { transform: rotateY(-90deg) scaleX(1); opacity: 1; } }
+@keyframes iso-roof-up { from { transform: translateZ(1px); } to { transform: translateZ(var(--H)); } }
+@keyframes iso-roof-lit { to { border-style: solid; border-color: var(--c); color: #fff; background: color-mix(in srgb, var(--c) 55%, #0b1236); } }
+@keyframes iso-windows { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes iso-tag-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes iso-beacon {
+  0% { opacity: 1; transform: translateZ(calc(var(--H) + 1px)) scale(1); }
+  7%, 100% { opacity: 0; transform: translateZ(calc(var(--H) + 1px)) scale(1.8); }
+}
+@keyframes iso-rx { 0% { opacity: 0.7; } 6%, 100% { opacity: 0; } }
+
+/* Reduced motion: the city is already standing and lit; no beam, no packets.
+   (The global backstop shortens durations; delays are cleared here.) */
+@media (prefers-reduced-motion: reduce) {
+  .iso-stage *,
+  .iso-stage *::before,
+  .iso-stage *::after {
+    animation-delay: 0s !important;
+  }
+
+  .iso-comet,
+  .iso-pk,
+  .iso-beacon,
+  .iso-face::before {
+    display: none;
+  }
+}

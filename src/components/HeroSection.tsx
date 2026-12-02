@@ -6,7 +6,8 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "../i18n/routing";
 import { priceParams } from "../data/pricing";
-import { HeroCircuit, HeroCircuitStrip } from "./effects/HeroCircuit";
+import { HeroCircuitStrip } from "./effects/HeroCircuit";
+import { IsoCity, ISO_PING } from "./effects/IsoCity";
 
 export const GridLight = () => {
   const [pathData, setPathData] = useState<{ d: string, w: number, h: number } | null>(null);
@@ -95,7 +96,7 @@ export function HeroSection() {
   const locale = useLocale();
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Pause the circuit's repeating pulse while the hero is off screen.
+  // Pause the city's packets and the strip's pulse while the hero is off screen.
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || !("IntersectionObserver" in window)) return;
@@ -121,14 +122,19 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="hc-host relative min-h-screen flex items-center overflow-hidden px-6 pt-32 pb-12 lucien-blueprint">
-      {/* Businesses switching on along the grid (lg+); phones get the strip below */}
-      <HeroCircuit />
+    <section
+      ref={sectionRef}
+      // --iso-ping: when the city's intro ends; the main CTA pings then (lg+)
+      style={{ ["--iso-ping" as string]: `${ISO_PING}s` }}
+      className="hc-host relative min-h-screen flex items-center overflow-hidden px-6 pt-32 pb-12 lucien-blueprint"
+    >
+      {/* Isometric city of businesses (lg+); phones get the strip below */}
+      <IsoCity />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full">
+      <div className="relative z-10 max-w-7xl mx-auto w-full pointer-events-none">
 
-        {/* Narrower at lg so the circuit fits beside the copy */}
-        <div className="max-w-3xl lg:max-w-2xl xl:max-w-3xl space-y-12">
+        {/* Narrower at lg so the city fits beside the copy */}
+        <div className="max-w-3xl lg:max-w-2xl 2xl:max-w-3xl space-y-12 pointer-events-auto">
           <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] font-bold tracking-tighter text-neutral-50 leading-[1.1] uppercase break-words sm:break-normal">
             <span className="hero-line"><span style={delay(0)}>{t("title1")}</span></span>
             <span className="hero-line"><span style={delay(0.08)}>{t("title2")}</span></span>
@@ -141,7 +147,7 @@ export function HeroSection() {
 
           <div
             style={delay(0.3)}
-            className="hero-fade font-mono text-sm md:text-base text-neutral-400 space-y-4 border-l-2 border-primary/50 pl-6 py-2 bg-background-deep/30 backdrop-blur-sm"
+            className="hero-fade font-mono text-sm md:text-base text-neutral-400 space-y-4 lg:max-w-[34rem] xl:max-w-none border-l-2 border-primary/50 pl-6 py-2 bg-background-deep/30 backdrop-blur-sm"
           >
             <div className="flex items-start tracking-wider">
               <span className="text-primary mr-3">{">"}</span>

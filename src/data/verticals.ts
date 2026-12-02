@@ -39,14 +39,28 @@ import type { PackageKey } from "./pricing";
 // Verticals.<key>.features.<feature key> entry per feature listed below.
 // A vertical only gets a page while `ready` is true — anything else 404s.
 
-export type ProjectKey = "kc" | "giga" | "travel";
+export type ProjectKey = "kc" | "giga" | "travel" | "pog" | "eventspace";
 
-// Real portfolio projects shown on matching industry pages. `msg` is the
-// project's number in the DeployedSystems messages (c1/h1/m1 …).
-export const PROJECTS: Record<ProjectKey, { name: string; image: string; url: string; accent: string; msg: number }> = {
-  kc: { name: "KC Legal", image: "/KC-legal.webp", url: "https://www.kclegal.ge/ka", accent: "#c9a45c", msg: 1 },
-  giga: { name: "Giga's Remonti", image: "/gigas-remonti.webp", url: "https://gigas-remonti.vercel.app/en", accent: "#f59e0b", msg: 2 },
-  travel: { name: "BBGeorgiaTravel", image: "/bbgeorgiatravel.webp", url: "https://bbgeorgiatravel.com/", accent: "#2dd4bf", msg: 3 },
+export type Project = {
+  name: string;
+  image: string; // desktop screenshot, 16:10
+  mobile: string; // mobile screenshot, 360px wide
+  mobileScroll: boolean; // false when the mobile shot is a single screen
+  url: string;
+  accent: string;
+  stack: string[];
+  msg: number; // number in the DeployedSystems messages (c1/h1 …)
+  desc?: number; // m<n> key when it differs from msg
+};
+
+// Real portfolio projects: the home page portfolio deck, and the matching
+// industry pages. Order here is the order in the deck.
+export const PROJECTS: Record<ProjectKey, Project> = {
+  kc: { name: "KC Legal", image: "/KC-legal.webp", mobile: "/mobile/kc.webp", mobileScroll: true, url: "https://www.kclegal.ge/ka", accent: "#c9a45c", stack: ["Next.js", "Tailwind v4"], msg: 1 },
+  travel: { name: "BBGeorgiaTravel", image: "/bbgeorgiatravel.webp", mobile: "/mobile/travel.webp", mobileScroll: true, url: "https://bbgeorgiatravel.com/", accent: "#2dd4bf", stack: ["Next.js", "MongoDB", "Cloudinary"], msg: 3 },
+  eventspace: { name: "EventSpace", image: "/eventspace.webp", mobile: "/mobile/eventspace.webp", mobileScroll: true, url: "https://www.eventspace.ge/ka", accent: "#c8a7ee", stack: ["Next.js", "Vercel"], msg: 5, desc: 6 },
+  giga: { name: "Giga's Remonti", image: "/gigas-remonti.webp", mobile: "/mobile/giga.webp", mobileScroll: true, url: "https://www.gigasremonti.ge/ge", accent: "#f59e0b", stack: ["Next.js", "Sanity.io"], msg: 2 },
+  pog: { name: "POG League", image: "/pog-football.webp", mobile: "/mobile/pog.webp", mobileScroll: false, url: "https://pog-football.vercel.app/", accent: "#22c55e", stack: ["Next.js 16", "Sanity.io", "NextAuth"], msg: 4, desc: 5 },
 };
 
 export type Vertical = {

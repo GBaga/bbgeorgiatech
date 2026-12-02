@@ -1,0 +1,459 @@
+/* ---- Home portfolio: 3D deck (components/DeployedSystems.tsx) ------------
+   The projects stand as browser windows one behind another (--slot 0 is the
+   front). Changing project: the front window flies out toward the viewer
+   (.is-out) and rejoins at the back; going back, the last window flies in
+   from that same spot. A phone in front of the active window shows the
+   site's mobile version, slowly scrolling.
+
+   Desktop (lg+, tall enough screens): the section is several screens tall
+   and its content sticks to the viewport, so scrolling steps through the
+   projects. Elsewhere it advances by itself every few seconds (JS).
+   --sp unfolds the deck as it comes into view; --px/--py/--gx are the
+   pointer tilt and glare. */
+
+.wd-section {
+  position: relative;
+}
+
+.wd-pin {
+  position: relative;
+}
+
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .wd-section {
+    /* one screen, plus 80vh of scrolling per step */
+    height: calc(100vh + (var(--wd-n, 4) - 1) * 80vh);
+  }
+
+  .wd-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .wd-tab-bar {
+    animation: none !important;
+  }
+
+  /* the whole list has to fit one screen */
+  .wd-tab {
+    padding-block: 10px;
+  }
+
+  .wd-scrollcue {
+    display: block !important;
+  }
+}
+
+/* ---- Project list (tabs) ---- */
+.wd-tab {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: center;
+  padding: 14px 18px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-left-color: rgba(112, 137, 192, 0.25);
+  background: transparent;
+  overflow: hidden;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.wd-tab:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.wd-tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.wd-tab[aria-selected="true"] {
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+  border-color: color-mix(in srgb, var(--c) 25%, transparent);
+}
+
+.wd-tab-sq {
+  width: 8px;
+  height: 8px;
+  background: var(--c);
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+
+.wd-tab[aria-selected="true"] .wd-tab-sq {
+  opacity: 1;
+}
+
+.wd-tab-hl {
+  grid-column: 3;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.wd-tab[aria-selected="true"] .wd-tab-hl {
+  opacity: 1;
+  transform: none;
+}
+
+/* Description: folds open under the selected project */
+.wd-tab-desc {
+  grid-column: 2 / 4;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wd-tab-desc > span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.wd-tab[aria-selected="true"] .wd-tab-desc {
+  grid-template-rows: 1fr;
+}
+
+/* Progress along the left edge: time to the next project (auto mode), or
+   scroll position within this project's step (pinned; set from JS). */
+.wd-tab-bar {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--c);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.wd-tab[aria-selected="true"] .wd-tab-bar {
+  animation: wd-progress var(--wd-dur, 3s) linear both;
+}
+
+.wd-hold .wd-tab-bar {
+  animation-play-state: paused !important;
+}
+
+/* ---- Deck ---- */
+.wd-stage {
+  position: relative;
+  height: clamp(260px, 70vw, 440px);
+  perspective: 1700px;
+  perspective-origin: 40% 30%;
+  touch-action: pan-y;
+}
+
+/* Desktop: the stage runs out past the container to near the viewport's
+   right edge (the back windows fade off it), with a closer perspective. */
+@media (min-width: 1024px) {
+  .wd-stage {
+    height: 600px;
+    margin-right: min(0px, calc((72rem - 100vw) / 2));
+    perspective: 1500px;
+    perspective-origin: 30% 25%;
+  }
+}
+
+/* --tx0/--ty0: the flat stack before it unfolds; --tx1/--ty1: the resting
+   angle. --sp (0 → 1, eased) moves between them as the deck scrolls in. */
+.wd-deck {
+  --px: 0deg;
+  --py: 0deg;
+  --tx0: 40deg;
+  --ty0: -34deg;
+  --tx1: 8deg;
+  --ty1: -18deg;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(var(--tx0) + (var(--tx1) - var(--tx0)) * var(--sp, 1) + var(--px)))
+    rotateY(calc(var(--ty0) + (var(--ty1) - var(--ty0)) * var(--sp, 1) + var(--py)));
+}
+
+@media (min-width: 1024px) {
+  .wd-deck {
+    --tx1: 11deg;
+    --ty1: -24deg;
+  }
+}
+
+.wd-floor {
+  position: absolute;
+  left: 6%;
+  right: 18%;
+  bottom: 6%;
+  height: 60px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent);
+  filter: blur(8px);
+}
+
+@media (min-width: 1024px) {
+  .wd-floor {
+    left: 0;
+    right: 10%;
+    bottom: 3%;
+    height: 90px;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.8), transparent);
+    filter: blur(12px);
+  }
+}
+
+/* --dx/--dy/--dz: how far each window sits behind the one in front */
+.wd-win {
+  --dx: 40px;
+  --dy: -44px;
+  --dz: -150px;
+  --kk: calc(var(--slot) * var(--sp, 1));
+  position: absolute;
+  left: 2%;
+  top: 22%;
+  width: 80%;
+  margin: 0;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #080d2c;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+  transform: translate3d(calc(var(--kk) * var(--dx)), calc(var(--kk) * var(--dy)), calc(var(--kk) * var(--dz)));
+  opacity: calc(1 - var(--slot) * 0.22);
+  filter: brightness(calc(1 - var(--slot) * 0.2)) saturate(calc(1 - var(--slot) * 0.25));
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s, filter 0.95s;
+  z-index: calc(10 - var(--slot));
+}
+
+@media (min-width: 1024px) {
+  .wd-win {
+    --dx: 54px;
+    --dy: -48px;
+    --dz: -200px;
+    left: 0;
+    top: 20%;
+    width: min(660px, 80%);
+    box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.9);
+  }
+}
+
+.wd-win[data-front] {
+  cursor: default;
+}
+
+.wd-win.is-out {
+  transform: translate3d(-90px, 70px, 260px) rotateY(14deg) rotateX(-6deg);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.55, 0, 1, 0.45), opacity 0.45s;
+}
+
+.wd-win.is-snap {
+  transition: none;
+}
+
+.wd-win-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 30px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d1336;
+}
+
+.wd-win-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.wd-win-dots i {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.wd-win-dots i:last-child {
+  background: var(--c);
+}
+
+.wd-win-url {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #7089c0;
+}
+
+.wd-win-url span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wd-shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.wd-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) var(--gx, 45%), transparent calc(var(--gx, 45%) + 18%));
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.wd-edge {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--c);
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+.wd-win[data-front] .wd-glare {
+  opacity: 1;
+}
+
+.wd-win[data-front] .wd-edge {
+  opacity: 0.6;
+}
+
+/* ---- Phone: floats in front of the active window's lower-right corner.
+   On a project change it drops away (.is-swap) and comes back up with the
+   new screen. Its screen scrolls the mobile shot (container query units,
+   so the travel is exactly the shot's height minus the screen's). */
+/* --lift: how far the phone floats in front of the window; --turn: its angle */
+.wd-phone {
+  --lift: 110px;
+  --turn: -6deg;
+  position: absolute;
+  z-index: 20;
+  left: calc(82% - 62px);
+  top: calc(22% + 34px);
+  width: clamp(64px, 21%, 120px);
+  aspect-ratio: 9 / 19;
+  pointer-events: none;
+  transform: translate3d(0, 0, calc(var(--lift) * var(--sp, 1))) rotateY(var(--turn));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s;
+}
+
+@media (min-width: 1024px) {
+  .wd-phone {
+    --lift: 150px;
+    --turn: -4deg;
+    left: calc(min(660px, 80%) - 104px);
+    top: calc(20% + 84px);
+    width: clamp(90px, 22%, 164px);
+  }
+}
+
+.wd-phone.is-swap {
+  transform: translate3d(0, 70px, calc(var(--lift) * var(--sp, 1))) rotateY(var(--turn));
+  opacity: 0;
+  transition-duration: 0.35s;
+  transition-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+.wd-phone-body {
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, #2a3560, #0b1030 40%, #0b1030 70%, #1e2850);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 24px -6px var(--c);
+  transition: box-shadow 0.5s;
+}
+
+.wd-phone-scr {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #000;
+  container-type: size;
+}
+
+.wd-phone-scr img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.wd-phone-scr img.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.wd-phone-scr img.is-on.is-scroll {
+  animation: wd-phone-scroll 18s ease-in-out 0.8s infinite;
+}
+
+.wd-phone-notch {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  left: 50%;
+  width: 30%;
+  height: 5px;
+  margin-left: -15%;
+  border-radius: 6px;
+  background: #05081c;
+}
+
+.wd-phone-gl {
+  position: absolute;
+  inset: 3px;
+  border-radius: 11px;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.12), transparent 35%);
+}
+
+@media (min-width: 1024px) {
+  .wd-phone-body { padding: 5px; border-radius: 22px; }
+  .wd-phone-scr { border-radius: 17px; }
+  .wd-phone-gl { inset: 5px; border-radius: 17px; }
+  .wd-phone-notch { top: 9px; height: 7px; }
+}
+
+@keyframes wd-progress { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes wd-phone-scroll {
+  0%, 8% { transform: translateY(0); }
+  46%, 54% { transform: translateY(calc(-100% + 100cqh)); }
+  92%, 100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-phone-scr img.is-on.is-scroll {
+    animation: none;
+  }
+
+  /* Deck already unfolded (beats the inline value from Framer Motion) */
+  .wd-deck {
+    --sp: 1 !important;
+  }
+}
