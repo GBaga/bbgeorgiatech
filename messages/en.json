@@ -261,13 +261,14 @@
   "DeployedSystems": {
     "title2": "Portfolio",
     "m1": "From first conversation to live site in just 2 weeks: a fast, clear site for a law firm, built to make requesting a consultation easy.",
-    "m2": "A three-language site for a renovation company working in Tbilisi, Batumi and Akhmeta. The team publishes new projects and services themselves, without code.",
+    "m2": "A three-language site for a renovation company working in Tbilisi, Rustavi and Telavi. The team publishes new projects and services themselves, without code.",
     "m3": "Live booking engine, Cloudinary image delivery, and multi-currency listings — all under 1.5s on mobile. The back-office panel lets owners create invoices, manage bookings, and run daily operations entirely from a phone.",
     "m5": "A platform that runs a private corporate league's football and basketball championships: live standings, match calendar, top scorers and playoffs, updated by the organizers themselves.",
     "eyebrow": "Selected work",
     "subtitle": "Real businesses, live sites — built to bring in calls, bookings and clients.",
     "projectsLabel": "projects",
     "visit": "Visit site",
+    "scrollHint": "Scroll to flip through the projects",
     "paused": "On hold",
     "c1": "Law firm",
     "c2": "Renovation company",
@@ -276,7 +277,10 @@
     "h1": "Live in 2 weeks",
     "h2": "3 languages, 3 cities",
     "h3": "Under 1.5s on mobile",
-    "h4": "2 championships, one platform"
+    "h4": "2 championships, one platform",
+    "c5": "Corporate events agency",
+    "h5": "3 languages, an events calendar",
+    "m6": "A three-language site for a corporate events organiser in Tbilisi: a service catalogue, a blog and a calendar of Georgia's festivals and business events. The quote request form puts clients straight in touch with the team."
   },
   "ContactProtocol": {
     "title1": "Tell Us What",

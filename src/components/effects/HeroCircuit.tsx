@@ -3,26 +3,12 @@ import { useTranslations } from "next-intl";
 import { Link } from "../../i18n/routing";
 import { VERTICALS, type Vertical } from "../../data/verticals";
 
-// Home hero visual: a beam runs along the 60px blueprint grid and "switches
-// on" eight businesses, one per industry page. Everything is laid out at
-// render time and animated with plain CSS (see .hc-* in globals.css), so it
-// starts on first paint and needs no JavaScript. Each tile links to its
-// /for/[slug] page.
-//
-// Desktop: two columns of tiles with the beam zigzagging down the channel
-// between them. Tiles are 1 / 2 / 3 grid cells wide at lg / xl / 2xl; one
-// scene per width is rendered and CSS shows the one that fits.
-// Phones: a 4 x 2 strip under the CTAs (HeroCircuitStrip).
-
-const G = 60; // must match .lucien-blueprint background-size
-const LEAD = 1800; // px the beam travels in from the left before the circuit
-const EXIT = 900; // px it runs on to the right after the last tile
-const T0 = 0.8; // s: beam starts
-const LEAD_DUR = 0.9;
-const TC = T0 + LEAD_DUR; // s: beam reaches the first tile
-const RUN = 3; // s: first tile to last tile
-// The closing pulse fires at --hc-p in globals.css (TC + RUN + 0.7).
-const AMBIENT_AT = TC + RUN + 3.2;
+// Home hero, phones and tablets (below lg): a 4 x 2 strip of the eight
+// businesses under the CTAs. A beam runs along the top row and back along
+// the gap between the rows, switching each tile on as it passes. Plain CSS
+// (see .hc-* in globals.css); HeroSection sets data-run on the strip once it
+// scrolls into view. Each tile links to its /for/[slug] page.
+// Desktop gets the isometric city instead (IsoCity.tsx).
 
 type P = readonly [number, number];
 
@@ -34,36 +20,15 @@ const toPath = (pts: readonly P[]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${
 const dist = (pts: readonly P[]) =>
   pts.reduce((sum, p, i) => (i ? sum + Math.abs(p[0] - pts[i - 1][0]) + Math.abs(p[1] - pts[i - 1][1]) : 0), 0);
 
-// The route for tiles `tw` cells wide, and the index of the point where the
-// beam touches each tile (left column, right column, left, right …).
-function circuit(tw: number) {
-  const X1 = tw * G;
-  const X2 = (tw + 1) * G;
-  const pts: P[] = [[0, G], [X2, G]];
-  const hits = [0, 1];
-  for (let i = 0; i < 4; i++) {
-    pts.push([X2, (2 * i + 2) * G]);
-    if (i < 3) {
-      pts.push([X1, (2 * i + 2) * G]);
-      hits.push(pts.length - 1);
-      pts.push([X1, (2 * i + 3) * G]);
-      pts.push([X2, (2 * i + 3) * G]);
-      hits.push(pts.length - 1);
-    }
-  }
-  pts.push([X2 + EXIT, 8 * G]);
-  return { pts, hits };
-}
-
 // One stretch of beam: a trace that stays behind plus a comet (tail + head).
-function Beam({ points, start, dur, fade }: { points: readonly P[]; start: number; dur: number; fade?: boolean }) {
+function Beam({ points, start, dur }: { points: readonly P[]; start: number; dur: number }) {
   const L = dist(points);
   const d = toPath(points);
   const tail = Math.min(0.5, 110 / L);
   const head = Math.min(0.2, 16 / L);
   return (
     <>
-      <path d={d} pathLength={1} className={fade ? "hc-trace hc-trace-fade" : "hc-trace"} style={vars({ "--d": `${r(start)}s`, "--t": `${r(dur)}s` })} />
+      <path d={d} pathLength={1} className="hc-trace" style={vars({ "--d": `${r(start)}s`, "--t": `${r(dur)}s` })} />
       <path d={d} pathLength={1} className="hc-comet" style={vars({ "--f": r(tail), "--d": `${r(start)}s`, "--t": `${r(dur * (1 + tail))}s` })} />
       <path d={d} pathLength={1} className="hc-comet hc-head" style={vars({ "--f": r(head), "--d": `${r(start)}s`, "--t": `${r(dur * (1 + head))}s` })} />
     </>
@@ -81,86 +46,8 @@ function useLabels() {
   return (v: Vertical) => ({ short: t(`sectors.${v.key}`), full: tv(`${v.key}.name`) });
 }
 
-function Scene({ tw }: { tw: 1 | 2 | 3 }) {
-  const t = useTranslations("Hero");
-  const labels = useLabels();
-  const { pts, hits } = circuit(tw);
-  const lead: P[] = [[-LEAD, G], [0, G]];
-  const lastHit = dist(pts.slice(0, hits[hits.length - 1] + 1));
-  const total = dist(pts);
-  const circDur = (RUN * total) / lastHit;
-  const w = tw * G;
-
-  return (
-    <div className={`hc-scene hc-w${tw}`}>
-      <svg className="hc-wires" width={(2 * tw + 1) * G + 1} height={8 * G + 1} aria-hidden="true">
-        <Beam points={lead} start={T0} dur={LEAD_DUR} fade />
-        <Beam points={pts} start={TC} dur={circDur} />
-        <Ambient points={[lead[0], ...pts]} start={AMBIENT_AT} />
-        {TILES.map((v, n) => {
-          const [x, y] = pts[hits[n]];
-          const d = TC + (RUN * dist(pts.slice(0, hits[n] + 1))) / lastHit;
-          return <rect key={v.slug} className="hc-pin" x={x - 2} y={y - 2} width={5} height={5} fill={v.accent} style={vars({ "--d": `${r(d)}s` })} />;
-        })}
-      </svg>
-
-      {TILES.map((v, n) => {
-        const right = n % 2;
-        const d = TC + (RUN * dist(pts.slice(0, hits[n] + 1))) / lastHit;
-        const { short, full } = labels(v);
-        return (
-          <Link
-            key={v.slug}
-            href={`/for/${v.slug}`}
-            aria-label={full}
-            title={full}
-            className="hc-tile"
-            style={{
-              left: right ? (tw + 1) * G : 0,
-              top: (2 * (n >> 1) + right) * G,
-              width: w + 1,
-              height: G + 1,
-              ...vars({ "--w": `${w}px`, "--c": v.accent, "--d": `${r(d)}s`, "--a": `${r(0.5 + n * 0.05)}s` }),
-            }}
-          >
-            <svg className="hc-frame" aria-hidden="true">
-              <rect className="hc-off" x={0.5} y={0.5} width={w} height={G} />
-              <rect className="hc-on" pathLength={1} x={0.5} y={0.5} width={w} height={G} />
-            </svg>
-            <span className="hc-wash" />
-            <span className="hc-scan" />
-            <v.icon className="hc-ico" strokeWidth={1.6} aria-hidden="true" />
-            <span className="hc-meta" aria-hidden="true">
-              <b>{short}</b>
-              <span className="hc-st">
-                <i className="hc-st-off">offline</i>
-                <i className="hc-st-on">online</i>
-              </span>
-            </span>
-          </Link>
-        );
-      })}
-
-      <p className="hc-hint" style={{ top: 8 * G + 16 }}>
-        <span aria-hidden="true">› </span>
-        {t("circuitHint")}
-      </p>
-    </div>
-  );
-}
-
-export function HeroCircuit() {
-  return (
-    <>
-      <Scene tw={1} />
-      <Scene tw={2} />
-      <Scene tw={3} />
-    </>
-  );
-}
-
-// Phone version. The SVG is stretched to the strip's width (viewBox 400 wide,
-// height in real pixels), so the timings below are in viewBox units.
+// The SVG is stretched to the strip's width (viewBox 400 wide, height in real
+// pixels), so the timings below are in viewBox units.
 const STRIP_T0 = 0.9;
 const STRIP_DUR = 2.6;
 const STRIP_H = 137; // 1px top + two 64px rows + 8px gap

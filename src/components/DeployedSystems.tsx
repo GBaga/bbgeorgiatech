@@ -1,259 +1,479 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowUpRight, ArrowDown, Lock } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { PROJECTS, type ProjectKey } from "../data/verticals";
 
-type Project = {
-  key: string;
-  name: string;
-  category: string;
-  headline: string;
-  description: string;
-  stack: string[];
-  url?: string;
-  image: string;
-  accent: string;
-};
+// Home portfolio: the project list on the left, and on the right a 3D deck
+// of browser windows (one per project) with a phone in front showing the
+// active site's mobile version. Styles and the motion itself are in
+// styles/works-deck.css.
+//
+// Desktop (lg+, tall enough): the section is pinned while the page scrolls
+// through it, and the scroll position picks the front project. The deck
+// steps toward it one window at a time. Elsewhere it advances every 3s
+// (paused on hover, focus or touch) and can be swiped.
+//
+// The deck is driven imperatively (classes and --slot on the windows) so a
+// step never waits on a React render; React state only follows the front
+// project for the list, the link and the phone.
 
-function hostOf(url?: string) {
-  if (!url) return null;
+const KEYS = Object.keys(PROJECTS) as ProjectKey[];
+const N = KEYS.length;
+const AUTO_MS = 3000; // auto mode: time per project
+const STEP_MS = 520; // fly-out duration (matches .wd-win.is-out)
+const PHONE_SWAP_MS = 380; // phone drop-away (matches .wd-phone.is-swap)
+const PIN_QUERY = "(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)";
+
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const vars = (v: Record<string, string | number>) => v as CSSProperties;
+
+function hostOf(url: string) {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {
-    return null;
+    return url;
   }
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-function BrowserFrame({ project, priority }: { project: Project; priority?: boolean }) {
-  const host = hostOf(project.url);
-  return (
-    <div className="relative border border-white/10 bg-background-deep shadow-2xl shadow-black/50 overflow-hidden">
-      <div className="flex items-center gap-3 px-4 h-8 border-b border-white/10 bg-white/[0.03]">
-        <div className="flex gap-1.5" aria-hidden="true">
-          <span className="w-2 h-2 bg-white/20" />
-          <span className="w-2 h-2 bg-white/20" />
-          <span className="w-2 h-2" style={{ backgroundColor: project.accent }} />
-        </div>
-        <div className="flex-1 min-w-0 flex items-center justify-center">
-          <div className="flex items-center gap-1.5 max-w-full px-3 py-0.5 border border-white/10 font-mono text-[11px] text-neutral-400">
-            <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
-            <span className="truncate">{host ?? "internal.api"}</span>
-          </div>
-        </div>
-        <div className="w-[42px]" aria-hidden="true" />
-      </div>
-      <div className="relative aspect-[16/10] bg-white/5">
-        <Image
-          src={project.image}
-          alt={`${project.name} website preview`}
-          fill
-          sizes="(min-width: 1024px) 560px, 90vw"
-          priority={priority}
-          className="object-cover object-top"
-        />
-      </div>
-    </div>
-  );
-}
-
-function StackCard({
-  project,
-  index,
-  total,
-  progress,
-  visitLabel,
-  pausedLabel,
-}: {
-  project: Project;
-  index: number;
-  total: number;
-  progress: MotionValue<number>;
-  visitLabel: string;
-  pausedLabel: string;
-}) {
-  const reduceMotion = useReducedMotion();
-  // Once the next card starts sliding over this one, shrink and dim it a bit
-  // so the pile reads as a deck. Cards further back end up smaller.
-  const depth = total - 1 - index;
-  const range = [index / total, 1];
-  const scale = useTransform(progress, range, [1, 1 - depth * 0.04]);
-  const dim = useTransform(progress, range, [0, Math.min(depth * 0.15, 0.45)]);
-
-  return (
-    <div
-      className="sticky top-[calc(5.5rem_+_var(--i)*0.75rem)] md:top-[calc(7rem_+_var(--i)*1.25rem)] [&:not(:last-child)]:mb-[12vh]"
-      style={{ ["--i" as string]: index }}
-    >
-      <motion.article
-        style={reduceMotion ? undefined : { scale }}
-        className="relative origin-top overflow-hidden border border-white/10 bg-gradient-to-b from-surface-bright to-surface p-5 sm:p-8 lg:p-10 shadow-[0_-12px_40px_-12px_rgba(0,0,0,0.6)]"
-      >
-        {/* Accent light in the corner */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-1/3 -right-1/4 h-[120%] w-[80%] opacity-20 blur-3xl"
-          style={{ background: `radial-gradient(closest-side, ${project.accent}, transparent)` }}
-        />
-        {/* Accent bar on the left edge, same motif as the services list */}
-        <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: project.accent }} />
-
-        <div className="relative grid gap-6 lg:gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-          <div className="order-2 lg:order-1 flex flex-col">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 shrink-0 flex items-center justify-center border border-white/10 bg-background-deep" aria-hidden="true">
-                <div className="w-1.5 h-1.5" style={{ backgroundColor: project.accent }} />
-              </div>
-              <span className="font-mono text-sm text-primary">{pad(index + 1)}</span>
-              <div className="h-px flex-1 bg-white/10" aria-hidden="true" />
-              {!project.url && (
-                <span className="border border-white/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
-                  {pausedLabel}
-                </span>
-              )}
-            </div>
-
-            <div className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">{project.category}</div>
-            <h3 className="mt-2 font-logo text-2xl md:text-3xl uppercase tracking-tighter text-neutral-50">{project.name}</h3>
-            <div className="mt-3 font-heading text-lg md:text-xl font-semibold" style={{ color: project.accent }}>
-              {project.headline}
-            </div>
-            <p className="mt-4 text-sm md:text-base text-neutral-400 leading-relaxed line-clamp-3 md:line-clamp-none">
-              {project.description}
-            </p>
-
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {project.stack.map((s) => (
-                <li key={s} className="border border-white/10 bg-background-deep/60 px-2.5 py-1 font-mono text-[11px] text-neutral-400">
-                  {s}
-                </li>
-              ))}
-            </ul>
-
-            {project.url && (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${visitLabel}: ${project.name}`}
-                className="group/link mt-7 inline-flex w-fit items-center gap-2 border-2 border-primary/50 px-5 py-2.5 font-mono text-sm uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-white"
-              >
-                {visitLabel}
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-              </a>
-            )}
-          </div>
-
-          <div className="order-1 lg:order-2">
-            <BrowserFrame project={project} priority={index === 0} />
-          </div>
-        </div>
-
-        {/* Darkens the card as it sinks into the stack */}
-        {!reduceMotion && depth > 0 && (
-          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#050820]" style={{ opacity: dim }} />
-        )}
-      </motion.article>
-    </div>
-  );
-}
+type Engine = {
+  step: (i: number) => void;
+  go: (i: number) => void;
+  onScroll: (p: number) => void;
+  hold: (on: boolean) => void;
+};
 
 export function DeployedSystems() {
   const t = useTranslations("DeployedSystems");
-  const stackRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: stackRef, offset: ["start start", "end end"] });
+  const reduce = useReducedMotion();
 
-  const projects: Project[] = [
-    {
-      key: "kc",
-      name: "KC Legal",
-      category: t("c1"),
-      headline: t("h1"),
-      description: t("m1"),
-      stack: ["Next.js", "Tailwind v4"],
-      url: "https://www.kclegal.ge/ka",
-      image: "/KC-legal.webp",
-      accent: "#c9a45c",
-    },
-    {
-      key: "giga",
-      name: "Giga's Remonti",
-      category: t("c2"),
-      headline: t("h2"),
-      description: t("m2"),
-      stack: ["Next.js", "Sanity.io"],
-      url: "https://gigas-remonti.vercel.app/en",
-      image: "/gigas-remonti.webp",
-      accent: "#f59e0b",
-    },
-    {
-      key: "travel",
-      name: "BBGeorgiaTravel",
-      category: t("c3"),
-      headline: t("h3"),
-      description: t("m3"),
-      stack: ["Next.js", "MongoDB", "Cloudinary"],
-      url: "https://bbgeorgiatravel.com/",
-      image: "/bbgeorgiatravel.webp",
-      accent: "#2dd4bf",
-    },
-    {
-      key: "pog",
-      name: "POG League",
-      category: t("c4"),
-      headline: t("h4"),
-      description: t("m5"),
-      stack: ["Next.js 16", "Sanity.io", "NextAuth"],
-      url: "https://pog-football.vercel.app/",
-      image: "/pog-football.webp",
-      accent: "#22c55e",
-    },
-  ];
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const deckRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const engine = useRef<Engine | null>(null);
+
+  const [active, setActive] = useState(0);
+  const [shown, setShown] = useState(0); // project on the phone screen
+
+  // Pinned mode: progress through the tall section picks the project.
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (p) => engine.current?.onScroll(p));
+
+  // The deck unfolds from a flat stack as it comes into view. (Reduced
+  // motion pins these to the unfolded values in CSS, so the server and
+  // client render the same thing.)
+  const { scrollYProgress: enter } = useScroll({ target: stageRef, offset: ["start end", "start 0.25"] });
+  // The angles themselves are in CSS (.wd-deck --tx0/--tx1 …).
+  const sp = useTransform(enter, (p) => 1 - Math.pow(1 - p, 3));
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    const cards = cardRefs.current;
+    if (!section || !stage || cards.some((c) => !c)) return;
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mqPin = matchMedia(PIN_QUERY);
+    let pin = mqPin.matches;
+    let cur = 0;
+    let want = 0;
+    let busy = false;
+    let held = false;
+    let inView = false;
+    let timer = 0;
+    const timeouts = new Set<number>();
+    const later = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(() => {
+        timeouts.delete(id);
+        fn();
+      }, ms);
+      timeouts.add(id);
+    };
+
+    const place = (c: HTMLElement, slot: number) => {
+      c.style.setProperty("--slot", String(slot));
+      c.toggleAttribute("data-front", slot === 0);
+    };
+    const deal = () => cards.forEach((c, i) => place(c!, mod(i - cur, N)));
+
+    const schedule = () => {
+      clearTimeout(timer);
+      if (!pin && !reduced && !held && inView) timer = window.setTimeout(() => step(cur + 1), AUTO_MS);
+    };
+
+    const settle = () => {
+      busy = false;
+      if (pin && want !== cur) step(cur + Math.sign(want - cur));
+      else schedule();
+    };
+
+    // One step forward: the front window flies out toward the viewer, then
+    // rejoins at the back. One step back: the back window flies in from that
+    // spot. Anything else just re-deals the deck.
+    function step(target: number) {
+      const i = mod(target, N);
+      if (busy || i === cur) return;
+      const d = mod(i - cur, N);
+      if (reduced || (d !== 1 && d !== N - 1)) {
+        cur = i;
+        deal();
+        setActive(i);
+        schedule();
+        return;
+      }
+      busy = true;
+      if (d === 1) {
+        const out = cards[cur]!;
+        out.classList.add("is-out");
+        cur = i;
+        cards.forEach((c, j) => c !== out && place(c!, mod(j - cur, N)));
+        setActive(i);
+        later(() => {
+          out.classList.add("is-snap");
+          out.classList.remove("is-out");
+          place(out, N - 1);
+          void out.offsetWidth;
+          out.classList.remove("is-snap");
+          settle();
+        }, STEP_MS);
+      } else {
+        const back = cards[i]!;
+        back.classList.add("is-snap", "is-out");
+        void back.offsetWidth;
+        back.classList.remove("is-snap", "is-out");
+        cur = i;
+        deal();
+        setActive(i);
+        later(settle, STEP_MS);
+      }
+    }
+
+    const bars = (raw: number) =>
+      barRefs.current.forEach((b, i) => {
+        if (b) b.style.transform = i === cur ? `scaleY(${clamp01(raw - cur + 0.5).toFixed(3)})` : "scaleY(0)";
+      });
+
+    const onScroll = (p: number) => {
+      if (!pin) return;
+      const raw = p * (N - 1);
+      want = Math.round(raw);
+      if (!busy && want !== cur) step(cur + Math.sign(want - cur));
+      bars(raw);
+    };
+
+    // A tab or a back window was chosen. Pinned: scroll to that project's
+    // spot (the scroll handler then steps the deck). Otherwise step there.
+    const go = (i: number) => {
+      if (i === cur) return;
+      if (pin) {
+        const top = section.getBoundingClientRect().top + window.scrollY;
+        const span = section.offsetHeight - window.innerHeight;
+        window.scrollTo({ top: top + (i / (N - 1)) * span + 1, behavior: reduced ? "auto" : "smooth" });
+      } else step(i);
+    };
+
+    const hold = (on: boolean) => {
+      held = on;
+      section.classList.toggle("wd-hold", on);
+      schedule();
+    };
+
+    const onMode = () => {
+      pin = mqPin.matches;
+      barRefs.current.forEach((b) => b && (b.style.transform = ""));
+      if (pin) {
+        // Landing mid-section (reload, anchor): jump straight to its project.
+        const raw = scrollYProgress.get() * (N - 1);
+        want = Math.round(raw);
+        if (want !== cur) {
+          cur = want;
+          deal();
+          setActive(cur);
+        }
+        bars(raw);
+      }
+      schedule();
+    };
+
+    engine.current = { step, go, onScroll, hold };
+    mqPin.addEventListener("change", onMode);
+    onMode();
+
+    // Auto mode only runs while the section is on screen.
+    const io = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      schedule();
+    });
+    io.observe(section);
+
+    // Mouse: hovering pauses. Touch: a tap pauses briefly; a swipe steps.
+    const enterH = (e: PointerEvent) => e.pointerType === "mouse" && hold(true);
+    const leaveH = (e: PointerEvent) => e.pointerType === "mouse" && hold(false);
+    const focusIn = () => hold(true);
+    const focusOut = (e: FocusEvent) => !section.contains(e.relatedTarget as Node) && hold(false);
+    let sx: number | null = null;
+    const down = (e: PointerEvent) => {
+      sx = e.clientX;
+      if (e.pointerType !== "mouse") hold(true);
+    };
+    const up = (e: PointerEvent) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx;
+      sx = null;
+      if (!pin && Math.abs(dx) > 40) step(cur + (dx < 0 ? 1 : -1));
+      if (e.pointerType !== "mouse") later(() => hold(false), 1500);
+    };
+    section.addEventListener("pointerenter", enterH);
+    section.addEventListener("pointerleave", leaveH);
+    section.addEventListener("focusin", focusIn);
+    section.addEventListener("focusout", focusOut);
+    stage.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+
+    return () => {
+      engine.current = null;
+      mqPin.removeEventListener("change", onMode);
+      io.disconnect();
+      clearTimeout(timer);
+      timeouts.forEach(clearTimeout);
+      section.removeEventListener("pointerenter", enterH);
+      section.removeEventListener("pointerleave", leaveH);
+      section.removeEventListener("focusin", focusIn);
+      section.removeEventListener("focusout", focusOut);
+      stage.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+    };
+  }, [scrollYProgress]);
+
+  // Pointer tilt and glare on the deck (mouse only), eased per frame while moving.
+  useEffect(() => {
+    const stage = stageRef.current;
+    const deck = deckRef.current;
+    if (!stage || !deck) return;
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const s = { x: 0, y: 0, tx: 0, ty: 0, gx: 45 };
+    let raf = 0;
+    const tick = () => {
+      s.x += (s.tx - s.x) * 0.08;
+      s.y += (s.ty - s.y) * 0.08;
+      deck.style.setProperty("--px", `${s.x.toFixed(2)}deg`);
+      deck.style.setProperty("--py", `${s.y.toFixed(2)}deg`);
+      deck.style.setProperty("--gx", `${s.gx.toFixed(1)}%`);
+      raf = Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) > 0.02 ? requestAnimationFrame(tick) : 0;
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const move = (e: PointerEvent) => {
+      const b = stage.getBoundingClientRect();
+      const u = (e.clientX - b.left) / b.width;
+      const v = (e.clientY - b.top) / b.height;
+      s.tx = (v - 0.5) * -8;
+      s.ty = (u - 0.5) * 12;
+      s.gx = 20 + u * 60;
+      kick();
+    };
+    const leave = () => {
+      s.tx = 0;
+      s.ty = 0;
+      kick();
+    };
+    stage.addEventListener("pointermove", move);
+    stage.addEventListener("pointerleave", leave);
+    return () => {
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerleave", leave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  // The phone drops away, then comes back up showing the new project.
+  useEffect(() => {
+    if (active === shown) return;
+    const id = window.setTimeout(() => setShown(active), reduce ? 0 : PHONE_SWAP_MS);
+    return () => clearTimeout(id);
+  }, [active, shown, reduce]);
+
+  const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const dir = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const i = mod(active + dir, N);
+    tabRefs.current[i]?.focus();
+    engine.current?.go(i);
+  };
+
+  const current = PROJECTS[KEYS[active]];
 
   return (
-    // overflow-x-clip (not hidden): hidden would make this a scroll container
-    // and break the sticky stacking below.
-    <section id="systems" className="py-24 md:py-32 relative bg-background border-t border-white/5 lucien-blueprint overflow-x-clip">
+    <section
+      ref={sectionRef}
+      className="wd-section relative bg-background border-t border-white/5 lucien-blueprint overflow-x-clip"
+      style={vars({ "--wd-n": N, "--wd-dur": `${AUTO_MS / 1000}s` })}
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[480px]"
         style={{ background: "radial-gradient(40% 60% at 15% 0%, rgba(92,156,255,0.12), transparent)" }}
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Header */}
-        <div className="mb-14 md:mb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <div>
+      <div className="wd-pin">
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 py-24 md:py-32 lg:py-16 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:items-center">
+          {/* Left: heading and the project list */}
+          <div className="flex flex-col">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-1.5 h-1.5 bg-primary" aria-hidden="true" />
               <div className="font-mono text-xs tracking-[0.2em] text-primary uppercase">{t("eyebrow")}</div>
             </div>
-            <h2 className="font-logo text-4xl md:text-6xl text-primary uppercase tracking-tighter">
-              {t("title2")}
-            </h2>
+            <h2 className="font-logo text-4xl md:text-5xl text-primary uppercase tracking-tighter">{t("title2")}</h2>
             <p className="mt-4 max-w-xl text-neutral-400 leading-relaxed">{t("subtitle")}</p>
-          </div>
-          <div className="font-mono text-sm text-neutral-500" aria-hidden="true">
-            <span className="text-neutral-50">{pad(projects.length)}</span> {t("projectsLabel")}
-          </div>
-        </div>
 
-        {/* Sticky stacking cards */}
-        <div ref={stackRef} className="relative">
-          {projects.map((p, idx) => (
-            <StackCard
-              key={p.key}
-              project={p}
-              index={idx}
-              total={projects.length}
-              progress={scrollYProgress}
-              visitLabel={t("visit")}
-              pausedLabel={t("paused")}
-            />
-          ))}
+            <div role="tablist" aria-label={t("eyebrow")} aria-orientation="vertical" className="mt-6 flex flex-col gap-1" onKeyDown={onTabKey}>
+              {KEYS.map((key, i) => {
+                const p = PROJECTS[key];
+                const selected = i === active;
+                return (
+                  <button
+                    key={key}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`wd-tab-${key}`}
+                    aria-selected={selected}
+                    aria-controls="wd-panel"
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => engine.current?.go(i)}
+                    className="wd-tab"
+                    style={vars({ "--c": p.accent })}
+                  >
+                    <span className="wd-tab-sq" aria-hidden="true" />
+                    <span className="font-heading font-bold text-base text-neutral-50">{p.name}</span>
+                    <span className="wd-tab-hl hidden sm:block">{t(`h${p.msg}`)}</span>
+                    <span className="col-start-2 col-end-4 truncate font-mono text-[11px] tracking-[0.08em] text-neutral-400">{t(`c${p.msg}`)}</span>
+                    <span className="wd-tab-desc">
+                      <span className="mt-2 text-sm leading-relaxed text-neutral-400">{t(`m${p.desc ?? p.msg}`)}</span>
+                    </span>
+                    {/* key restarts the auto-mode countdown on every change */}
+                    <span
+                      key={selected ? `on-${active}` : "off"}
+                      ref={(el) => {
+                        barRefs.current[i] = el;
+                      }}
+                      className="wd-tab-bar"
+                      aria-hidden="true"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <a
+              href={current.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t("visit")}: ${current.name}`}
+              className="group/link mt-6 inline-flex w-fit items-center gap-2 border-b pb-1 font-mono text-xs uppercase tracking-[0.12em] transition-colors"
+              style={{ color: current.accent, borderColor: `color-mix(in srgb, ${current.accent} 45%, transparent)` }}
+            >
+              {t("visit")}
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" aria-hidden="true" />
+            </a>
+            <p className="wd-scrollcue hidden mt-5 font-mono text-[11px] tracking-[0.1em] text-neutral-600">
+              <ArrowDown className="inline w-3 h-3 mr-1.5 -mt-0.5" aria-hidden="true" />
+              {t("scrollHint")}
+            </p>
+          </div>
+
+          {/* Right (above on phones): the deck */}
+          <div
+            ref={stageRef}
+            id="wd-panel"
+            role="tabpanel"
+            aria-labelledby={`wd-tab-${KEYS[active]}`}
+            className="wd-stage order-first lg:order-none"
+          >
+            <div className="wd-floor" aria-hidden="true" />
+            <motion.div
+              ref={deckRef}
+              className="wd-deck"
+              style={{ ["--sp" as string]: sp }}
+            >
+              {KEYS.map((key, i) => {
+                const p = PROJECTS[key];
+                return (
+                  <figure
+                    key={key}
+                    ref={(el) => {
+                      cardRefs.current[i] = el;
+                    }}
+                    className="wd-win"
+                    // Initial deal; after mount the deck is moved imperatively.
+                    style={vars({ "--slot": i, "--c": p.accent })}
+                    data-front={i === 0 ? "" : undefined}
+                    onClick={() => engine.current?.go(i)}
+                  >
+                    <div className="wd-win-bar">
+                      <span className="wd-win-dots" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className="wd-win-url">
+                        <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>{hostOf(p.url)}</span>
+                      </span>
+                    </div>
+                    <div className="wd-shot">
+                      <Image
+                        src={p.image}
+                        alt={`${p.name} website preview`}
+                        fill
+                        sizes="(min-width: 1024px) 560px, 80vw"
+                        className="object-cover object-top"
+                        draggable={false}
+                      />
+                      <span className="wd-glare" aria-hidden="true" />
+                    </div>
+                    <span className="wd-edge" aria-hidden="true" />
+                  </figure>
+                );
+              })}
+
+              <div className={`wd-phone${active !== shown ? " is-swap" : ""}`} style={vars({ "--c": PROJECTS[KEYS[shown]].accent })} aria-hidden="true">
+                <div className="wd-phone-body">
+                  <div className="wd-phone-scr">
+                    {KEYS.map((key, i) => {
+                      const p = PROJECTS[key];
+                      return (
+                        // Already small, pre-sized webp (360px wide): served as is
+                        <Image
+                          key={key}
+                          src={p.mobile}
+                          alt=""
+                          width={360}
+                          height={p.mobileScroll ? 2400 : 784}
+                          unoptimized
+                          draggable={false}
+                          className={`${i === shown ? "is-on" : ""}${p.mobileScroll ? " is-scroll" : ""}`}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+                <span className="wd-phone-notch" />
+                <span className="wd-phone-gl" />
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
