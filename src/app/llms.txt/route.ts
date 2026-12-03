@@ -65,7 +65,6 @@ export function GET() {
     "## Portfolio",
     "",
     ...Object.values(PROJECTS).map((proj) => `- [${proj.name}](${proj.url})`),
-    "- [POG League](https://pog-football.vercel.app/)",
     "",
     "## Contact",
     "",
