@@ -1,5 +1,5 @@
 import en from "../../../messages/en.json";
-import { ADDONS, CARE_PLANS, CUSTOM_FROM, HOURLY, MONTHS, PACKAGES, formatUsd } from "../../data/pricing";
+import { ADDONS, CARE_PLANS, CUSTOM_FROM, HOURLY, INSTALLMENTS, PACKAGES, formatUsd, installment } from "../../data/pricing";
 import { PROJECTS, READY_VERTICALS } from "../../data/verticals";
 
 // /llms.txt - a plain-Markdown summary for AI assistants. Generated from the
@@ -16,7 +16,7 @@ export function GET() {
   const lines = [
     "# BBGeorgiaTech",
     "",
-    "> Fixed-price websites for small businesses worldwide: design, development, texts, SEO and ongoing care. Two packages, paid once or monthly. One price for everyone, in USD.",
+    "> Fixed-price websites for small businesses worldwide: design, development, texts, SEO and ongoing care. Two packages, paid once or in 3 parts with 0% interest. One price for everyone, in USD.",
     "",
     "## About",
     "",
@@ -30,7 +30,7 @@ export function GET() {
     "",
     ...PACKAGES.map((pkg) => {
       const m = p.packages[pkg.key];
-      return `- **${m.name}** - from ${formatUsd(pkg.price)} one-time, or ${formatUsd(pkg.monthly)} / month for ${MONTHS} months with the Care plan included (the site is the client's after the last payment). ${m.weeks}. ${m.tagline} Includes: ${m.features.join("; ")}.`;
+      return `- **${m.name}** - from ${formatUsd(pkg.price)} one-time, or ${INSTALLMENTS} × ${formatUsd(installment(pkg.price))} with 0% interest. ${m.weeks}. ${m.tagline} Includes: ${m.features.join("; ")}.`;
     }),
     `- **Custom projects** (online shops, client portals, integrations) - quoted individually, from ${formatUsd(CUSTOM_FROM)}.`,
     "",
@@ -49,7 +49,7 @@ export function GET() {
     "",
     "### Payment & guarantee",
     "",
-    `- ${p.process.payText.replace("{months}", String(MONTHS))}`,
+    `- ${p.process.payText.replace("{parts}", String(INSTALLMENTS))}`,
     `- ${p.guarantee.g1Title}: ${p.guarantee.g1Text}`,
     `- ${p.guarantee.g2Title}: ${p.guarantee.g2Text}`,
     `- Work outside the packages: ${formatUsd(HOURLY)} / hour.`,

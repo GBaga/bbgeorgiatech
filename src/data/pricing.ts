@@ -8,18 +8,15 @@ export const CURRENCY = "USD";
 export type PackageKey = "launch" | "business";
 export type CareKey = "care" | "carePlus";
 
-// Monthly payment plans run this many months; after the last payment the
-// site belongs to the client. Cancel any time with 30 days' notice.
-export const MONTHS = 12;
+// No monthly plans: a package is paid 50% upfront and 50% at launch, or in
+// INSTALLMENTS equal parts with 0% interest (1/3 at the start, 1/3 on design
+// approval, 1/3 at launch or 30 days after design approval, whichever first).
+export const INSTALLMENTS = 3;
+export const installment = (price: number) => Math.ceil(price / INSTALLMENTS);
 
-// Two packages, each payable once or monthly. A monthly plan includes the
-// Care plan, and its total is a little above "price + 12 months of Care"
-// (paying over time costs slightly more, never less):
-//   launch:   (990 + 12 × 59) / 12 = 141.50 → 149
-//   business: (2,490 + 708) / 12 = 266.50 → 279
-export const PACKAGES: { key: PackageKey; price: number; monthly: number; featured?: boolean }[] = [
-  { key: "launch", price: 990, monthly: 149 },
-  { key: "business", price: 2490, monthly: 279, featured: true },
+export const PACKAGES: { key: PackageKey; price: number; featured?: boolean }[] = [
+  { key: "launch", price: 990 },
+  { key: "business", price: 2490, featured: true },
 ];
 
 // Shops, portals and integrations: quoted individually, never a card.
@@ -101,7 +98,7 @@ export function formatUsd(amount: number) {
   return `$${amount.toLocaleString("en-US")}`;
 }
 
-// Values for {launch} {business} {monthly} {businessMonthly} {care} {months}
+// Values for {launch} {business} {parts} {part} {businessPart} {care}
 // in copy outside /pricing (hero note, home FAQ, nav), so no old price can
 // linger in a message file.
 export function priceParams() {
@@ -110,10 +107,10 @@ export function priceParams() {
   return {
     launch: formatUsd(launch.price),
     business: formatUsd(business.price),
-    monthly: formatUsd(launch.monthly),
-    businessMonthly: formatUsd(business.monthly),
+    parts: INSTALLMENTS,
+    part: formatUsd(installment(launch.price)),
+    businessPart: formatUsd(installment(business.price)),
     care: formatUsd(CARE_PLANS[0].monthly),
-    months: MONTHS,
   };
 }
 

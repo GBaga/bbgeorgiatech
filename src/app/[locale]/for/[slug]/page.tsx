@@ -19,7 +19,7 @@ import { ProjectBrowser } from "../../../../components/effects/ProjectBrowser";
 import { PricePattern } from "../../../../components/marketing/CountUp";
 import { Link } from "../../../../i18n/routing";
 import { buildAlternates, socialMeta } from "../../../../lib/seo";
-import { CURRENCY, MONTHS, formatUsd, packageByKey, pad2 } from "../../../../data/pricing";
+import { CURRENCY, INSTALLMENTS, formatUsd, installment, packageByKey, pad2 } from "../../../../data/pricing";
 import { PROJECTS, READY_VERTICALS, getVertical } from "../../../../data/verticals";
 
 const BASE_URL = "https://bbgeorgiatech.com";
@@ -310,7 +310,7 @@ export default async function VerticalPage({ params }: Props) {
                     {t("ui.oneTime")} · {tp(`packages.${pkg.key}.weeks`)}
                   </div>
                   <div className="mt-2 font-mono text-xs text-neutral-300">
-                    {tp("ui.orMonthly", { monthly: formatUsd(pkg.monthly), months: MONTHS })}
+                    {tp("ui.orInstallments", { parts: INSTALLMENTS, part: formatUsd(installment(pkg.price)) })}
                   </div>
                   <Link
                     href="/pricing"

@@ -8,8 +8,7 @@ import { Link } from "../../i18n/routing";
 import { Reveal } from "../marketing/Reveal";
 import { SectionHeader } from "../marketing/SectionHeader";
 import { CountUp } from "../marketing/CountUp";
-import { MonthsTrack } from "../effects/MonthsTrack";
-import { CARE_PLANS, MONTHS, formatUsd, packageByKey } from "../../data/pricing";
+import { CARE_PLANS, INSTALLMENTS, formatUsd, installment, packageByKey } from "../../data/pricing";
 
 // One word of the "why" headline; it lights up as the heading scrolls through
 // the viewport, so the sentence "reads itself" as you scroll.
@@ -41,20 +40,19 @@ export function PricingTeaser() {
 
   const launch = packageByKey("launch");
   const business = packageByKey("business");
-  const orMonthly = (monthly: number) => t("ui.orMonthly", { monthly: formatUsd(monthly), months: MONTHS });
+  const orInstallments = (price: number) => t("ui.orInstallments", { parts: INSTALLMENTS, part: formatUsd(installment(price)) });
 
   const cards = [
-    { key: "launch", name: t("packages.launch.name"), tagline: t("packages.launch.tagline"), value: launch.price, from: true, meta: orMonthly(launch.monthly), href: "/pricing#packages", track: true },
+    { key: "launch", name: t("packages.launch.name"), tagline: t("packages.launch.tagline"), value: launch.price, from: true, meta: orInstallments(launch.price), href: "/pricing#packages" },
     {
       key: "business",
       name: t("packages.business.name"),
       tagline: t("packages.business.tagline"),
       value: business.price,
       from: true,
-      meta: orMonthly(business.monthly),
+      meta: orInstallments(business.price),
       href: "/pricing#packages",
       featured: true,
-      track: true,
     },
     { key: "care", name: t("care.plans.care.name"), tagline: t("care.plans.care.tagline"), value: CARE_PLANS[0].monthly, per: t("ui.perMonth"), meta: t("care.eyebrow"), href: "/pricing#care" },
   ];
@@ -152,13 +150,7 @@ export function PricingTeaser() {
                   )}
                   {c.per && <span className="font-mono text-xs tracking-normal text-neutral-500 whitespace-nowrap">{c.per}</span>}
                 </div>
-                {c.track ? (
-                  <MonthsTrack compact months={MONTHS} label={t("monthly.track", { months: MONTHS })} />
-                ) : (
-                  // Same height as the track, so the price rows line up across cards
-                  <div className="mt-4 h-5" aria-hidden="true" />
-                )}
-                <div className="mt-2 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                <div className="mt-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-neutral-500">
                   <span>{c.meta}</span>
                   <ArrowRight
                     className="w-4 h-4 -translate-x-2 opacity-0 text-primary transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
