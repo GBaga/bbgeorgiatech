@@ -22,7 +22,7 @@ const payloadSchema = z.object({
 });
 
 // Best-effort per-IP throttle. Resets whenever the serverless instance
-// recycles, so it is a speed bump for casual abuse, not a durable limiter —
+// recycles, so it is a speed bump for casual abuse, not a durable limiter -
 // pair with a persistent store (Upstash, etc.) if volume grows.
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 4;
@@ -105,7 +105,7 @@ export async function transmitPayloadAction(formData: FormData) {
 
   try {
     // Notify the company only. We deliberately do not send an auto-reply to
-    // the submitter's address — that would let anyone use this form to
+    // the submitter's address - that would let anyone use this form to
     // relay branded email to a third party who never contacted us.
     await transporter.sendMail({
       from: `"BBGeorgiaTech Website" <${emailUser}>`,

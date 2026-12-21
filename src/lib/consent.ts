@@ -23,7 +23,7 @@ function safeSetItem(value: ConsentValue) {
       window.localStorage.removeItem(STORAGE_KEY);
     }
   } catch {
-    // Storage unavailable (private browsing, blocked cookies, etc.) — the
+    // Storage unavailable (private browsing, blocked cookies, etc.) - the
     // banner will simply reappear next visit rather than throwing.
   }
   listeners.forEach((listener) => listener());

@@ -3,10 +3,10 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { MonitorSmartphone, ShoppingCart, LifeBuoy, MapPin, ChevronRight } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "../i18n/routing";
 import { PricePattern } from "./marketing/CountUp";
-import { formatUsd, packageByKey, packagePrices, servicePrices, usesLocalPrices } from "../data/pricing";
+import { formatUsd, packageByKey, servicePrices } from "../data/pricing";
 
 type ServiceCopy = { title: string; desc: string; chips: string[] };
 
@@ -19,7 +19,7 @@ export function CoreCompetencies() {
   // viewport; it fills the line in the desktop pillar.
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start center", "end center"] });
 
-  // S2: the service crossing the middle of the viewport is "active" — it gets
+  // S2: the service crossing the middle of the viewport is "active" - it gets
   // the same look as hover, so the effect also works on touch screens.
   const [active, setActive] = useState(-1);
   useMotionValueEvent(scrollYProgress, "change", () => {
@@ -38,9 +38,8 @@ export function CoreCompetencies() {
   });
 
   const tp = useTranslations("Pricing");
-  const locale = useLocale();
-  const prices = servicePrices(locale);
-  const launchMonthly = packagePrices(packageByKey("launch"), usesLocalPrices(locale)).monthly;
+  const prices = servicePrices();
+  const launchMonthly = packageByKey("launch").monthly;
   const copy = t.raw("services") as ServiceCopy[];
   const from = tp("ui.from", { price: "§" });
 

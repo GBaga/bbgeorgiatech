@@ -3,14 +3,14 @@ import { READY_VERTICALS } from '../data/verticals'
 
 const baseUrl = 'https://bbgeorgiatech.com'
 const locales = ['en', 'fr', 'ka'] as const
-// Pricing restructure (2 packages, monthly option, local price for Georgia)
-const PRICING_UPDATED = '2026-11-07'
+// Pricing update: one price for everyone (local Georgia price removed)
+const PRICING_UPDATED = '2026-12-21'
 
-// Real last-modified dates per route — update the date here when a route's
+// Real last-modified dates per route - update the date here when a route's
 // content actually changes. A build-time `new Date()` tells crawlers every
 // page changed on every deploy, which trains them to ignore the signal.
 const routes: { path: string; lastModified: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
-  { path: '', lastModified: '2026-11-07', changeFrequency: 'monthly' },
+  { path: '', lastModified: '2026-12-21', changeFrequency: 'monthly' },
   { path: '/cookie-policy', lastModified: '2026-09-10', changeFrequency: 'yearly' },
   { path: '/privacy-policy', lastModified: '2026-09-10', changeFrequency: 'yearly' },
   { path: '/terms-and-conditions', lastModified: PRICING_UPDATED, changeFrequency: 'yearly' },

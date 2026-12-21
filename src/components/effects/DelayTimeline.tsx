@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-// The on-time guarantee as bars: each late week adds 10%, up to 30%.
+// The on-time guarantee as bars: each late week adds LATE_STEP %, up to LATE_CAP (see data/pricing.ts).
 export function DelayTimeline({ rows, caption }: { rows: { label: string; value: number }[]; caption: string }) {
   const max = Math.max(...rows.map((r) => r.value));
   return (
@@ -21,7 +21,7 @@ export function DelayTimeline({ rows, caption }: { rows: { label: string; value:
                 transition={{ duration: 0.8, delay: 0.2 + i * 0.2, ease: [0.22, 1, 0.36, 1] }}
               />
             </span>
-            <span className="text-right text-primary tabular-nums">−{r.value}%</span>
+            <span className="text-right text-primary tabular-nums">-{r.value}%</span>
           </li>
         ))}
       </ul>

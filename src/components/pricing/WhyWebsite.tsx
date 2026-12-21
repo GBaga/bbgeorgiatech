@@ -2,17 +2,15 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Link } from "../../i18n/routing";
 import { Reveal } from "../marketing/Reveal";
 import { ScanCard } from "../marketing/ScanCard";
-import { formatUsd, packageByKey, packagePrices, usesLocalPrices } from "../../data/pricing";
+import { formatUsd, packageByKey } from "../../data/pricing";
 
-// The payback maths uses Launch paid monthly, as this visitor sees it.
-function useLaunchMonthly() {
-  return packagePrices(packageByKey("launch"), usesLocalPrices(useLocale())).monthly;
-}
+// The payback maths uses Launch paid monthly.
+const LAUNCH_MONTHLY = packageByKey("launch").monthly;
 
 const PRESETS = [20, 50, 100, 300];
 
@@ -39,15 +37,14 @@ function Clock({ time }: { time: string }) {
 const MIN = 5;
 const MAX = 500;
 
-// "How many extra clients a month pay for the monthly plan?" — the visitor
+// "How many extra clients a month pay for the monthly plan?" - the visitor
 // types their own average order value, so the number is theirs, not ours.
 function PaybackCalculator() {
   const t = useTranslations("Pricing");
   const [value, setValue] = useState(70);
   const valid = Number.isFinite(value) && value > 0;
-  const launchMonthly = useLaunchMonthly();
-  const clients = valid ? Math.max(1, Math.ceil(launchMonthly / value)) : null;
-  const monthly = formatUsd(launchMonthly);
+  const clients = valid ? Math.max(1, Math.ceil(LAUNCH_MONTHLY / value)) : null;
+  const monthly = formatUsd(LAUNCH_MONTHLY);
 
   return (
     <div className="relative h-full flex flex-col overflow-hidden border border-primary/60 bg-gradient-to-b from-surface-bright to-surface p-6 md:p-8 shadow-[0_0_60px_-16px_rgba(92,156,255,0.5)]">
@@ -107,7 +104,7 @@ function PaybackCalculator() {
               transition={{ duration: 0.2 }}
               className="font-logo text-2xl md:text-3xl uppercase tracking-tighter text-primary"
             >
-              {clients === null ? "—" : t("why.calc.result", { n: clients })}
+              {clients === null ? "-" : t("why.calc.result", { n: clients })}
             </motion.p>
           </AnimatePresence>
         </div>
@@ -118,13 +115,13 @@ function PaybackCalculator() {
   );
 }
 
-// "What does a website give you?" — for small businesses that don't yet see
+// "What does a website give you?" - for small businesses that don't yet see
 // the point of a site. Real-life scenarios instead of tech terms, a payback
 // calculator, and three common objections. No invented statistics.
 export function WhyWebsite() {
   const t = useTranslations("Pricing");
   const scenarios = t.raw("why.scenarios") as { time: string; title: string; text: string; punch: string }[];
-  const monthly = formatUsd(useLaunchMonthly());
+  const monthly = formatUsd(LAUNCH_MONTHLY);
   const doubts = (t.raw("why.doubts") as { q: string; a: string }[]).map((d) => ({
     q: d.q,
     a: d.a.replaceAll("{monthly}", monthly),

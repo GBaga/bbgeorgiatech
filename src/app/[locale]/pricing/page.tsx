@@ -28,15 +28,14 @@ import {
   CURRENCY,
   CUSTOM_FROM,
   HOURLY,
+  LATE_CAP,
+  LATE_STEP,
   MONTHS,
   PACKAGES,
   PACKAGE_ROWS,
   formatUsd,
-  localPrice,
   packageByKey,
-  packagePrices,
   pad2,
-  usesLocalPrices,
   type AddonUnit,
   type Cell,
   LOCAL_SEO_LISTINGS,
@@ -50,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Pricing" });
   const title = t("meta.title");
-  const launch = packagePrices(packageByKey("launch"), usesLocalPrices(locale));
+  const launch = packageByKey("launch");
   const description = t("meta.description", {
     launch: formatUsd(launch.price),
     care: formatUsd(CARE_PLANS[0].monthly),
@@ -67,15 +66,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PricingPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Pricing" });
-  // Georgian visitors see the local price as the main one (see data/pricing.ts)
-  const local = usesLocalPrices(locale);
 
   const resolve = (cell: Cell): ResolvedCell =>
     typeof cell === "string" && cell.startsWith("@") ? t(`values.${cell.slice(1)}`) : cell;
 
-  // Add-ons are one-time work, so the local price applies to them too
-  const addonPrice = (listPrice: number, unit: AddonUnit) => {
-    const price = local ? localPrice(listPrice) : listPrice;
+  const addonPrice = (price: number, unit: AddonUnit) => {
     if (unit === "from") return t("addons.units.from", { price: formatUsd(price) });
     if (unit === "flat") return formatUsd(price);
     return `${formatUsd(price)} ${t(`addons.units.${unit}`)}`;
@@ -86,19 +81,16 @@ export default async function PricingPage({ params }: Props) {
   const careColumns = CARE_PLANS.map((p) => ({ name: t(`care.plans.${p.key}.name`), featured: p.featured }));
 
   const launch = packageByKey("launch");
-  const launchView = packagePrices(launch, local);
-  const businessView = packagePrices(packageByKey("business"), local);
+  const business = packageByKey("business");
 
   // t.raw() skips ICU formatting, so fill the few placeholders here
   const fill = (str: string) =>
     str
       .replaceAll("{rate}", `${formatUsd(HOURLY)} ${t("addons.units.perHour")}`)
-      .replaceAll("{monthly}", formatUsd(launchView.monthly))
-      .replaceAll("{businessMonthly}", formatUsd(businessView.monthly))
+      .replaceAll("{monthly}", formatUsd(launch.monthly))
+      .replaceAll("{businessMonthly}", formatUsd(business.monthly))
       .replaceAll("{months}", String(MONTHS))
       .replaceAll("{care}", formatUsd(CARE_PLANS[0].monthly))
-      .replaceAll("{localLaunch}", formatUsd(localPrice(launch.price)))
-      .replaceAll("{intlLaunch}", formatUsd(launch.price))
       .replaceAll("{custom}", formatUsd(CUSTOM_FROM));
   const faqs = (t.raw("faq.items") as { q: string; a: string }[]).map((f) => ({ q: f.q, a: fill(f.a) }));
   const monthlyFeatures = (t.raw("monthly.features") as string[]).map(fill);
@@ -146,12 +138,6 @@ export default async function PricingPage({ params }: Props) {
                   unitCode: "MON",
                   billingDuration: MONTHS,
                 },
-              },
-              {
-                "@type": "Offer",
-                name: `${t(`packages.${p.key}.name`)} · ${t("local.title")}`,
-                eligibleRegion: { "@type": "Country", name: "GE" },
-                priceSpecification: { "@type": "PriceSpecification", minPrice: localPrice(p.price), priceCurrency: CURRENCY },
               },
             ]),
             ...CARE_PLANS.map((p) => ({
@@ -270,7 +256,7 @@ export default async function PricingPage({ params }: Props) {
                   <p className="relative mt-2 text-sm text-neutral-400 leading-relaxed min-h-[2.75rem]">{t(`packages.${p.key}.tagline`)}</p>
 
                   <div className="relative mt-6 font-logo text-4xl md:text-[2.6rem] tracking-tighter text-neutral-50 tabular-nums">
-                    <PricePattern pattern={fromPattern} value={packagePrices(p, local).price} />
+                    <PricePattern pattern={fromPattern} value={p.price} />
                   </div>
                   <div className="relative mt-2 flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
                     <span>{t("ui.oneTime")}</span>
@@ -278,14 +264,8 @@ export default async function PricingPage({ params }: Props) {
                     <span>{t(`packages.${p.key}.weeks`)}</span>
                   </div>
                   <div className="relative mt-3 font-mono text-xs text-neutral-300">
-                    {t("ui.orMonthly", { monthly: formatUsd(packagePrices(p, local).monthly), months: MONTHS })}
+                    {t("ui.orMonthly", { monthly: formatUsd(p.monthly), months: MONTHS })}
                   </div>
-                  {/* The other price list, so nobody has to guess what it is */}
-                  <p className="relative mt-2 text-xs text-primary leading-relaxed">
-                    {local
-                      ? `${t("ui.localScope")} · ${t("ui.intlLine", { price: formatUsd(p.price), monthly: formatUsd(p.monthly) })}`
-                      : t("ui.localLine", { price: formatUsd(localPrice(p.price)), monthly: formatUsd(p.localMonthly) })}
-                  </p>
 
                   <ul className="relative mt-8 space-y-3 flex-1">
                     {(t.raw(`packages.${p.key}.features`) as string[]).map((f, fi) => (
@@ -314,19 +294,13 @@ export default async function PricingPage({ params }: Props) {
             ))}
           </div>
 
-          {/* Local price for Georgia + custom projects */}
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {/* Custom projects */}
+          <div className="mt-4">
             <Reveal className="h-full">
-              <div className="lucien-card h-full p-6 md:p-8">
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{t("local.title")}</div>
-                <p className="mt-3 text-sm text-neutral-300 leading-relaxed">{t("local.text")}</p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08} className="h-full">
               <div className="lucien-card h-full flex flex-col p-6 md:p-8">
                 <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{t("custom.title")}</div>
                 <p className="mt-3 flex-1 text-sm text-neutral-300 leading-relaxed">
-                  {t("custom.text", { price: formatUsd(local ? localPrice(CUSTOM_FROM) : CUSTOM_FROM) })}
+                  {t("custom.text", { price: formatUsd(CUSTOM_FROM) })}
                 </p>
                 <Link
                   href="/#contact"
@@ -382,14 +356,13 @@ export default async function PricingPage({ params }: Props) {
                         <span className="font-logo text-lg uppercase tracking-tighter text-neutral-50">{t(`packages.${p.key}.name`)}</span>
                         <span className="flex items-baseline gap-2">
                           <span className="font-logo text-3xl tracking-tighter text-neutral-50 tabular-nums">
-                            <PricePattern pattern="§" value={packagePrices(p, local).monthly} />
+                            <PricePattern pattern="§" value={p.monthly} />
                           </span>
                           <span className="font-mono text-xs text-neutral-500 whitespace-nowrap">{t("ui.perMonth")}</span>
                         </span>
                       </div>
                     ))}
                   </div>
-                  {local && <p className="mt-3 font-mono text-[11px] text-neutral-500">{t("ui.localScope")}</p>}
                   <MonthsTrack months={MONTHS} label={t("monthly.track", { months: MONTHS })} />
                   <Link
                     href="/#contact"
@@ -491,7 +464,6 @@ export default async function PricingPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-              {local && <p className="mt-4 font-mono text-[11px] text-neutral-500">{t("ui.localScope")}</p>}
             </div>
           </Reveal>
         </div>
@@ -518,7 +490,7 @@ export default async function PricingPage({ params }: Props) {
                   {i === 0 && (
                     <DelayTimeline
                       caption={t("guarantee.timelineCaption")}
-                      rows={[1, 2, 3].map((n) => ({ label: t("guarantee.week", { n }), value: n * 10 }))}
+                      rows={Array.from({ length: LATE_CAP / LATE_STEP }, (_, k) => k + 1).map((n) => ({ label: t("guarantee.week", { n }), value: n * LATE_STEP }))}
                     />
                   )}
                 </div>

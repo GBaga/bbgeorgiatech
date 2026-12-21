@@ -145,7 +145,7 @@
     "title1": "Questions",
     "title2": "Fréquentes",
     "q1": "Combien coûte un nouveau site web ?",
-    "a1": "Le forfait Launch coûte {launch} et Business {business}, ou payez au mois à partir de {monthly} pendant {months} mois, plan Care inclus. Les entreprises enregistrées en Géorgie paient la moitié du prix unique. Chaque projet reçoit un devis fixe sous 24 heures après une consultation gratuite ; tous les forfaits et options sont sur la page Tarifs.",
+    "a1": "Le forfait Launch coûte {launch} et Business {business}, ou payez au mois à partir de {monthly} pendant {months} mois, plan Care inclus. Chaque projet reçoit un devis fixe sous 24 heures après une consultation gratuite ; tous les forfaits et options sont sur la page Tarifs.",
     "q2": "Proposez-vous une maintenance mensuelle ?",
     "a2": "Oui. Les plans de maintenance commencent à {care} par mois et couvrent l'hébergement, le SSL, les sauvegardes quotidiennes, les mises à jour de sécurité et la surveillance 24/7. Care+ ajoute des modifications mensuelles, un rapport et la mise à jour de la fiche Google Business. En annuel, 2 mois sont offerts ; résiliable à tout moment avec un préavis de 30 jours.",
     "q3": "Combien de temps faut-il pour créer un site web ?",
@@ -167,7 +167,7 @@
   },
   "CookiePolicy": {
     "title": "Politique des Cookies",
-    "metaDescription": "Comment BBGeorgiaTech utilise les cookies et le stockage du navigateur — y compris Google Analytics — et comment gérer ou retirer votre consentement à tout moment.",
+    "metaDescription": "Comment BBGeorgiaTech utilise les cookies et le stockage du navigateur - y compris Google Analytics - et comment gérer ou retirer votre consentement à tout moment.",
     "lastUpdated": "Dernière mise à jour :",
     "h1": "Comment nous utilisons les cookies",
     "p1": "Nous utilisons des cookies HTTP standard et le LocalStorage du navigateur pour améliorer votre expérience sur notre site web. Un \"cookie\" est un petit fichier texte téléchargé sur votre appareil lorsque vous visitez notre site, nous permettant de mémoriser vos préférences et de comprendre comment vous utilisez nos services.",
@@ -245,9 +245,8 @@
     "pProjects": "Cette section s’applique lorsque vous commandez un forfait site web ou un plan de maintenance auprès de BBGeorgiaTech. Votre devis ou contrat écrit précise le périmètre, le prix et la date de lancement ; en cas de divergence avec cette section, le devis ou le contrat prévaut.",
     "proj": [
       "Paiement : pour les projets à paiement unique, 50 % du prix est dû avant le début des travaux et les 50 % restants au lancement. Tous les prix sont en dollars américains (USD).",
-      "Prix local : les entreprises enregistrées en Géorgie paient 50 % des prix uniques affichés pour les forfaits et les options. Les plans de maintenance sont facturés au prix affiché. L’éligibilité est confirmée par le numéro d’identification de l’entreprise dans le devis ou le contrat.",
-      "Garantie de délai : si nous dépassons la date de lancement convenue pour des raisons qui nous incombent, vous bénéficiez d’une remise de 10 % sur le prix du projet par semaine complète de retard, dans la limite de 30 %. La remise est déduite du paiement final.",
-      "La date de lancement est décalée d’autant lorsqu’un retard vient de votre côté — par exemple contenu, documents, retours, validations ou paiements tardifs — ou d’une modification du périmètre convenu.",
+      "Garantie de délai : si nous dépassons la date de lancement convenue pour des raisons qui nous incombent, vous bénéficiez d’une remise de 5 % sur le prix du projet par semaine complète de retard, dans la limite de 25 %. La remise est déduite du paiement final.",
+      "La date de lancement est décalée d’autant lorsqu’un retard vient de votre côté - par exemple contenu, documents, retours, validations ou paiements tardifs - ou d’une modification du périmètre convenu.",
       "Remboursement partiel : si le concept de design ne vous satisfait pas après deux séries de révisions, vous pouvez mettre fin au projet avant le début du développement. Nous remboursons alors 50 % de votre acompte ; le reste couvre le travail de design déjà réalisé. Une fois le développement commencé, l’acompte n’est plus remboursable.",
       "Textes : les forfaits incluent la rédaction des principaux textes du site, à partir d’un questionnaire ou d’un appel avec vous. Vous les relisez et les validez avant le lancement.",
       "Paiement mensuel : au lieu du paiement 50/50 ci-dessus, le forfait Launch ou Business et le plan Care peuvent être payés en 12 mensualités, à partir du début des travaux. La garantie de remboursement partiel ne s’applique pas au paiement mensuel.",
@@ -255,17 +254,17 @@
       "Propriété : après paiement complet, le site, son design, son code et l’accès à l’administration vous appartiennent.",
       "Les plans de maintenance sont facturés d’avance, au mois ou à l’année (l’annuel inclut 2 mois offerts), et peuvent être résiliés avec un préavis écrit de 30 jours. Les heures non utilisées ne sont pas reportées au mois suivant.",
       "Si vous résiliez un plan de maintenance annuel avant son terme, nous remboursons le montant payé au prorata des mois complets restants.",
-      "Portfolio : BBGeorgiaTech peut présenter le site réalisé — son nom, des captures d’écran et un lien — dans son portfolio et ses supports marketing."
+      "Portfolio : BBGeorgiaTech peut présenter le site réalisé - son nom, des captures d’écran et un lien - dans son portfolio et ses supports marketing."
     ]
   },
   "DeployedSystems": {
     "title2": "Portfolio",
     "m1": "De la première conversation au site en ligne en seulement 2 semaines : un site rapide et clair pour un cabinet d’avocats, conçu pour faciliter les demandes de consultation.",
     "m2": "Un site en trois langues pour une entreprise de rénovation active à Tbilissi, Roustavi et Telavi. L'équipe publie elle-même ses nouveaux chantiers et services, sans code.",
-    "m3": "Moteur de réservation en direct, livraison d'images en temps réel via Cloudinary et annonces multi-devises — le tout en moins de 1,5s sur mobile. Le panneau de contrôle back-office permet aux propriétaires de créer des factures, de gérer les réservations et de gérer les opérations quotidiennes entièrement depuis un téléphone.",
+    "m3": "Moteur de réservation en direct, livraison d'images en temps réel via Cloudinary et annonces multi-devises - le tout en moins de 1,5s sur mobile. Le panneau de contrôle back-office permet aux propriétaires de créer des factures, de gérer les réservations et de gérer les opérations quotidiennes entièrement depuis un téléphone.",
     "m5": "Le portail sportif interne d'une organisation : championnats de football, de basketball et de futsal, avec scores et classements en direct.",
     "eyebrow": "Réalisations",
-    "subtitle": "De vraies entreprises, des sites en ligne — conçus pour générer appels, réservations et clients.",
+    "subtitle": "De vraies entreprises, des sites en ligne - conçus pour générer appels, réservations et clients.",
     "projectsLabel": "projets",
     "visit": "Voir le site",
     "scrollHint": "Faites défiler pour parcourir les projets",
@@ -295,7 +294,7 @@
     "privacyVal": "Vos données sont en sécurité",
     "placeholder1": "Entreprise / Nom",
     "placeholder2": "Adresse e-mail",
-    "placeholder3": "Parlez-nous de votre projet — de quoi avez-vous besoin ?",
+    "placeholder3": "Parlez-nous de votre projet - de quoi avez-vous besoin ?",
     "errorPrefix": "Une erreur s'est produite :",
     "errValidation": "Veuillez vérifier votre nom, votre e-mail et votre message, puis réessayer.",
     "errRateLimited": "Trop d'envois depuis cette connexion. Veuillez patienter quelques minutes puis réessayer.",
@@ -336,8 +335,8 @@
   },
   "Pricing": {
     "meta": {
-      "title": "Tarifs — Forfaits Sites Web & Maintenance | BBGeorgiaTech",
-      "description": "Sites web à prix fixe dès {launch} : deux forfaits, paiement unique ou mensuel, maintenance dès {care}/mois, prix local Géorgie et garantie de délai."
+      "title": "Tarifs - Forfaits Sites Web & Maintenance | BBGeorgiaTech",
+      "description": "Sites web à prix fixe dès {launch} : deux forfaits, paiement unique ou mensuel, maintenance dès {care}/mois et garantie de délai."
     },
     "ui": {
       "from": "à partir de {price}",
@@ -348,16 +347,13 @@
       "notIncluded": "Non inclus",
       "feature": "Fonctionnalité",
       "orMonthly": "ou {monthly} / mois × {months}",
-      "localLine": "Entreprises enregistrées en Géorgie : {price} ou {monthly} / mois",
-      "intlLine": "Prix international : {price} ou {monthly} / mois",
-      "localScope": "pour les entreprises enregistrées en Géorgie",
       "perMonth": "/ mois"
     },
     "hero": {
       "eyebrow": "Tarifs",
       "title1": "Des Prix",
       "title2": "Clairs.",
-      "subtitle": "Des sites web à prix fixe pour les petites entreprises. Payez en une fois ou au mois — sans frais cachés, vous connaissez le prix avant de commencer.",
+      "subtitle": "Des sites web à prix fixe pour les petites entreprises. Payez en une fois ou au mois - sans frais cachés, vous connaissez le prix avant de commencer.",
       "badges": [
         "Prix fixe",
         "Tous les prix en USD",
@@ -368,11 +364,11 @@
       "eyebrow": "Forfaits",
       "title1": "Forfaits",
       "title2": "Site Web",
-      "subtitle": "Deux forfaits. Payez en une fois, ou au mois sur 12 mois — après le dernier paiement, le site est à vous.",
+      "subtitle": "Deux forfaits. Payez en une fois, ou au mois sur 12 mois - après le dernier paiement, le site est à vous.",
       "launch": {
         "name": "Launch",
         "tagline": "Un site professionnel qui vous rend visible et fait sonner le téléphone.",
-        "weeks": "2–3 semaines",
+        "weeks": "2-3 semaines",
         "features": [
           "Jusqu'à 5 pages ou une longue page d'accueil",
           "Nous rédigeons les textes pour vous",
@@ -387,11 +383,11 @@
       "business": {
         "name": "Business",
         "tagline": "Pour les entreprises qui veulent que leurs clients réservent, commandent ou demandent un devis en ligne.",
-        "weeks": "3–4 semaines",
+        "weeks": "3-4 semaines",
         "features": [
           "Tout le forfait Launch",
           "Jusqu'à 12 pages",
-          "2–3 langues avec SEO multilingue",
+          "2-3 langues avec SEO multilingue",
           "Réservation en ligne, connectée à l’outil que vous utilisez déjà, ou formulaire de devis en plusieurs étapes",
           "Modifiez vous-même textes, photos et prix (CMS)",
           "Section blog / actualités",
@@ -421,8 +417,8 @@
       }
     },
     "values": {
-      "weeks2to3": "2–3 semaines",
-      "weeks3to4": "3–4 semaines",
+      "weeks2to3": "2-3 semaines",
+      "weeks3to4": "3-4 semaines",
       "addon": "En option",
       "basic": "De base",
       "advanced": "Avancé + schema",
@@ -437,7 +433,7 @@
       "eyebrow": "Plans mensuels",
       "title1": "Plans de",
       "title2": "Maintenance",
-      "subtitle": "Votre site reste rapide, sécurisé et à jour — sans que vous ayez à y penser.",
+      "subtitle": "Votre site reste rapide, sécurisé et à jour - sans que vous ayez à y penser.",
       "monthly": "Mensuel",
       "yearly": "Annuel",
       "save": "2 mois offerts",
@@ -510,9 +506,9 @@
       "title1": "Notre",
       "title2": "Garantie",
       "g1Title": "Livraison dans les délais",
-      "g1Text": "Si nous dépassons la date de lancement convenue pour des raisons qui nous incombent, vous obtenez 10 % de remise par semaine de retard, jusqu'à 30 %. Les retards dus à un contenu ou à des retours tardifs ne comptent pas.",
+      "g1Text": "Si nous dépassons la date de lancement convenue pour des raisons qui nous incombent, vous obtenez 5 % de remise par semaine de retard, jusqu'à 25 %. Les retards dus à un contenu ou à des retours tardifs ne comptent pas.",
       "g2Title": "Remboursement partiel",
-      "g2Text": "Si le concept de design ne vous convient pas après deux séries de révisions, nous remboursons 50 % de votre acompte et arrêtons le projet — avant le début du développement.",
+      "g2Text": "Si le concept de design ne vous convient pas après deux séries de révisions, nous remboursons 50 % de votre acompte et arrêtons le projet - avant le début du développement.",
       "termsLink": "Conditions complètes",
       "seal": "Délai garanti · BBGEORGIATECH",
       "timelineCaption": "Remise par semaine de retard",
@@ -537,7 +533,7 @@
         },
         {
           "title": "Lancement et solde de 50 %",
-          "text": "Les 50 % restants sont dus au lancement — ou vos mensualités continuent simplement. Votre période de support commence ensuite."
+          "text": "Les 50 % restants sont dus au lancement - ou vos mensualités continuent simplement. Votre période de support commence ensuite."
         }
       ],
       "payTitle": "Paiement",
@@ -545,9 +541,9 @@
       "provideTitle": "Ce que vous fournissez",
       "provide": [
         "Votre logo et vos couleurs (ou commandez un logo en option)",
-        "Les réponses à un court questionnaire ou un appel — nous rédigeons les textes",
+        "Les réponses à un court questionnaire ou un appel - nous rédigeons les textes",
         "Des photos de vos réalisations, de votre équipe ou de votre lieu",
-        "L'accès à votre domaine — ou nous en enregistrons un pour vous"
+        "L'accès à votre domaine - ou nous en enregistrons un pour vous"
       ]
     },
     "faq": {
@@ -561,10 +557,6 @@
         {
           "q": "Puis-je payer au mois plutôt qu’en une fois ?",
           "a": "Oui. Launch coûte {monthly} par mois et Business {businessMonthly} par mois pendant {months} mois, plan Care inclus. Résiliable à tout moment avec un préavis de 30 jours, sans rien payer de plus ; l’accès au site prend alors fin. Après {months} mensualités, le site est à vous."
-        },
-        {
-          "q": "Y a-t-il un prix réduit pour les entreprises en Géorgie ?",
-          "a": "Oui. Les entreprises enregistrées en Géorgie paient 50 % du prix unique des forfaits et des options : Launch coûte {localLaunch} au lieu de {intlLaunch}. Les plans de maintenance coûtent le même prix pour tous, et tous les prix sont en dollars américains."
         },
         {
           "q": "Le site m'appartient-il ?",
@@ -584,7 +576,7 @@
         },
         {
           "q": "Puis-je évoluer plus tard ?",
-          "a": "Oui. Commencez avec le forfait Launch et ajoutez plus tard des pages, des langues, la réservation ou une boutique — vous ne payez que le périmètre ajouté."
+          "a": "Oui. Commencez avec le forfait Launch et ajoutez plus tard des pages, des langues, la réservation ou une boutique - vous ne payez que le périmètre ajouté."
         }
       ]
     },
@@ -609,10 +601,6 @@
       "track": "Après {months} mensualités, le site est à vous",
       "badge": "Sans paiement initial"
     },
-    "local": {
-      "title": "Prix local pour la Géorgie",
-      "text": "Les entreprises enregistrées en Géorgie paient 50 % du prix unique des forfaits et des options. Les plans de maintenance coûtent le même prix pour tous. Tous les prix sont en dollars américains."
-    },
     "custom": {
       "title": "Besoin d’une boutique en ligne ou d’un projet plus important ?",
       "text": "Boutiques en ligne, espaces clients et intégrations sont chiffrés sur mesure, à partir de {price}.",
@@ -622,7 +610,7 @@
       "eyebrow": "Pourquoi un site",
       "title1": "On vous cherche déjà.",
       "title2": "La question, c’est de savoir si on vous trouve.",
-      "subtitle": "Quand quelqu’un a besoin d’un artisan, d’un médecin ou d’un hébergement, il commence par Google. Si vous n’y êtes pas, il appelle votre concurrent — et vous n’en saurez jamais rien.",
+      "subtitle": "Quand quelqu’un a besoin d’un artisan, d’un médecin ou d’un hébergement, il commence par Google. Si vous n’y êtes pas, il appelle votre concurrent - et vous n’en saurez jamais rien.",
       "scenarios": [
         {
           "time": "23:04",
@@ -633,19 +621,19 @@
         {
           "time": "11:30",
           "title": "« C’est combien ? » cent fois par jour",
-          "text": "Vous répondez à la même question entre deux clients — au téléphone, sur Instagram, sur WhatsApp. Sur un site, vos services, prix et horaires sont écrits une fois pour toutes.",
+          "text": "Vous répondez à la même question entre deux clients - au téléphone, sur Instagram, sur WhatsApp. Sur un site, vos services, prix et horaires sont écrits une fois pour toutes.",
           "punch": "Moins de messages, plus de temps pour le travail."
         },
         {
           "time": "16:45",
           "title": "Le visiteur qui ne lit pas votre langue",
           "text": "Un touriste ou un expatrié cherche la meilleure adresse en ville. Votre Instagram est dans une seule langue ; le site de votre concurrent, en trois.",
-          "punch": "Votre site parle votre langue — et celle de vos clients."
+          "punch": "Votre site parle votre langue - et celle de vos clients."
         },
         {
           "time": "09:00",
           "title": "Instagram ne vous appartient pas",
-          "text": "Les algorithmes changent, les comptes sont bloqués, chaque publication touche moins de monde. Votre site et votre domaine sont à vous — et une entreprise avec un site paraît tout simplement plus sérieuse.",
+          "text": "Les algorithmes changent, les comptes sont bloqués, chaque publication touche moins de monde. Votre site et votre domaine sont à vous - et une entreprise avec un site paraît tout simplement plus sérieuse.",
           "punch": "Les réseaux vous présentent. Un site inspire confiance."
         },
         {
@@ -676,7 +664,7 @@
         },
         {
           "q": "« C’est cher. »",
-          "a": "{monthly} par mois — souvent moins qu’un seul mois de publicité."
+          "a": "{monthly} par mois - souvent moins qu’un seul mois de publicité."
         }
       ],
       "closing1": "Nous ne promettons pas de miracles.",
@@ -757,7 +745,7 @@
         },
         "quote": {
           "title": "Formulaire de devis",
-          "text": "Le client décrit le chantier, ajoute des photos et son adresse — vous recevez tout dans un seul e-mail."
+          "text": "Le client décrit le chantier, ajoute des photos et son adresse - vous recevez tout dans un seul e-mail."
         },
         "gallery": {
           "title": "Galerie avant / après",
@@ -788,7 +776,7 @@
         },
         {
           "q": "Cela m'aidera-t-il à apparaître sur Google Maps ?",
-          "a": "Nous configurons et optimisons votre fiche Google Business et intégrons le SEO local au site. Le classement dépend de la concurrence et des avis, donc nous ne promettons pas de position — mais les bases seront solides."
+          "a": "Nous configurons et optimisons votre fiche Google Business et intégrons le SEO local au site. Le classement dépend de la concurrence et des avis, donc nous ne promettons pas de position - mais les bases seront solides."
         },
         {
           "q": "J'ai déjà une page Facebook. Pourquoi un site ?",
@@ -832,7 +820,7 @@
         },
         {
           "title": "Les clients ne voient pas votre spécialité",
-          "text": "Quand tous vos services tiennent sur une seule page, les gens ne voient pas que vous traitez exactement leur cas — et continuent de chercher."
+          "text": "Quand tous vos services tiennent sur une seule page, les gens ne voient pas que vous traitez exactement leur cas - et continuent de chercher."
         },
         {
           "title": "Les clients internationaux ne peuvent pas vous lire",
@@ -844,7 +832,7 @@
       "features": {
         "practice": {
           "title": "Pages par domaine",
-          "text": "Une page par service, rédigée pour répondre à la question du client — et à la façon dont il cherche."
+          "text": "Une page par service, rédigée pour répondre à la question du client - et à la façon dont il cherche."
         },
         "team": {
           "title": "Profils de l'équipe",
@@ -860,14 +848,14 @@
         },
         "insights": {
           "title": "Articles et analyses",
-          "text": "Publiez vous-même vos actualités juridiques ou financières — elles renforcent votre autorité et attirent du trafic."
+          "text": "Publiez vous-même vos actualités juridiques ou financières - elles renforcent votre autorité et attirent du trafic."
         },
         "languages": {
           "title": "Plusieurs langues",
           "text": "De vraies pages multilingues avec un SEO adapté à chaque langue, pas des copies traduites automatiquement."
         }
       },
-      "recommend": "La plupart des cabinets ont besoin du forfait Business : jusqu'à 12 pages pour vos domaines et votre équipe, 2–3 langues, la prise de rendez-vous et des articles que vous publiez vous-même. Le forfait Launch convient à un praticien indépendant avec quelques services clés.",
+      "recommend": "La plupart des cabinets ont besoin du forfait Business : jusqu'à 12 pages pour vos domaines et votre équipe, 2-3 langues, la prise de rendez-vous et des articles que vous publiez vous-même. Le forfait Launch convient à un praticien indépendant avec quelques services clés.",
       "faq": [
         {
           "q": "Pouvez-vous rédiger les textes de nos services ?",
@@ -958,7 +946,7 @@
           "text": "Accueillez expatriés et patients internationaux dans leur langue."
         }
       },
-      "recommend": "La plupart des cabinets ont besoin du forfait Business : réservation en ligne, profils des praticiens, 2–3 langues et des textes et tarifs que vous mettez à jour vous-même. Un thérapeute indépendant peut commencer avec le forfait Launch et ajouter la réservation en option.",
+      "recommend": "La plupart des cabinets ont besoin du forfait Business : réservation en ligne, profils des praticiens, 2-3 langues et des textes et tarifs que vous mettez à jour vous-même. Un thérapeute indépendant peut commencer avec le forfait Launch et ajouter la réservation en option.",
       "faq": [
         {
           "q": "Le site respecte-t-il les règles comme le RGPD ou HIPAA ?",
@@ -974,7 +962,7 @@
         },
         {
           "q": "Mon site aura-t-il l'air froid et clinique ?",
-          "a": "Non. Nous créons des sites apaisants et chaleureux, avec vos vraies photos et un ton adapté à votre cabinet — dans un style clair et moderne."
+          "a": "Non. Nous créons des sites apaisants et chaleureux, avec vos vraies photos et un ton adapté à votre cabinet - dans un style clair et moderne."
         }
       ],
       "final": {
@@ -1026,7 +1014,7 @@
       "features": {
         "booking": {
           "title": "Réservation 24h/24",
-          "text": "Le client choisit une prestation, un praticien et un horaire — via Booksy, Fresha ou l'outil de votre choix."
+          "text": "Le client choisit une prestation, un praticien et un horaire - via Booksy, Fresha ou l'outil de votre choix."
         },
         "gallery": {
           "title": "Galerie de réalisations",
@@ -1049,7 +1037,7 @@
           "text": "Vos avis Google affichés sur le site, là où les nouveaux clients décident."
         }
       },
-      "recommend": "La plupart des salons ont besoin du forfait Business : réservation en ligne, galerie et tarifs que vous mettez à jour, profils de l'équipe et 2–3 langues. Un praticien indépendant peut commencer avec le forfait Launch et ajouter la réservation en option.",
+      "recommend": "La plupart des salons ont besoin du forfait Business : réservation en ligne, galerie et tarifs que vous mettez à jour, profils de l'équipe et 2-3 langues. Un praticien indépendant peut commencer avec le forfait Launch et ajouter la réservation en option.",
       "faq": [
         {
           "q": "J'utilise déjà Booksy ou Fresha. Puis-je le garder ?",
@@ -1057,7 +1045,7 @@
         },
         {
           "q": "Le site peut-il afficher mes publications Instagram ?",
-          "a": "Nous pouvons relier votre Instagram et présenter vos meilleures réalisations dans une galerie rapide et bien organisée — qui, contrairement à un fil intégré, fonctionne aussi sur Google."
+          "a": "Nous pouvons relier votre Instagram et présenter vos meilleures réalisations dans une galerie rapide et bien organisée - qui, contrairement à un fil intégré, fonctionne aussi sur Google."
         },
         {
           "q": "Puis-je modifier mes prix moi-même ?",
@@ -1101,7 +1089,7 @@
       "problems": [
         {
           "title": "Les plateformes prélèvent sur chaque séjour",
-          "text": "Les commissions sur chaque réservation s'accumulent vite — et c'est la plateforme, pas vous, qui garde la relation client."
+          "text": "Les commissions sur chaque réservation s'accumulent vite - et c'est la plateforme, pas vous, qui garde la relation client."
         },
         {
           "title": "Les voyageurs ne vous lisent pas dans leur langue",
@@ -1117,7 +1105,7 @@
       "features": {
         "booking": {
           "title": "Réservation directe et demandes",
-          "text": "Les voyageurs vérifient les dates et envoient une demande ou réservent en ligne — sans commission."
+          "text": "Les voyageurs vérifient les dates et envoient une demande ou réservent en ligne - sans commission."
         },
         "languages": {
           "title": "Multilingue par défaut",
@@ -1140,7 +1128,7 @@
           "text": "Les avis de Google et d'autres plateformes, affichés là où les voyageurs décident."
         }
       },
-      "recommend": "La plupart des établissements ont besoin du forfait Business : 2–3 langues, formulaires de réservation ou de demande, grandes galeries et contenu que vous mettez à jour. Ajoutez le paiement en ligne en option, ou demandez-nous un moteur de réservation complet ou plus de langues.",
+      "recommend": "La plupart des établissements ont besoin du forfait Business : 2-3 langues, formulaires de réservation ou de demande, grandes galeries et contenu que vous mettez à jour. Ajoutez le paiement en ligne en option, ou demandez-nous un moteur de réservation complet ou plus de langues.",
       "faq": [
         {
           "q": "Dois-je quitter Booking.com ou Airbnb ?",
@@ -1152,7 +1140,7 @@
         },
         {
           "q": "Quelles langues pour mon site ?",
-          "a": "Celles de vos clients. Nous regardons d'où viennent vos visiteurs actuels et recommandons 2–3 langues pour commencer."
+          "a": "Celles de vos clients. Nous regardons d'où viennent vos visiteurs actuels et recommandons 2-3 langues pour commencer."
         },
         {
           "q": "Puis-je mettre à jour prix et disponibilités moi-même ?",
@@ -1192,7 +1180,7 @@
       "problems": [
         {
           "title": "Votre travail est éparpillé partout",
-          "text": "Instagram, Behance, Vimeo, Google Drive — les clients doivent reconstituer votre parcours, et la plupart ne le font pas."
+          "text": "Instagram, Behance, Vimeo, Google Drive - les clients doivent reconstituer votre parcours, et la plupart ne le font pas."
         },
         {
           "title": "Difficile de se démarquer",
@@ -1208,7 +1196,7 @@
       "features": {
         "portfolio": {
           "title": "Un portfolio qui vend",
-          "text": "Vos meilleurs projets, racontés comme des histoires — pas un simple mur d'images."
+          "text": "Vos meilleurs projets, racontés comme des histoires - pas un simple mur d'images."
         },
         "brand": {
           "title": "Design de marque personnelle",
@@ -1224,7 +1212,7 @@
         },
         "seo": {
           "title": "Trouvé par nom et spécialité",
-          "text": "Apparaissez quand on cherche votre nom — et « photographe de mariage à [ville] »."
+          "text": "Apparaissez quand on cherche votre nom - et « photographe de mariage à [ville] »."
         },
         "languages": {
           "title": "Plusieurs langues",
@@ -1299,7 +1287,7 @@
       "features": {
         "courses": {
           "title": "Cours et planning",
-          "text": "Chaque cours avec niveau, âge, dates, horaires et prix — facile à mettre à jour à chaque session."
+          "text": "Chaque cours avec niveau, âge, dates, horaires et prix - facile à mettre à jour à chaque session."
         },
         "registration": {
           "title": "Inscription en ligne",
@@ -1322,7 +1310,7 @@
           "text": "Touchez élèves internationaux et familles expatriées dans leur langue."
         }
       },
-      "recommend": "La plupart des écoles ont besoin du forfait Business : pages de cours et planning modifiables, formulaire d'inscription et 2–3 langues. Ajoutez le paiement en ligne en option ; un espace élève ou une plateforme de cours complète est chiffré sur mesure.",
+      "recommend": "La plupart des écoles ont besoin du forfait Business : pages de cours et planning modifiables, formulaire d'inscription et 2-3 langues. Ajoutez le paiement en ligne en option ; un espace élève ou une plateforme de cours complète est chiffré sur mesure.",
       "faq": [
         {
           "q": "Puis-je mettre à jour le planning moi-même à chaque session ?",
@@ -1398,11 +1386,11 @@
         },
         "delivery": {
           "title": "Livraison et retrait",
-          "text": "Zones et tarifs de livraison, ou retrait en boutique — selon votre activité."
+          "text": "Zones et tarifs de livraison, ou retrait en boutique - selon votre activité."
         },
         "story": {
           "title": "Votre histoire",
-          "text": "Les personnes, le lieu et le savoir-faire derrière vos produits — la raison pour laquelle on vous choisit."
+          "text": "Les personnes, le lieu et le savoir-faire derrière vos produits - la raison pour laquelle on vous choisit."
         },
         "local": {
           "title": "SEO local et Maps",
@@ -1417,7 +1405,7 @@
       "faq": [
         {
           "q": "Combien de produits la boutique peut-elle contenir ?",
-          "a": "L’option boutique en ligne inclut la mise en place d'environ 100 produits. Des catalogues plus grands sont possibles — nous les chiffrons selon leur taille."
+          "a": "L’option boutique en ligne inclut la mise en place d'environ 100 produits. Des catalogues plus grands sont possibles - nous les chiffrons selon leur taille."
         },
         {
           "q": "Puis-je gérer commandes et stock moi-même ?",
