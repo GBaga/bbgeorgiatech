@@ -9,8 +9,7 @@ import { Reveal } from "../marketing/Reveal";
 import { SectionHeader } from "../marketing/SectionHeader";
 import { CountUp } from "../marketing/CountUp";
 import { MonthsTrack } from "../effects/MonthsTrack";
-import { useLocale } from "next-intl";
-import { CARE_PLANS, MONTHS, formatUsd, packageByKey, packagePrices, usesLocalPrices } from "../../data/pricing";
+import { CARE_PLANS, MONTHS, formatUsd, packageByKey } from "../../data/pricing";
 
 // One word of the "why" headline; it lights up as the heading scrolls through
 // the viewport, so the sentence "reads itself" as you scroll.
@@ -40,10 +39,8 @@ export function PricingTeaser() {
     ...t("why.title2").split(" ").map((w) => ({ w, accent: true })),
   ];
 
-  const locale = useLocale();
-  const local = usesLocalPrices(locale);
-  const launch = packagePrices(packageByKey("launch"), local);
-  const business = packagePrices(packageByKey("business"), local);
+  const launch = packageByKey("launch");
+  const business = packageByKey("business");
   const orMonthly = (monthly: number) => t("ui.orMonthly", { monthly: formatUsd(monthly), months: MONTHS });
 
   const cards = [

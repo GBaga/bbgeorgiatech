@@ -9,7 +9,7 @@ import { AnalyticsGate } from "../../components/AnalyticsGate";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { buildAlternates, socialMeta } from '../../lib/seo';
-import { CARE_PLANS, CURRENCY, MONTHS, PACKAGES, formatUsd, localPrice, packageByKey, packagePrices, usesLocalPrices } from '../../data/pricing';
+import { CARE_PLANS, CURRENCY, MONTHS, PACKAGES, formatUsd, packageByKey } from '../../data/pricing';
 
 // Variables are --nf-* so they don't collide with Tailwind's --font-* theme
 // tokens in globals.css, which build the full stacks from them.
@@ -46,8 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const resolvedParams = await params;
   const locale = resolvedParams.locale;
   const t = await getTranslations({ locale, namespace: 'Metadata' });
-  // Georgian pages quote the local price (see data/pricing.ts)
-  const price = formatUsd(packagePrices(packageByKey('launch'), usesLocalPrices(locale)).price);
+  const price = formatUsd(packageByKey('launch').price);
 
   return {
     metadataBase: new URL('https://bbgeorgiatech.com'),
@@ -123,13 +122,6 @@ export default async function RootLayout({
                     "unitCode": "MON",
                     "billingDuration": MONTHS,
                   },
-                },
-                {
-                  "@type": "Offer",
-                  "name": `${name}, local price for businesses registered in Georgia`,
-                  "eligibleRegion": { "@type": "Country", "name": "GE" },
-                  "itemOffered": { "@type": "Service", "name": "Website Design & Development" },
-                  "priceSpecification": { "@type": "PriceSpecification", "minPrice": localPrice(p.price), "priceCurrency": CURRENCY },
                 },
               ];
             }),

@@ -3,10 +3,10 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { MonitorSmartphone, ShoppingCart, LifeBuoy, MapPin, ChevronRight } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "../i18n/routing";
 import { PricePattern } from "./marketing/CountUp";
-import { formatUsd, packageByKey, packagePrices, servicePrices, usesLocalPrices } from "../data/pricing";
+import { formatUsd, packageByKey, servicePrices } from "../data/pricing";
 
 type ServiceCopy = { title: string; desc: string; chips: string[] };
 
@@ -38,9 +38,8 @@ export function CoreCompetencies() {
   });
 
   const tp = useTranslations("Pricing");
-  const locale = useLocale();
-  const prices = servicePrices(locale);
-  const launchMonthly = packagePrices(packageByKey("launch"), usesLocalPrices(locale)).monthly;
+  const prices = servicePrices();
+  const launchMonthly = packageByKey("launch").monthly;
   const copy = t.raw("services") as ServiceCopy[];
   const from = tp("ui.from", { price: "§" });
 

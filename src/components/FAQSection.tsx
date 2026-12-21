@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus, HelpCircle, ChevronRight } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "../i18n/routing";
 import { priceParams } from "../data/pricing";
 
@@ -12,7 +12,7 @@ export function FAQSection() {
   const tHero = useTranslations("Hero");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const prices = priceParams(useLocale());
+  const prices = priceParams();
   const faqs = [
     { q: t("q1"), a: t("a1", prices), pricing: true },
     { q: t("q2"), a: t("a2", prices) },

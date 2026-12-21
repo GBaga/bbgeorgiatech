@@ -145,7 +145,7 @@
     "title1": "Questions",
     "title2": "Fréquentes",
     "q1": "Combien coûte un nouveau site web ?",
-    "a1": "Le forfait Launch coûte {launch} et Business {business}, ou payez au mois à partir de {monthly} pendant {months} mois, plan Care inclus. Les entreprises enregistrées en Géorgie paient la moitié du prix unique. Chaque projet reçoit un devis fixe sous 24 heures après une consultation gratuite ; tous les forfaits et options sont sur la page Tarifs.",
+    "a1": "Le forfait Launch coûte {launch} et Business {business}, ou payez au mois à partir de {monthly} pendant {months} mois, plan Care inclus. Chaque projet reçoit un devis fixe sous 24 heures après une consultation gratuite ; tous les forfaits et options sont sur la page Tarifs.",
     "q2": "Proposez-vous une maintenance mensuelle ?",
     "a2": "Oui. Les plans de maintenance commencent à {care} par mois et couvrent l'hébergement, le SSL, les sauvegardes quotidiennes, les mises à jour de sécurité et la surveillance 24/7. Care+ ajoute des modifications mensuelles, un rapport et la mise à jour de la fiche Google Business. En annuel, 2 mois sont offerts ; résiliable à tout moment avec un préavis de 30 jours.",
     "q3": "Combien de temps faut-il pour créer un site web ?",
@@ -245,8 +245,7 @@
     "pProjects": "Cette section s’applique lorsque vous commandez un forfait site web ou un plan de maintenance auprès de BBGeorgiaTech. Votre devis ou contrat écrit précise le périmètre, le prix et la date de lancement ; en cas de divergence avec cette section, le devis ou le contrat prévaut.",
     "proj": [
       "Paiement : pour les projets à paiement unique, 50 % du prix est dû avant le début des travaux et les 50 % restants au lancement. Tous les prix sont en dollars américains (USD).",
-      "Prix local : les entreprises enregistrées en Géorgie paient 50 % des prix uniques affichés pour les forfaits et les options. Les plans de maintenance sont facturés au prix affiché. L’éligibilité est confirmée par le numéro d’identification de l’entreprise dans le devis ou le contrat.",
-      "Garantie de délai : si nous dépassons la date de lancement convenue pour des raisons qui nous incombent, vous bénéficiez d’une remise de 10 % sur le prix du projet par semaine complète de retard, dans la limite de 30 %. La remise est déduite du paiement final.",
+      "Garantie de délai : si nous dépassons la date de lancement convenue pour des raisons qui nous incombent, vous bénéficiez d’une remise de 5 % sur le prix du projet par semaine complète de retard, dans la limite de 25 %. La remise est déduite du paiement final.",
       "La date de lancement est décalée d’autant lorsqu’un retard vient de votre côté — par exemple contenu, documents, retours, validations ou paiements tardifs — ou d’une modification du périmètre convenu.",
       "Remboursement partiel : si le concept de design ne vous satisfait pas après deux séries de révisions, vous pouvez mettre fin au projet avant le début du développement. Nous remboursons alors 50 % de votre acompte ; le reste couvre le travail de design déjà réalisé. Une fois le développement commencé, l’acompte n’est plus remboursable.",
       "Textes : les forfaits incluent la rédaction des principaux textes du site, à partir d’un questionnaire ou d’un appel avec vous. Vous les relisez et les validez avant le lancement.",
@@ -337,7 +336,7 @@
   "Pricing": {
     "meta": {
       "title": "Tarifs — Forfaits Sites Web & Maintenance | BBGeorgiaTech",
-      "description": "Sites web à prix fixe dès {launch} : deux forfaits, paiement unique ou mensuel, maintenance dès {care}/mois, prix local Géorgie et garantie de délai."
+      "description": "Sites web à prix fixe dès {launch} : deux forfaits, paiement unique ou mensuel, maintenance dès {care}/mois et garantie de délai."
     },
     "ui": {
       "from": "à partir de {price}",
@@ -348,9 +347,6 @@
       "notIncluded": "Non inclus",
       "feature": "Fonctionnalité",
       "orMonthly": "ou {monthly} / mois × {months}",
-      "localLine": "Entreprises enregistrées en Géorgie : {price} ou {monthly} / mois",
-      "intlLine": "Prix international : {price} ou {monthly} / mois",
-      "localScope": "pour les entreprises enregistrées en Géorgie",
       "perMonth": "/ mois"
     },
     "hero": {
@@ -510,7 +506,7 @@
       "title1": "Notre",
       "title2": "Garantie",
       "g1Title": "Livraison dans les délais",
-      "g1Text": "Si nous dépassons la date de lancement convenue pour des raisons qui nous incombent, vous obtenez 10 % de remise par semaine de retard, jusqu'à 30 %. Les retards dus à un contenu ou à des retours tardifs ne comptent pas.",
+      "g1Text": "Si nous dépassons la date de lancement convenue pour des raisons qui nous incombent, vous obtenez 5 % de remise par semaine de retard, jusqu'à 25 %. Les retards dus à un contenu ou à des retours tardifs ne comptent pas.",
       "g2Title": "Remboursement partiel",
       "g2Text": "Si le concept de design ne vous convient pas après deux séries de révisions, nous remboursons 50 % de votre acompte et arrêtons le projet — avant le début du développement.",
       "termsLink": "Conditions complètes",
@@ -563,10 +559,6 @@
           "a": "Oui. Launch coûte {monthly} par mois et Business {businessMonthly} par mois pendant {months} mois, plan Care inclus. Résiliable à tout moment avec un préavis de 30 jours, sans rien payer de plus ; l’accès au site prend alors fin. Après {months} mensualités, le site est à vous."
         },
         {
-          "q": "Y a-t-il un prix réduit pour les entreprises en Géorgie ?",
-          "a": "Oui. Les entreprises enregistrées en Géorgie paient 50 % du prix unique des forfaits et des options : Launch coûte {localLaunch} au lieu de {intlLaunch}. Les plans de maintenance coûtent le même prix pour tous, et tous les prix sont en dollars américains."
-        },
-        {
           "q": "Le site m'appartient-il ?",
           "a": "Oui. Après le dernier paiement, le site, son design, son code et l’accès à l’administration sont à vous."
         },
@@ -608,10 +600,6 @@
       "note": "En cas de résiliation, l’accès au site et aux services réalisés prend fin. La garantie de remboursement partiel ne s’applique pas au paiement mensuel.",
       "track": "Après {months} mensualités, le site est à vous",
       "badge": "Sans paiement initial"
-    },
-    "local": {
-      "title": "Prix local pour la Géorgie",
-      "text": "Les entreprises enregistrées en Géorgie paient 50 % du prix unique des forfaits et des options. Les plans de maintenance coûtent le même prix pour tous. Tous les prix sont en dollars américains."
     },
     "custom": {
       "title": "Besoin d’une boutique en ligne ou d’un projet plus important ?",

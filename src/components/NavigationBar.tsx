@@ -4,10 +4,10 @@ import { useState, useEffect, useRef, type PointerEvent } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, X, ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { Link, usePathname } from "../i18n/routing";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { READY_VERTICALS } from "../data/verticals";
-import { formatUsd, packageByKey, packagePrices, usesLocalPrices } from "../data/pricing";
+import { formatUsd, packageByKey } from "../data/pricing";
 import { CONTACT_HREF, INDUSTRIES_AFTER, NAV_LINKS, type NavKey } from "../data/navigation";
 
 const BrandIcon = () => (
@@ -105,7 +105,7 @@ function IndustriesMenu({ active, open, setOpen }: { active: boolean; open: bool
   const tv = useTranslations("Verticals");
   const th = useTranslations("Home");
   const tp = useTranslations("Pricing");
-  const launchMonthly = packagePrices(packageByKey("launch"), usesLocalPrices(useLocale())).monthly;
+  const launchMonthly = packageByKey("launch").monthly;
   const rootRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
 

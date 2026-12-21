@@ -1,5 +1,5 @@
 import en from "../../../messages/en.json";
-import { ADDONS, CARE_PLANS, CUSTOM_FROM, HOURLY, MONTHS, PACKAGES, formatUsd, localPrice } from "../../data/pricing";
+import { ADDONS, CARE_PLANS, CUSTOM_FROM, HOURLY, MONTHS, PACKAGES, formatUsd } from "../../data/pricing";
 import { PROJECTS, READY_VERTICALS } from "../../data/verticals";
 
 // /llms.txt — a plain-Markdown summary for AI assistants. Generated from the
@@ -16,7 +16,7 @@ export function GET() {
   const lines = [
     "# BBGeorgiaTech",
     "",
-    "> Fixed-price websites for small businesses worldwide: design, development, texts, SEO and ongoing care. Two packages, paid once or monthly. All prices in USD; businesses registered in Georgia pay 50% of one-time prices.",
+    "> Fixed-price websites for small businesses worldwide: design, development, texts, SEO and ongoing care. Two packages, paid once or monthly. One price for everyone, in USD.",
     "",
     "## About",
     "",
@@ -33,10 +33,6 @@ export function GET() {
       return `- **${m.name}** — from ${formatUsd(pkg.price)} one-time, or ${formatUsd(pkg.monthly)} / month for ${MONTHS} months with the Care plan included (the site is the client's after the last payment). ${m.weeks}. ${m.tagline} Includes: ${m.features.join("; ")}.`;
     }),
     `- **Custom projects** (online shops, client portals, integrations) — quoted individually, from ${formatUsd(CUSTOM_FROM)}.`,
-    "",
-    "### Local price for Georgia",
-    "",
-    `${p.local.text} For example, Launch is ${formatUsd(localPrice(PACKAGES[0].price))} and Business ${formatUsd(localPrice(PACKAGES[1].price))}; paid monthly ${PACKAGES.map((pkg) => `${p.packages[pkg.key].name} ${formatUsd(pkg.localMonthly)}`).join(", ")} per month.`,
     "",
     "### Monthly care plans",
     "",

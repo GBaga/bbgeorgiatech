@@ -1,6 +1,7 @@
 // Single source of truth for every number on the site. Text (names, feature
 // lists, row labels) lives in messages/*.json under "Pricing"; change a price
 // here and it updates in every language, the JSON-LD and /llms.txt.
+// One price for everyone, in every country and language.
 
 export const CURRENCY = "USD";
 
@@ -14,31 +15,15 @@ export const MONTHS = 12;
 // Two packages, each payable once or monthly. A monthly plan includes the
 // Care plan, and its total is a little above "price + 12 months of Care"
 // (paying over time costs slightly more, never less):
-//   launch:   (990 + 12 × 59) / 12 = 141.50 → 149  · local (495 + 708) / 12 = 100.25 → 109
-//   business: (2,490 + 708) / 12 = 266.50 → 279    · local (1,245 + 708) / 12 = 162.75 → 169
-export const PACKAGES: { key: PackageKey; price: number; monthly: number; localMonthly: number; featured?: boolean }[] = [
-  { key: "launch", price: 990, monthly: 149, localMonthly: 109 },
-  { key: "business", price: 2490, monthly: 279, localMonthly: 169, featured: true },
+//   launch:   (990 + 12 × 59) / 12 = 141.50 → 149
+//   business: (2,490 + 708) / 12 = 266.50 → 279
+export const PACKAGES: { key: PackageKey; price: number; monthly: number; featured?: boolean }[] = [
+  { key: "launch", price: 990, monthly: 149 },
+  { key: "business", price: 2490, monthly: 279, featured: true },
 ];
 
 // Shops, portals and integrations: quoted individually, never a card.
 export const CUSTOM_FROM = 4990;
-
-// Local price: businesses registered in Georgia pay this share of one-time
-// project prices (packages and add-ons). Care plans cost the same for
-// everyone. Prices stay in USD everywhere.
-export const LOCAL_SHARE = 0.5;
-
-// The Georgian version of the site shows local prices as the main price,
-// always with a note saying who they are for.
-export const LOCAL_PRICE_LOCALE = "ka";
-export const usesLocalPrices = (locale: string) => locale === LOCAL_PRICE_LOCALE;
-export const localPrice = (price: number) => Math.round(price * LOCAL_SHARE);
-
-// What a visitor of this locale sees for a package.
-export function packagePrices(p: (typeof PACKAGES)[number], local: boolean) {
-  return { price: local ? localPrice(p.price) : p.price, monthly: local ? p.localMonthly : p.monthly };
-}
 
 export const packageByKey = (key: PackageKey) => PACKAGES.find((p) => p.key === key)!;
 
@@ -100,7 +85,12 @@ export const ADDONS: { key: string; price: number; unit: AddonUnit }[] = [
 ];
 
 // Small work outside packages and plans
-export const HOURLY = 45;
+export const HOURLY = 54;
+
+// On-time guarantee: if we are late for reasons on our side, the client gets
+// LATE_STEP % off for every full late week, up to LATE_CAP %.
+export const LATE_STEP = 5;
+export const LATE_CAP = 25;
 
 export const pad2 = (n: number) => String(n).padStart(2, "0");
 
@@ -112,12 +102,11 @@ export function formatUsd(amount: number) {
 }
 
 // Values for {launch} {business} {monthly} {businessMonthly} {care} {months}
-// in copy outside /pricing (hero note, home FAQ, nav), as this locale sees
-// them, so no old price can linger in a message file.
-export function priceParams(locale: string) {
-  const local = usesLocalPrices(locale);
-  const launch = packagePrices(packageByKey("launch"), local);
-  const business = packagePrices(packageByKey("business"), local);
+// in copy outside /pricing (hero note, home FAQ, nav), so no old price can
+// linger in a message file.
+export function priceParams() {
+  const launch = packageByKey("launch");
+  const business = packageByKey("business");
   return {
     launch: formatUsd(launch.price),
     business: formatUsd(business.price),
@@ -132,13 +121,11 @@ const addonPriceOf = (key: string) => ADDONS.find((a) => a.key === key)?.price ?
 
 // Home "Services": the lowest real price behind each service, derived from the
 // packages and add-ons above so the section can never show a stale price.
-export function servicePrices(locale: string) {
-  const local = usesLocalPrices(locale);
-  const project = (n: number) => (local ? localPrice(n) : n);
+export function servicePrices() {
   return {
-    website: project(packageByKey("launch").price),
-    shop: project(packageByKey("business").price + addonPriceOf("shop")),
-    google: project(addonPriceOf("localSeo")),
+    website: packageByKey("launch").price,
+    shop: packageByKey("business").price + addonPriceOf("shop"),
+    google: addonPriceOf("localSeo"),
     care: CARE_PLANS[0].monthly,
   };
 }
