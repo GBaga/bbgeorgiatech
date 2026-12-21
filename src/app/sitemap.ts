@@ -12,9 +12,10 @@ const PRICING_UPDATED = '2026-12-21'
 const routes: { path: string; lastModified: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '', lastModified: '2026-12-21', changeFrequency: 'monthly' },
   { path: '/cookie-policy', lastModified: '2026-09-10', changeFrequency: 'yearly' },
-  { path: '/privacy-policy', lastModified: '2026-09-10', changeFrequency: 'yearly' },
+  { path: '/privacy-policy', lastModified: '2026-12-21', changeFrequency: 'yearly' },
   { path: '/terms-and-conditions', lastModified: PRICING_UPDATED, changeFrequency: 'yearly' },
   { path: '/pricing', lastModified: PRICING_UPDATED, changeFrequency: 'monthly' },
+  { path: '/google-business', lastModified: PRICING_UPDATED, changeFrequency: 'monthly' },
   ...READY_VERTICALS.map((v) => ({
     path: `/for/${v.slug}`,
     lastModified: PRICING_UPDATED,

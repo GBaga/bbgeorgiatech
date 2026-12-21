@@ -15,6 +15,7 @@ const ERROR_MESSAGE_KEYS: Record<string, string> = {
   ERR_SMTP_OFFLINE: "errSmtpOffline",
   ERR_TRANSMISSION_FAILED: "errTransmissionFailed",
   ERR_MAPS_URL: "errMapsUrl",
+  ERR_LISTING_NAME: "errListingName",
 };
 
 const INPUT_CLASS =
@@ -30,6 +31,7 @@ type Props = {
 
 export function ContactProtocol({ source = "contact" }: Props) {
   const t = useTranslations("ContactProtocol");
+  const tg = useTranslations("GoogleBusiness.form");
   const [status, setStatus] = useState<"idle" | "transmitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [mapsInvalid, setMapsInvalid] = useState(false);
@@ -65,12 +67,13 @@ export function ContactProtocol({ source = "contact" }: Props) {
     <>
       <div className="group relative">
         <label htmlFor="businessName" className={LABEL_CLASS}>
-          {isListing && "[03] "}BUSINESS_NAME <span className="normal-case tracking-normal text-neutral-500">({t("optional")})</span>
+          {isListing ? "[03] BUSINESS_NAME" : <>BUSINESS_NAME <span className="normal-case tracking-normal text-neutral-500">({t("optional")})</span></>}
         </label>
         <input
           type="text"
           id="businessName"
           name="businessName"
+          required={isListing}
           maxLength={150}
           autoComplete="organization"
           className={INPUT_CLASS}
@@ -122,18 +125,18 @@ export function ContactProtocol({ source = "contact" }: Props) {
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-2 h-2 bg-primary animate-pulse" />
-              <h3 className="font-mono text-sm tracking-widest text-primary uppercase">Sys_Protocol 04</h3>
+              <h3 className="font-mono text-sm tracking-widest text-primary uppercase">{isListing ? tg("eyebrow") : "Sys_Protocol 04"}</h3>
             </div>
             <h2 className="font-logo text-5xl md:text-7xl lg:text-[80px] text-neutral-50 mb-8 tracking-tighter uppercase leading-[0.9]">
-              {t("title1")} <br />
-              <span className="text-primary">{t("title2")}</span>
+              {isListing ? tg("title1") : t("title1")} <br />
+              <span className="text-primary">{isListing ? tg("title2") : t("title2")}</span>
             </h2>
             <div className="border-l-2 border-primary/50 pl-6 py-2 bg-gradient-to-r from-primary/5 to-transparent">
               <p className="font-mono text-neutral-400 text-sm md:text-base leading-relaxed">
-                {t("desc")}
+                {isListing ? tg("desc") : t("desc")}
               </p>
               <p className="font-mono text-neutral-500 text-xs md:text-sm leading-relaxed mt-2">
-                {t("desc2")}
+                {isListing ? tg("desc2") : t("desc2")}
               </p>
             </div>
             
@@ -266,12 +269,12 @@ export function ContactProtocol({ source = "contact" }: Props) {
 
                 <div className="group relative">
                   <label htmlFor="payload" className="absolute -top-3 left-4 bg-background-deep px-2 text-[10px] font-mono text-neutral-400 group-focus-within:text-primary transition-colors tracking-widest z-10">
-                    [{isListing ? "05" : "03"}] {isListing ? "ANYTHING_ELSE" : "YOUR_PROJECT"}
+                    {isListing ? <>[05] ANYTHING_ELSE <span className="normal-case tracking-normal text-neutral-500">({t("optional")})</span></> : "[03] YOUR_PROJECT"}
                   </label>
                   <textarea
                     id="payload"
                     name="payload"
-                    required
+                    required={!isListing}
                     maxLength={5000}
                     rows={5}
                     className="w-full bg-transparent border border-white/10 px-5 py-5 text-neutral-50 focus:outline-none focus:border-primary transition-colors font-mono text-sm resize-none placeholder:text-neutral-600 leading-relaxed disabled:cursor-not-allowed"
@@ -296,7 +299,7 @@ export function ContactProtocol({ source = "contact" }: Props) {
                 >
                   <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
                   <div className="flex flex-col gap-2">
-                    <p>{t("success1")}</p>
+                    <p>{isListing ? t("successListing") : t("success1")}</p>
                     <div className="mt-2 p-3 bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 font-bold tracking-wider uppercase text-[10px] flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>{t("success2")}</span>
@@ -312,7 +315,7 @@ export function ContactProtocol({ source = "contact" }: Props) {
               >
                 <div className="absolute inset-0 w-0 bg-primary transition-all duration-500 ease-out group-hover:w-full z-0 group-disabled:w-0" />
                 <span className="relative z-10 font-mono text-sm text-neutral-400 group-hover:text-background-deep group-disabled:group-hover:text-neutral-400 font-bold tracking-[0.2em] transition-colors duration-500">
-                  {status === "idle" && t("btnIdle")}
+                  {status === "idle" && (isListing ? t("btnListing") : t("btnIdle"))}
                   {status === "transmitting" && t("btnTx")}
                   {status === "success" && t("btnSuccess")}
                   {status === "error" && t("btnError")}
