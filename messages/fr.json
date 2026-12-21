@@ -309,7 +309,15 @@
       "Garantie de délai",
       "Prix fixe",
       "Réponse sous 24 heures"
-    ]
+    ],
+    "optional": "facultatif",
+    "mapsToggle": "Sur Google Maps ? Ajoutez votre fiche (facultatif)",
+    "placeholderBusiness": "Nom de l'entreprise tel qu'il apparaît sur Google",
+    "mapsHint": "Dans Google Maps, ouvrez votre entreprise, touchez Partager et copiez le lien.",
+    "errMapsUrl": "Ce lien ne ressemble pas à un lien Google Maps. Ouvrez votre entreprise dans Google Maps, touchez Partager et copiez le lien.",
+    "placeholderListing": "Quelque chose à savoir ? (ex. horaires erronés, aucun avis, accès propriétaire perdu)",
+    "gdpr": "Nous utilisons ces informations uniquement pour vous répondre. Nous ne les partageons pas, ne vous ajoutons à aucune liste d'envoi et les supprimons sur demande.",
+    "gdprLink": "Politique de confidentialité"
   },
   "EmailReceipt": {
     "subject": "Message bien reçu : BBGeorgiaTech",
