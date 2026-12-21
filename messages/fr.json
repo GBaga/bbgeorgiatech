@@ -75,7 +75,7 @@
     "badge3Title": "Bagauri Bonds",
     "badge3Val": "Soutenu par le Groupe",
     "badge4Title": "Résiliable à tout moment",
-    "badge4Val": "Préavis de 30 jours"
+    "badge4Val": "Facturation arrêtée en fin de mois"
   },
   "CoreCompetencies": {
     "precisionEngineering": "Site, ventes, Google et maintenance. Au même endroit, à prix fixe.",
@@ -147,7 +147,7 @@
     "q1": "Combien coûte un nouveau site web ?",
     "a1": "Le forfait Launch coûte {launch} et Business {business}. Vous pouvez payer en {parts} fois sans intérêts, à partir de {part} par versement. Chaque projet reçoit un devis fixe sous 24 heures après une consultation gratuite ; tous les forfaits et options sont sur la page Tarifs.",
     "q2": "Proposez-vous une maintenance mensuelle ?",
-    "a2": "Oui. Les plans de maintenance commencent à {care} par mois et couvrent l'hébergement, le SSL, les sauvegardes quotidiennes, les mises à jour de sécurité et la surveillance 24/7. Care+ ajoute des modifications mensuelles, un rapport et la mise à jour de la fiche Google Business. En annuel, 2 mois sont offerts ; résiliable à tout moment avec un préavis de 30 jours.",
+    "a2": "Oui. Les plans de maintenance commencent à {care} par mois et couvrent l'hébergement, le SSL, les sauvegardes quotidiennes, les mises à jour de sécurité et la surveillance 24/7. Care+ ajoute des modifications mensuelles, un rapport et Google Care : publications, demandes d’avis et réponses sur votre fiche Google. En annuel, 2 mois sont offerts ; résiliable à tout moment, la facturation s’arrête à la fin du mois.",
     "q3": "Combien de temps faut-il pour créer un site web ?",
     "a3": "La plupart des sites d’entreprise sont en ligne en 3 semaines environ, du premier appel au lancement : Launch prend en général 2 à 3 semaines, Business 3 à 4, et les projets sur mesure plus importants 5 à 8. Votre devis indique la date de lancement exacte.",
     "q4": "Travaillez-vous avec des clients internationaux ?",
@@ -251,7 +251,7 @@
       "Textes : les forfaits incluent la rédaction des principaux textes du site, à partir d’un questionnaire ou d’un appel avec vous. Vous les relisez et les validez avant le lancement.",
       "Paiement en plusieurs fois : au lieu du paiement 50/50 ci-dessus, vous pouvez régler le prix du projet en 3 versements égaux sans intérêts : le premier au début des travaux, le deuxième à la validation du design et le dernier au lancement ou 30 jours après la validation du design, selon ce qui arrive en premier. Le premier versement compte comme acompte pour la garantie de remboursement partiel.",
       "Propriété : après paiement complet, le site, son design, son code et l’accès à l’administration vous appartiennent.",
-      "Les plans de maintenance sont facturés d’avance, au mois ou à l’année (l’annuel inclut 2 mois offerts), et peuvent être résiliés avec un préavis écrit de 30 jours. Les heures non utilisées ne sont pas reportées au mois suivant.",
+      "Les plans de maintenance sont facturés d’avance, au mois ou à l’année (l’annuel inclut 2 mois offerts). Un plan mensuel est résiliable à tout moment ; la facturation s’arrête à la fin du mois en cours. Les heures non utilisées ne sont pas reportées au mois suivant.",
       "Si vous résiliez un plan de maintenance annuel avant son terme, nous remboursons le montant payé au prorata des mois complets restants.",
       "Portfolio : BBGeorgiaTech peut présenter le site réalisé - son nom, des captures d’écran et un lien - dans son portfolio et ses supports marketing."
     ]
@@ -364,6 +364,11 @@
       "title1": "Forfaits",
       "title2": "Site Web",
       "subtitle": "Deux forfaits. Payez en une fois, ou en 3 versements égaux sans intérêts. Le site est à vous dès le lancement.",
+      "trust": [
+        "Prix fixe",
+        "En retard ? Vous payez moins",
+        "Tout à votre nom"
+      ],
       "launch": {
         "name": "Launch",
         "tagline": "Un site professionnel qui vous rend visible et fait sonner le téléphone.",
@@ -375,7 +380,7 @@
           "Mobile, tablette et ordinateur",
           "1 langue",
           "Formulaire de contact, boutons d'appel et WhatsApp, Google Maps",
-          "SEO de base + configuration de la fiche Google Business",
+          "SEO de base + Google Listing Fix inclus (valeur 290 $)",
           "30 jours de corrections gratuites après le lancement"
         ]
       },
@@ -408,7 +413,7 @@
         "revisions": "Révisions du design",
         "contact": "Formulaire, boutons d'appel et WhatsApp",
         "seo": "SEO",
-        "gbp": "Configuration de la fiche Google Business",
+        "googleFix": "Google Listing Fix (valeur 290 $)",
         "cms": "Modification autonome (CMS)",
         "booking": "Réservation en ligne / formulaire de devis",
         "analytics": "Suivi des appels et formulaires",
@@ -446,7 +451,7 @@
         },
         "carePlus": {
           "name": "Care+",
-          "tagline": "Plus des modifications et un rapport chaque mois."
+          "tagline": "Care et Google Care réunis : modifications, rapport mensuel et fiche Google entretenue."
         }
       },
       "rows": {
@@ -460,12 +465,13 @@
         "fixes": "Correction des bugs techniques",
         "edits": "Modifications de textes, photos et prix",
         "report": "Rapport mensuel : visites, demandes, vitesse",
-        "gbp": "Mises à jour de la fiche Google Business",
+        "googleCare": "Google Care : 2 publications par mois, demandes d’avis, réponses sous 2 jours ouvrés",
+        "mapScan": "Suivi des positions sur la carte pour 3 mots-clés",
         "seoCheck": "Contrôle SEO",
         "response": "Délai de réponse"
       },
       "terms": [
-        "Facturation mensuelle ; résiliable à tout moment avec un préavis de 30 jours.",
+        "Facturation mensuelle ; résiliable à tout moment, la facturation s’arrête à la fin du mois.",
         "Payez à l'année et obtenez 2 mois offerts.",
         "Résiliez un plan annuel avant terme et soyez remboursé des mois restants.",
         "Les heures non utilisées ne sont pas reportées au mois suivant.",
@@ -486,18 +492,34 @@
         "payments": "Paiements en ligne : Stripe, PayPal ou banque",
         "shop": "Boutique en ligne en plus du forfait Business",
         "logo": "Logo",
-        "localSeo": "SEO local : optimisation Google Business et inscription sur 10 cartes et annuaires (Apple Plans, Bing, Facebook…)"
+        "googleFix": "Google Listing Fix : votre fiche Google bien configurée (déjà incluse dans les deux forfaits)",
+        "listings": "Map & Directory Listings : votre entreprise sur Apple Plans, Bing, Yelp et plus (sans Google)"
       },
       "units": {
         "from": "à partir de {price}",
         "perPage": "/ page",
         "perHour": "/ heure"
       },
-      "localSeoInfo": {
+      "listingsInfo": {
         "summary": "Ce qui est inclus",
         "core": "Inscription sur :",
-        "extra": "+ 3 choisis selon votre secteur, par ex. TripAdvisor, Booking.com ou des annuaires locaux.",
+        "extra": "+ 3 à 5 choisis selon votre pays et votre secteur, par ex. TripAdvisor, Booking.com ou des annuaires locaux.",
         "note": "Les profils sont créés à votre nom et nous sommes ajoutés comme gestionnaires. Certaines plateformes vérifient la propriété par appel, SMS ou vidéo, ce qui peut prendre quelques jours."
+      },
+      "googleFixInfo": {
+        "summary": "Ce qui est inclus",
+        "items": [
+          "Audit complet et remise en ordre de votre fiche Google Business",
+          "Catégorie principale choisie d’après vos meilleurs concurrents",
+          "Services, produits, attributs, horaires et description",
+          "Réponses à jusqu’à 50 avis existants",
+          "Vos photos ajoutées et organisées",
+          "Lien de suivi (UTM) pour voir les visites venant de Google",
+          "Nom, adresse et téléphone vérifiés avec votre site",
+          "Spam et fausses fiches autour de vous signalés à Google",
+          "Comparaison des positions 30 jours plus tard"
+        ],
+        "note": "Réalisé sous 7 jours à partir de notre accès gestionnaire à une fiche validée. Une nouvelle fiche doit d’abord être validée par Google, ce qui peut prendre 1 à 3 semaines. Les photos viennent de vous ; une séance photo à Tbilissi est possible en option. Payable d’avance."
       }
     },
     "guarantee": {
@@ -657,8 +679,8 @@
     },
     "trust": [
       "Prix fixe",
-      "Délai garanti",
-      "Le site vous appartient"
+      "En retard ? Vous payez moins",
+      "Tout à votre nom"
     ]
   },
   "Verticals": {
