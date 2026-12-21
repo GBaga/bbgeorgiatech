@@ -59,7 +59,7 @@ export function PricingTeaser() {
     { key: "care", name: t("care.plans.care.name"), tagline: t("care.plans.care.tagline"), value: CARE_PLANS[0].monthly, per: t("ui.perMonth"), meta: t("care.eyebrow"), href: "/pricing#care" },
   ];
 
-  // "from $990" / "$990-დან" — split the localized pattern around the number
+  // "from $990" / "$990-დან" - split the localized pattern around the number
   // so only the number animates.
   const [fromBefore, fromAfter] = t("ui.from", { price: "§" }).split("§");
 

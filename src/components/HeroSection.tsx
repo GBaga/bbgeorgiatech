@@ -51,7 +51,7 @@ export const GridLight = () => {
 
   useEffect(() => {
     // Reads document.documentElement dimensions, so it can only run after
-    // mount — there is no way to compute this during render.
+    // mount - there is no way to compute this during render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     generateAndSetPath();
   }, []);

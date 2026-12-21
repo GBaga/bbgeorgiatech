@@ -15,7 +15,7 @@ import { VERTICALS } from "../../data/verticals";
 // pointer tilt and the "/for/…" hint under the city. Each building links to
 // its /for/[slug] page. Phones get HeroCircuitStrip instead.
 //
-// Plan coordinates: two rows of 80px lots (y 0–80 and 160–240) either side of
+// Plan coordinates: two rows of 80px lots (y 0-80 and 160-240) either side of
 // a street (centre y 120), four columns 140px apart.
 
 const LOT = 80;

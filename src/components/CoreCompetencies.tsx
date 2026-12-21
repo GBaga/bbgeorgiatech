@@ -19,7 +19,7 @@ export function CoreCompetencies() {
   // viewport; it fills the line in the desktop pillar.
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start center", "end center"] });
 
-  // S2: the service crossing the middle of the viewport is "active" — it gets
+  // S2: the service crossing the middle of the viewport is "active" - it gets
   // the same look as hover, so the effect also works on touch screens.
   const [active, setActive] = useState(-1);
   useMotionValueEvent(scrollYProgress, "change", () => {

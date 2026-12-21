@@ -2,7 +2,7 @@ import en from "../../../messages/en.json";
 import { ADDONS, CARE_PLANS, CUSTOM_FROM, HOURLY, MONTHS, PACKAGES, formatUsd } from "../../data/pricing";
 import { PROJECTS, READY_VERTICALS } from "../../data/verticals";
 
-// /llms.txt — a plain-Markdown summary for AI assistants. Generated from the
+// /llms.txt - a plain-Markdown summary for AI assistants. Generated from the
 // same data and English copy as the pricing and industry pages, so prices and
 // industries can never drift out of sync with the site. Built once, static.
 export const dynamic = "force-static";
@@ -30,15 +30,15 @@ export function GET() {
     "",
     ...PACKAGES.map((pkg) => {
       const m = p.packages[pkg.key];
-      return `- **${m.name}** — from ${formatUsd(pkg.price)} one-time, or ${formatUsd(pkg.monthly)} / month for ${MONTHS} months with the Care plan included (the site is the client's after the last payment). ${m.weeks}. ${m.tagline} Includes: ${m.features.join("; ")}.`;
+      return `- **${m.name}** - from ${formatUsd(pkg.price)} one-time, or ${formatUsd(pkg.monthly)} / month for ${MONTHS} months with the Care plan included (the site is the client's after the last payment). ${m.weeks}. ${m.tagline} Includes: ${m.features.join("; ")}.`;
     }),
-    `- **Custom projects** (online shops, client portals, integrations) — quoted individually, from ${formatUsd(CUSTOM_FROM)}.`,
+    `- **Custom projects** (online shops, client portals, integrations) - quoted individually, from ${formatUsd(CUSTOM_FROM)}.`,
     "",
     "### Monthly care plans",
     "",
     ...CARE_PLANS.map((c) => {
       const m = p.care.plans[c.key];
-      return `- **${m.name}** — ${formatUsd(c.monthly)} / month. ${m.tagline}`;
+      return `- **${m.name}** - ${formatUsd(c.monthly)} / month. ${m.tagline}`;
     }),
     "",
     ...p.care.terms.map((t) => `- ${t}`),
@@ -64,7 +64,7 @@ export function GET() {
     "",
     "## Contact",
     "",
-    `- [Contact form / free consultation](${BASE}#contact) — fixed quote within 24 hours`,
+    `- [Contact form / free consultation](${BASE}#contact) - fixed quote within 24 hours`,
     "- Email: bbgeorgiatech@gmail.com",
     "",
     "## Legal",

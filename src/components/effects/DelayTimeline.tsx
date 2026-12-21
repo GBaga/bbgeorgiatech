@@ -21,7 +21,7 @@ export function DelayTimeline({ rows, caption }: { rows: { label: string; value:
                 transition={{ duration: 0.8, delay: 0.2 + i * 0.2, ease: [0.22, 1, 0.36, 1] }}
               />
             </span>
-            <span className="text-right text-primary tabular-nums">−{r.value}%</span>
+            <span className="text-right text-primary tabular-nums">-{r.value}%</span>
           </li>
         ))}
       </ul>

@@ -37,7 +37,7 @@ function Clock({ time }: { time: string }) {
 const MIN = 5;
 const MAX = 500;
 
-// "How many extra clients a month pay for the monthly plan?" — the visitor
+// "How many extra clients a month pay for the monthly plan?" - the visitor
 // types their own average order value, so the number is theirs, not ours.
 function PaybackCalculator() {
   const t = useTranslations("Pricing");
@@ -104,7 +104,7 @@ function PaybackCalculator() {
               transition={{ duration: 0.2 }}
               className="font-logo text-2xl md:text-3xl uppercase tracking-tighter text-primary"
             >
-              {clients === null ? "—" : t("why.calc.result", { n: clients })}
+              {clients === null ? "-" : t("why.calc.result", { n: clients })}
             </motion.p>
           </AnimatePresence>
         </div>
@@ -115,7 +115,7 @@ function PaybackCalculator() {
   );
 }
 
-// "What does a website give you?" — for small businesses that don't yet see
+// "What does a website give you?" - for small businesses that don't yet see
 // the point of a site. Real-life scenarios instead of tech terms, a payback
 // calculator, and three common objections. No invented statistics.
 export function WhyWebsite() {

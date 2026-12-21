@@ -6,7 +6,7 @@ const locales = ['en', 'fr', 'ka'] as const
 // Pricing update: one price for everyone (local Georgia price removed)
 const PRICING_UPDATED = '2026-12-21'
 
-// Real last-modified dates per route — update the date here when a route's
+// Real last-modified dates per route - update the date here when a route's
 // content actually changes. A build-time `new Date()` tells crawlers every
 // page changed on every deploy, which trains them to ignore the signal.
 const routes: { path: string; lastModified: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [

@@ -149,11 +149,11 @@
     "q2": "Do you offer monthly maintenance?",
     "a2": "Yes. Care plans start at {care} a month and cover hosting, SSL, daily backups, security updates and 24/7 monitoring. Care+ adds monthly edits, a report and Google Business updates. Pay yearly and get 2 months free; cancel any time with 30 days' notice.",
     "q3": "How long does it take to build a website?",
-    "a3": "Most business websites go live in about 3 weeks, from the first call to launch: Launch usually takes 2–3 weeks, Business 3–4, and larger custom projects 5–8. Your quote includes the exact launch date.",
+    "a3": "Most business websites go live in about 3 weeks, from the first call to launch: Launch usually takes 2-3 weeks, Business 3-4, and larger custom projects 5-8. Your quote includes the exact launch date.",
     "q4": "Do you work with international clients?",
     "a4": "Absolutely. We're based in Georgia and work with clients in any country, in English, French or Georgian, by email, WhatsApp or video call.",
     "q5": "Can I update my own website after it's built?",
-    "a5": "Yes. With the Business package you edit texts, photos and prices yourself in a simple editor — no technical knowledge needed — and we record a short walkthrough video for you. On the Launch package, just send us your changes: they're covered by the Care+ plan."
+    "a5": "Yes. With the Business package you edit texts, photos and prices yourself in a simple editor - no technical knowledge needed - and we record a short walkthrough video for you. On the Launch package, just send us your changes: they're covered by the Care+ plan."
   },
   "TestimonialsSection": {
     "title1": "Client",
@@ -167,7 +167,7 @@
   },
   "CookiePolicy": {
     "title": "Cookie Policy",
-    "metaDescription": "How BBGeorgiaTech uses cookies and browser storage — including Google Analytics — and how to manage or withdraw your consent at any time.",
+    "metaDescription": "How BBGeorgiaTech uses cookies and browser storage - including Google Analytics - and how to manage or withdraw your consent at any time.",
     "lastUpdated": "Last Updated:",
     "h1": "How We Use Cookies",
     "p1": "We use standard HTTP cookies and browser LocalStorage to improve your experience on our website. A \"cookie\" is a small text file downloaded onto your device when you visit our site, allowing us to remember your preferences and understand how you use our services.",
@@ -246,7 +246,7 @@
     "proj": [
       "Payment: for one-time projects, 50% of the project price is due before work starts and the remaining 50% at launch. All prices are in US dollars (USD).",
       "On-time delivery guarantee: if we miss the agreed launch date for reasons on our side, you receive a 5% discount on the project price for each full week of delay, up to a maximum of 25%. The discount is deducted from the final payment.",
-      "The launch date moves accordingly when a delay is caused on your side — for example late content, materials, feedback, approvals or payments — or by changes to the agreed scope.",
+      "The launch date moves accordingly when a delay is caused on your side - for example late content, materials, feedback, approvals or payments - or by changes to the agreed scope.",
       "Partial refund: if you are not satisfied with the design concept after two rounds of revisions, you may end the project before development starts. We then refund 50% of your deposit; the rest covers the design work already done. Once development has started, the deposit is no longer refundable.",
       "Texts: packages include writing the main texts of the website, based on one questionnaire or call with you. You review and approve them before launch.",
       "Monthly payment plan: instead of the 50/50 payment above, the Launch or Business package and the Care plan can be paid in 12 monthly instalments, starting when work begins. The partial refund guarantee does not apply to the monthly payment plan.",
@@ -254,17 +254,17 @@
       "Ownership: after full payment, the website, its design, its code and admin access belong to you.",
       "Care plans are billed in advance, monthly or yearly (yearly includes 2 months free), and can be cancelled with 30 days’ written notice. Unused hours do not roll over to the next month.",
       "If you cancel a yearly care plan early, we refund the amount paid in proportion to the full months remaining.",
-      "Portfolio: BBGeorgiaTech may show the finished website — its name, screenshots and a link — in its portfolio and marketing materials."
+      "Portfolio: BBGeorgiaTech may show the finished website - its name, screenshots and a link - in its portfolio and marketing materials."
     ]
   },
   "DeployedSystems": {
     "title2": "Portfolio",
     "m1": "From first conversation to live site in just 2 weeks: a fast, clear site for a law firm, built to make requesting a consultation easy.",
     "m2": "A three-language site for a renovation company working in Tbilisi, Rustavi and Telavi. The team publishes new projects and services themselves, without code.",
-    "m3": "Live booking engine, Cloudinary image delivery, and multi-currency listings — all under 1.5s on mobile. The back-office panel lets owners create invoices, manage bookings, and run daily operations entirely from a phone.",
+    "m3": "Live booking engine, Cloudinary image delivery, and multi-currency listings - all under 1.5s on mobile. The back-office panel lets owners create invoices, manage bookings, and run daily operations entirely from a phone.",
     "m5": "An organisation's in-house sports portal: football, basketball and futsal championships, with scores and standings updated live.",
     "eyebrow": "Selected work",
-    "subtitle": "Real businesses, live sites — built to bring in calls, bookings and clients.",
+    "subtitle": "Real businesses, live sites - built to bring in calls, bookings and clients.",
     "projectsLabel": "projects",
     "visit": "Visit site",
     "scrollHint": "Scroll to flip through the projects",
@@ -294,7 +294,7 @@
     "privacyVal": "Your data is safe",
     "placeholder1": "Company / Name",
     "placeholder2": "Email Address",
-    "placeholder3": "Tell us about your project — what do you need?",
+    "placeholder3": "Tell us about your project - what do you need?",
     "errorPrefix": "Something went wrong:",
     "errValidation": "Please check your name, email, and message and try again.",
     "errRateLimited": "Too many submissions from this connection. Please wait a few minutes and try again.",
@@ -335,7 +335,7 @@
   },
   "Pricing": {
     "meta": {
-      "title": "Pricing — Website Packages & Care Plans | BBGeorgiaTech",
+      "title": "Pricing - Website Packages & Care Plans | BBGeorgiaTech",
       "description": "Fixed-price websites from {launch}: two packages, pay once or monthly, care plans from {care} and an on-time guarantee."
     },
     "ui": {
@@ -353,7 +353,7 @@
       "eyebrow": "Pricing",
       "title1": "Clear",
       "title2": "Prices.",
-      "subtitle": "Fixed-price websites for small businesses. Pay once or monthly — no hidden fees, and you know the cost before we start.",
+      "subtitle": "Fixed-price websites for small businesses. Pay once or monthly - no hidden fees, and you know the cost before we start.",
       "badges": [
         "Fixed price",
         "All prices in USD",
@@ -364,11 +364,11 @@
       "eyebrow": "Packages",
       "title1": "Website",
       "title2": "Packages",
-      "subtitle": "Two packages. Pay once, or monthly over 12 months — after the last payment the site is yours.",
+      "subtitle": "Two packages. Pay once, or monthly over 12 months - after the last payment the site is yours.",
       "launch": {
         "name": "Launch",
         "tagline": "A professional site that gets you found and gets you calls.",
-        "weeks": "2–3 weeks",
+        "weeks": "2-3 weeks",
         "features": [
           "Up to 5 pages or one long landing page",
           "We write the texts for you",
@@ -383,11 +383,11 @@
       "business": {
         "name": "Business",
         "tagline": "For businesses that want clients to book, order or request a quote online.",
-        "weeks": "3–4 weeks",
+        "weeks": "3-4 weeks",
         "features": [
           "Everything in Launch",
           "Up to 12 pages",
-          "2–3 languages with multilingual SEO",
+          "2-3 languages with multilingual SEO",
           "Online booking, connected to the tool you already use, or a multi-step quote form",
           "Edit text, photos and prices yourself (CMS)",
           "Blog / news section",
@@ -417,8 +417,8 @@
       }
     },
     "values": {
-      "weeks2to3": "2–3 weeks",
-      "weeks3to4": "3–4 weeks",
+      "weeks2to3": "2-3 weeks",
+      "weeks3to4": "3-4 weeks",
       "addon": "Add-on",
       "basic": "Basic",
       "advanced": "Advanced + schema",
@@ -433,7 +433,7 @@
       "eyebrow": "Monthly plans",
       "title1": "Care",
       "title2": "Plans",
-      "subtitle": "Your site stays fast, secure and up to date — without you having to think about it.",
+      "subtitle": "Your site stays fast, secure and up to date - without you having to think about it.",
       "monthly": "Monthly",
       "yearly": "Yearly",
       "save": "2 months free",
@@ -508,7 +508,7 @@
       "g1Title": "On-time delivery",
       "g1Text": "If we miss the agreed launch date for reasons on our side, you get 5% off for every week of delay, up to 25%. Delays caused by late content or feedback don't count.",
       "g2Title": "Partial refund",
-      "g2Text": "If you don't like the design concept after two rounds of revisions, we refund 50% of your deposit and stop the project — before any development starts.",
+      "g2Text": "If you don't like the design concept after two rounds of revisions, we refund 50% of your deposit and stop the project - before any development starts.",
       "termsLink": "Full terms",
       "seal": "On-time guarantee · BBGEORGIATECH",
       "timelineCaption": "Discount per late week",
@@ -533,7 +533,7 @@
         },
         {
           "title": "Launch & final 50%",
-          "text": "The remaining 50% is due at launch — or your monthly payments simply continue. Then your support period begins."
+          "text": "The remaining 50% is due at launch - or your monthly payments simply continue. Then your support period begins."
         }
       ],
       "payTitle": "Payment",
@@ -541,9 +541,9 @@
       "provideTitle": "What you provide",
       "provide": [
         "Your logo and brand colours (or order a logo as an add-on)",
-        "Answers to a short questionnaire or a call — we write the texts",
+        "Answers to a short questionnaire or a call - we write the texts",
         "Photos of your work, team or place",
-        "Access to your domain — or we register one for you"
+        "Access to your domain - or we register one for you"
       ]
     },
     "faq": {
@@ -576,7 +576,7 @@
         },
         {
           "q": "Can I upgrade later?",
-          "a": "Yes. Start with the Launch package and add pages, languages, booking or a shop later — you only pay for the added scope."
+          "a": "Yes. Start with the Launch package and add pages, languages, booking or a shop later - you only pay for the added scope."
         }
       ]
     },
@@ -610,7 +610,7 @@
       "eyebrow": "Why a website",
       "title1": "People are already looking for you.",
       "title2": "The question is whether they find you.",
-      "subtitle": "When someone needs a tradesperson, a doctor or a place to stay, they search Google first. If you aren’t there, they call your competitor — and you never even hear about it.",
+      "subtitle": "When someone needs a tradesperson, a doctor or a place to stay, they search Google first. If you aren’t there, they call your competitor - and you never even hear about it.",
       "scenarios": [
         {
           "time": "23:04",
@@ -621,19 +621,19 @@
         {
           "time": "11:30",
           "title": "“How much?” a hundred times a day",
-          "text": "You answer the same question between clients — by phone, on Instagram, on WhatsApp. On a website, your services, prices and hours are written once.",
+          "text": "You answer the same question between clients - by phone, on Instagram, on WhatsApp. On a website, your services, prices and hours are written once.",
           "punch": "Fewer messages, more time for the work."
         },
         {
           "time": "16:45",
           "title": "The visitor who can’t read your language",
           "text": "A tourist or expat looks for the best place in town. Your Instagram is in one language; your competitor’s website is in three.",
-          "punch": "Your site speaks your language — and your client’s."
+          "punch": "Your site speaks your language - and your client’s."
         },
         {
           "time": "09:00",
           "title": "Instagram isn’t yours",
-          "text": "Algorithms change, accounts get blocked, fewer people see each post. Your website and domain belong to you — and a business with a website simply looks more serious.",
+          "text": "Algorithms change, accounts get blocked, fewer people see each post. Your website and domain belong to you - and a business with a website simply looks more serious.",
           "punch": "Social media introduces you. A website earns trust."
         },
         {
@@ -664,7 +664,7 @@
         },
         {
           "q": "“It’s expensive.”",
-          "a": "{monthly} a month — often less than a single month of advertising."
+          "a": "{monthly} a month - often less than a single month of advertising."
         }
       ],
       "closing1": "We don’t promise miracles.",
@@ -745,7 +745,7 @@
         },
         "quote": {
           "title": "Quote request form",
-          "text": "Clients describe the job, add photos and their address — you get everything in one email."
+          "text": "Clients describe the job, add photos and their address - you get everything in one email."
         },
         "gallery": {
           "title": "Before / after gallery",
@@ -768,7 +768,7 @@
       "faq": [
         {
           "q": "How fast can my site be live?",
-          "a": "A Launch site usually goes live in 2–3 weeks. We write the texts; you send your logo and photos of your work."
+          "a": "A Launch site usually goes live in 2-3 weeks. We write the texts; you send your logo and photos of your work."
         },
         {
           "q": "Can I add new project photos myself?",
@@ -776,7 +776,7 @@
         },
         {
           "q": "Will it help me show up on Google Maps?",
-          "a": "We set up and optimize your Google Business Profile and build local SEO into the site. Rankings depend on competition and reviews, so we don't promise positions — but the foundation will be done right."
+          "a": "We set up and optimize your Google Business Profile and build local SEO into the site. Rankings depend on competition and reviews, so we don't promise positions - but the foundation will be done right."
         },
         {
           "q": "I already have a Facebook page. Why do I need a website?",
@@ -820,7 +820,7 @@
         },
         {
           "title": "Clients can't tell what you specialize in",
-          "text": "When all your services sit on one page, people don't see that you handle exactly their case — and keep searching."
+          "text": "When all your services sit on one page, people don't see that you handle exactly their case - and keep searching."
         },
         {
           "title": "International clients can't read your site",
@@ -832,7 +832,7 @@
       "features": {
         "practice": {
           "title": "Practice area pages",
-          "text": "A page for every service, written for the client's question — and for the way people search."
+          "text": "A page for every service, written for the client's question - and for the way people search."
         },
         "team": {
           "title": "Team profiles",
@@ -848,14 +848,14 @@
         },
         "insights": {
           "title": "Articles & insights",
-          "text": "Publish legal or financial updates yourself — they build authority and bring search traffic."
+          "text": "Publish legal or financial updates yourself - they build authority and bring search traffic."
         },
         "languages": {
           "title": "Several languages",
           "text": "Proper multilingual pages with correct SEO for each language, not machine-translated copies."
         }
       },
-      "recommend": "Most firms need the Business package: up to 12 pages for your practice areas and team, 2–3 languages, consultation booking and articles you publish yourself. The Launch package works for a solo practitioner with a few core services.",
+      "recommend": "Most firms need the Business package: up to 12 pages for your practice areas and team, 2-3 languages, consultation booking and articles you publish yourself. The Launch package works for a solo practitioner with a few core services.",
       "faq": [
         {
           "q": "Can you write the texts for our services?",
@@ -946,7 +946,7 @@
           "text": "Welcome expats and international patients in their own language."
         }
       },
-      "recommend": "Most practices need the Business package: online booking, specialist profiles, 2–3 languages and texts and prices you can update yourself. A solo therapist can start with the Launch package and add booking as an add-on.",
+      "recommend": "Most practices need the Business package: online booking, specialist profiles, 2-3 languages and texts and prices you can update yourself. A solo therapist can start with the Launch package and add booking as an add-on.",
       "faq": [
         {
           "q": "Is the site compliant with health-data rules like GDPR or HIPAA?",
@@ -962,7 +962,7 @@
         },
         {
           "q": "Will my site look clinical and cold?",
-          "a": "No. We design calm, warm sites with your real photos and a tone that fits your practice — still in a clear, modern style."
+          "a": "No. We design calm, warm sites with your real photos and a tone that fits your practice - still in a clear, modern style."
         }
       ],
       "final": {
@@ -1014,7 +1014,7 @@
       "features": {
         "booking": {
           "title": "Online booking 24/7",
-          "text": "Clients choose a service, a master and a time — through Booksy, Fresha or another tool you prefer."
+          "text": "Clients choose a service, a master and a time - through Booksy, Fresha or another tool you prefer."
         },
         "gallery": {
           "title": "Portfolio gallery",
@@ -1037,7 +1037,7 @@
           "text": "Your Google reviews shown on the site, where new clients decide."
         }
       },
-      "recommend": "Most salons need the Business package: online booking, a gallery and price list you update yourself, team profiles and 2–3 languages. A single master can start with the Launch package and add booking as an add-on.",
+      "recommend": "Most salons need the Business package: online booking, a gallery and price list you update yourself, team profiles and 2-3 languages. A single master can start with the Launch package and add booking as an add-on.",
       "faq": [
         {
           "q": "I already use Booksy or Fresha. Can I keep it?",
@@ -1045,7 +1045,7 @@
         },
         {
           "q": "Can the site show my Instagram posts?",
-          "a": "We can link your Instagram and feature your best work in a fast, well-organized gallery — which also works on Google, unlike an embedded feed."
+          "a": "We can link your Instagram and feature your best work in a fast, well-organized gallery - which also works on Google, unlike an embedded feed."
         },
         {
           "q": "Can I change prices myself?",
@@ -1089,7 +1089,7 @@
       "problems": [
         {
           "title": "Booking platforms take a cut of every stay",
-          "text": "Commissions on every reservation add up quickly — and the platform, not you, keeps the guest relationship."
+          "text": "Commissions on every reservation add up quickly - and the platform, not you, keeps the guest relationship."
         },
         {
           "title": "Guests can't read about you in their language",
@@ -1105,7 +1105,7 @@
       "features": {
         "booking": {
           "title": "Direct booking & inquiries",
-          "text": "Guests check dates and send a booking request or book online — without platform commission."
+          "text": "Guests check dates and send a booking request or book online - without platform commission."
         },
         "languages": {
           "title": "Multilingual by default",
@@ -1128,7 +1128,7 @@
           "text": "Guest reviews from Google and other platforms, displayed where travellers decide."
         }
       },
-      "recommend": "Most hospitality businesses need the Business package: 2–3 languages, booking or inquiry forms, large galleries and content you update yourself. Add online payments as an add-on, or ask us for a full booking engine or more languages.",
+      "recommend": "Most hospitality businesses need the Business package: 2-3 languages, booking or inquiry forms, large galleries and content you update yourself. Add online payments as an add-on, or ask us for a full booking engine or more languages.",
       "faq": [
         {
           "q": "Should I leave Booking.com or Airbnb?",
@@ -1140,7 +1140,7 @@
         },
         {
           "q": "Which languages should my site have?",
-          "a": "The ones your guests speak. We look at where your current guests come from and recommend 2–3 languages to start."
+          "a": "The ones your guests speak. We look at where your current guests come from and recommend 2-3 languages to start."
         },
         {
           "q": "Can I update prices and availability myself?",
@@ -1180,7 +1180,7 @@
       "problems": [
         {
           "title": "Your work is scattered everywhere",
-          "text": "Instagram, Behance, Vimeo, Google Drive — clients have to piece your story together, and most won't."
+          "text": "Instagram, Behance, Vimeo, Google Drive - clients have to piece your story together, and most won't."
         },
         {
           "title": "It's hard to stand out",
@@ -1196,7 +1196,7 @@
       "features": {
         "portfolio": {
           "title": "Portfolio that sells",
-          "text": "Your strongest projects, presented as stories — not just a wall of images."
+          "text": "Your strongest projects, presented as stories - not just a wall of images."
         },
         "brand": {
           "title": "Personal brand design",
@@ -1212,7 +1212,7 @@
         },
         "seo": {
           "title": "Found by name and niche",
-          "text": "Show up when people search your name — and “wedding photographer in [city]”."
+          "text": "Show up when people search your name - and “wedding photographer in [city]”."
         },
         "languages": {
           "title": "Several languages",
@@ -1287,7 +1287,7 @@
       "features": {
         "courses": {
           "title": "Courses & schedule",
-          "text": "Every course with level, age group, dates, times and price — easy to update each term."
+          "text": "Every course with level, age group, dates, times and price - easy to update each term."
         },
         "registration": {
           "title": "Online registration",
@@ -1310,7 +1310,7 @@
           "text": "Reach international students and expat families in their own language."
         }
       },
-      "recommend": "Most schools need the Business package: course pages and schedules you edit yourself, a registration form and 2–3 languages. Add online payments as an add-on; a student portal or a full course platform is quoted individually.",
+      "recommend": "Most schools need the Business package: course pages and schedules you edit yourself, a registration form and 2-3 languages. Add online payments as an add-on; a student portal or a full course platform is quoted individually.",
       "faq": [
         {
           "q": "Can I update the schedule myself every term?",
@@ -1386,11 +1386,11 @@
         },
         "delivery": {
           "title": "Delivery & pickup",
-          "text": "Delivery zones and prices, or in-store pickup — whatever suits your business."
+          "text": "Delivery zones and prices, or in-store pickup - whatever suits your business."
         },
         "story": {
           "title": "Your story",
-          "text": "The people, place and craft behind your products — the reason customers choose you."
+          "text": "The people, place and craft behind your products - the reason customers choose you."
         },
         "local": {
           "title": "Local SEO & Maps",
@@ -1405,7 +1405,7 @@
       "faq": [
         {
           "q": "How many products can the shop have?",
-          "a": "The online shop add-on includes setting up around 100 products. Larger catalogues are possible — we quote them based on size."
+          "a": "The online shop add-on includes setting up around 100 products. Larger catalogues are possible - we quote them based on size."
         },
         {
           "q": "Can I manage orders and stock myself?",

@@ -36,12 +36,12 @@ export const CARE_PLANS: { key: CareKey; monthly: number; featured?: boolean }[]
 ];
 
 // A comparison cell: true = included, false = not included, a plain string is
-// shown as is ("12", "2–3"), "@key" is looked up in Pricing.values.
+// shown as is ("12", "2-3"), "@key" is looked up in Pricing.values.
 export type Cell = boolean | string;
 
 export const PACKAGE_ROWS: { key: string; cells: [Cell, Cell] }[] = [
   { key: "pages", cells: ["5", "12"] },
-  { key: "languages", cells: ["1", "2–3"] },
+  { key: "languages", cells: ["1", "2-3"] },
   { key: "copy", cells: [true, true] },
   { key: "delivery", cells: ["@weeks2to3", "@weeks3to4"] },
   { key: "revisions", cells: ["2", "3"] },

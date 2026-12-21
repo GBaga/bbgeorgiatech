@@ -37,7 +37,7 @@ import type { PackageKey } from "./pricing";
 // Industry landing pages (/[locale]/for/[slug]). Structure and visuals live
 // here; all copy lives in messages/*.json under Verticals.<key>, with one
 // Verticals.<key>.features.<feature key> entry per feature listed below.
-// A vertical only gets a page while `ready` is true — anything else 404s.
+// A vertical only gets a page while `ready` is true - anything else 404s.
 
 export type ProjectKey = "kc" | "giga" | "travel" | "pog" | "eventspace";
 

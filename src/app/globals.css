@@ -13,7 +13,7 @@
   --color-neutral-900: var(--neutral--navy-900);
   --color-neutral-400: var(--neutral--navy-100);
   --color-neutral-50: var(--base--white);
-  
+
   /* next/font sets the --nf-* variables (layout.tsx). The Latin fonts have no
      Georgian glyphs, so every stack falls through to Noto Sans Georgian for
      Georgian text; it must stay LAST (its Google CSS also ships Latin faces). */
@@ -31,13 +31,13 @@
   --base--bright-red: #db4d4d;
   --base--white: white;
   --base--sand: #ece8e2;
-  
+
   --neutral--navy-900: #151e41;
   --neutral--navy-800: #3d5181;
   --neutral--navy-100: #7089c0;
   --neutral--navy-50: #ccd5e5;
   --neutral--transparent: transparent;
-  
+
   --_color-themes---cards--gradient-border-color-1: #505daa;
   --_color-themes---cards--gradient-border-color-2: #0c133d;
   --_color-themes---cards--gradient-bg-color-1: #1d2242;
@@ -63,7 +63,7 @@ body {
 }
 
 .lucien-blueprint {
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(80, 93, 170, 0.15) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(80, 93, 170, 0.15) 1px, transparent 1px);
   background-size: 60px 60px;
@@ -83,7 +83,9 @@ body {
   border-radius: inherit;
   padding: 1px;
   background: linear-gradient(180deg, #505daa 0%, #0c133d 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   z-index: -1;
@@ -95,17 +97,27 @@ body {
   background: linear-gradient(180deg, #5c9cff 0%, #3d5181 100%);
 }
 
-/* Hero entrance — pure CSS so it runs on first paint, before hydration.
+/* Hero entrance - pure CSS so it runs on first paint, before hydration.
    Each headline line slides up out of a clipping mask; --d staggers them.
    The reduced-motion backstop below collapses these to their end state. */
 @keyframes hero-line-in {
-  from { transform: translateY(110%); }
-  to { transform: translateY(0); }
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 @keyframes hero-fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .hero-line {
@@ -139,7 +151,10 @@ body {
 
 @media (min-width: 1024px) {
   .hc-host {
-    --hc-p: var(--iso-ping, 5.8s); /* end of the city intro, set by HeroSection */
+    --hc-p: var(
+      --iso-ping,
+      5.8s
+    ); /* end of the city intro, set by HeroSection */
   }
 }
 
@@ -250,7 +265,10 @@ body {
   gap: 6px;
   border: 1px dashed rgba(112, 137, 192, 0.5);
   color: var(--c);
-  animation: hc-appear 0.5s ease-out var(--a) both, hc-lit 0.4s var(--d) both, hc-pulse 0.8s ease-in-out var(--hc-p) 1;
+  animation:
+    hc-appear 0.5s ease-out var(--a) both,
+    hc-lit 0.4s var(--d) both,
+    hc-pulse 0.8s ease-in-out var(--hc-p) 1;
 }
 
 /* Held until the strip scrolls into view (HeroSection sets data-run); the
@@ -283,17 +301,96 @@ body {
   }
 }
 
-@keyframes hc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes hc-run { to { stroke-dashoffset: -1; } }
-@keyframes hc-ambient { 0% { stroke-dashoffset: var(--f); } 36%, 100% { stroke-dashoffset: -1; } }
-@keyframes hc-icon { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@keyframes hc-appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes hc-tint { from { color: #3d5181; } to { color: var(--c); } }
-@keyframes hc-label { from { color: #7089c0; } to { color: #fff; } }
-@keyframes hc-wash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0.4; } }
-@keyframes hc-pulse { 50% { filter: brightness(1.8); } }
-@keyframes hc-lit { from { border-color: rgba(112, 137, 192, 0.5); border-style: dashed; } to { border-color: var(--c); border-style: solid; } }
-@keyframes hc-ping { from { box-shadow: 0 0 0 0 rgba(92, 156, 255, 0.7); } to { box-shadow: 0 0 0 14px rgba(92, 156, 255, 0); } }
+@keyframes hc-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hc-run {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes hc-ambient {
+  0% {
+    stroke-dashoffset: var(--f);
+  }
+  36%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes hc-icon {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes hc-appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hc-tint {
+  from {
+    color: #3d5181;
+  }
+  to {
+    color: var(--c);
+  }
+}
+@keyframes hc-label {
+  from {
+    color: #7089c0;
+  }
+  to {
+    color: #fff;
+  }
+}
+@keyframes hc-wash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+@keyframes hc-pulse {
+  50% {
+    filter: brightness(1.8);
+  }
+}
+@keyframes hc-lit {
+  from {
+    border-color: rgba(112, 137, 192, 0.5);
+    border-style: dashed;
+  }
+  to {
+    border-color: var(--c);
+    border-style: solid;
+  }
+}
+@keyframes hc-ping {
+  from {
+    box-shadow: 0 0 0 0 rgba(92, 156, 255, 0.7);
+  }
+  to {
+    box-shadow: 0 0 0 14px rgba(92, 156, 255, 0);
+  }
+}
 
 /* Reduced motion: no beam, everything already switched on (phone strip) */
 @media (prefers-reduced-motion: reduce) {
@@ -324,8 +421,14 @@ body {
   position: absolute;
   inset: 0;
   padding: 1px;
-  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(92, 156, 255, 0.9), transparent 60%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(92, 156, 255, 0.9),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
@@ -334,13 +437,20 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(92, 156, 255, 0.08), transparent 60%);
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(92, 156, 255, 0.08),
+    transparent 60%
+  );
 }
 
 /* ScanCard (components/marketing/ScanCard.tsx): a 1px line that glows in the
    middle and fades at the ends. --scan-color is set per card. */
 .scan-card {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s ease, box-shadow 0.5s ease;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
 }
 
 .scan-line {
@@ -349,10 +459,17 @@ body {
   right: 0;
   top: -1px;
   height: 1px;
-  background: linear-gradient(to right, transparent, var(--scan-color), transparent);
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--scan-color),
+    transparent
+  );
   opacity: 0;
   pointer-events: none;
-  transition: top 0.7s ease, opacity 0.7s ease;
+  transition:
+    top 0.7s ease,
+    opacity 0.7s ease;
 }
 
 /* Desktop: sweep on hover, card lifts and takes the line's color */
@@ -360,7 +477,8 @@ body {
   .scan-card:hover {
     transform: translateY(-4px);
     border-color: color-mix(in srgb, var(--scan-color) 40%, transparent);
-    box-shadow: 0 20px 50px -20px color-mix(in srgb, var(--scan-color) 35%, transparent);
+    box-shadow: 0 20px 50px -20px
+      color-mix(in srgb, var(--scan-color) 35%, transparent);
   }
 
   .scan-card:hover .scan-line {
@@ -377,10 +495,20 @@ body {
 }
 
 @keyframes scan-sweep {
-  0% { top: -1px; opacity: 0; }
-  15% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+  0% {
+    top: -1px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -408,7 +536,11 @@ body {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s ease;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 65%
+  );
 }
 
 .group:hover > .accent-spotlight {
@@ -418,8 +550,12 @@ body {
 /* Endless ticker of business types. The list is rendered twice and slides
    by exactly one copy (-50%), so the loop is seamless. */
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .marquee-track {
@@ -433,8 +569,20 @@ body {
 }
 
 .marquee {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
 }
 
 /* Featured pricing card: a light that travels around the 1px border. */
@@ -445,7 +593,9 @@ body {
 }
 
 @keyframes border-spin {
-  to { --border-angle: 360deg; }
+  to {
+    --border-angle: 360deg;
+  }
 }
 
 .border-orbit::before {
@@ -461,7 +611,9 @@ body {
     color-mix(in srgb, var(--orbit, #5c9cff) 25%, transparent) 90deg,
     color-mix(in srgb, var(--orbit, #5c9cff) 25%, transparent) 360deg
   );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   animation: border-spin 5s linear infinite;
@@ -472,7 +624,9 @@ body {
 
 /* Blueprint lines that draw themselves across a hero (SVG with pathLength=1) */
 @keyframes draw-line {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 .draw-line {
   stroke-dasharray: 1;
@@ -483,8 +637,14 @@ body {
 
 /* Technical-drawing corner marks around a hero */
 @keyframes corner-in {
-  from { opacity: 0; transform: scale(1.6); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .corner-mark {
   position: absolute;
@@ -497,9 +657,19 @@ body {
 
 /* A check box that "switches on" (trust strip) */
 @keyframes check-on {
-  0% { background-color: transparent; color: transparent; transform: scale(0.6); }
-  60% { transform: scale(1.15); }
-  100% { background-color: #5c9cff; color: #080d2c; transform: none; }
+  0% {
+    background-color: transparent;
+    color: transparent;
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    background-color: #5c9cff;
+    color: #080d2c;
+    transform: none;
+  }
 }
 .check-on {
   animation: check-on 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -508,8 +678,15 @@ body {
 
 /* Slow "breathing" glow behind heroes and CTAs */
 @keyframes breathe {
-  0%, 100% { opacity: var(--breathe-min, 0.12); transform: scale(1); }
-  50% { opacity: var(--breathe-max, 0.24); transform: scale(1.06); }
+  0%,
+  100% {
+    opacity: var(--breathe-min, 0.12);
+    transform: scale(1);
+  }
+  50% {
+    opacity: var(--breathe-max, 0.24);
+    transform: scale(1.06);
+  }
 }
 .breathe {
   animation: breathe 7s ease-in-out infinite;
@@ -517,7 +694,9 @@ body {
 
 /* A lucide icon that draws its own strokes */
 @keyframes icon-draw {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 .icon-draw * {
   stroke-dasharray: 100;
@@ -528,7 +707,9 @@ body {
 
 /* Typing caret */
 @keyframes caret {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 .caret {
   animation: caret 1s steps(1) infinite;
@@ -536,7 +717,9 @@ body {
 
 /* Rotating ring of text on the guarantee seal */
 @keyframes seal-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 .seal-spin {
   transform-origin: 50% 50%;
@@ -572,8 +755,14 @@ input[type="button"] {
 
 /* A soft halo that keeps pulsing out of the final call-to-action button */
 @keyframes cta-halo {
-  0% { opacity: 0.55; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.18, 1.5); }
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18, 1.5);
+  }
 }
 .cta-halo::after {
   content: "";
