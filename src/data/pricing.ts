@@ -15,9 +15,18 @@ export const INSTALLMENTS = 3;
 export const installment = (price: number) => Math.ceil(price / INSTALLMENTS);
 
 export const PACKAGES: { key: PackageKey; price: number; featured?: boolean }[] = [
-  { key: "launch", price: 990 },
+  { key: "launch", price: 1190 },
   { key: "business", price: 2490, featured: true },
 ];
+
+// Google Listing Fix: a one-time clean-up of the client's Google Business
+// Profile. Included in both packages; sold on its own to businesses that
+// already have a site (paid upfront in full).
+export const GOOGLE_FIX = 290;
+
+// Google Care: the monthly Google work on its own, for Google-only clients.
+// Care+ = Care + Google Care, so it is never shown next to the Care plans.
+export const GOOGLE_CARE = 99;
 
 // Shops, portals and integrations: quoted individually, never a card.
 export const CUSTOM_FROM = 4990;
@@ -44,7 +53,7 @@ export const PACKAGE_ROWS: { key: string; cells: [Cell, Cell] }[] = [
   { key: "revisions", cells: ["2", "3"] },
   { key: "contact", cells: [true, true] },
   { key: "seo", cells: ["@basic", "@advanced"] },
-  { key: "gbp", cells: [true, true] },
+  { key: "googleFix", cells: [true, true] },
   { key: "cms", cells: [false, true] },
   { key: "booking", cells: ["@addon", true] },
   { key: "analytics", cells: [false, true] },
@@ -62,7 +71,8 @@ export const CARE_ROWS: { key: string; cells: [Cell, Cell] }[] = [
   { key: "fixes", cells: [true, true] },
   { key: "edits", cells: [false, "@hours2"] },
   { key: "report", cells: [false, true] },
-  { key: "gbp", cells: [false, true] },
+  { key: "googleCare", cells: [false, true] },
+  { key: "mapScan", cells: [false, true] },
   { key: "seoCheck", cells: [false, "@quarterly"] },
   { key: "response", cells: ["@bd2", "@bd1"] },
 ];
@@ -78,7 +88,8 @@ export const ADDONS: { key: string; price: number; unit: AddonUnit }[] = [
   { key: "payments", price: 350, unit: "flat" },
   { key: "shop", price: 1200, unit: "from" },
   { key: "logo", price: 350, unit: "from" },
-  { key: "localSeo", price: 290, unit: "flat" },
+  { key: "googleFix", price: GOOGLE_FIX, unit: "flat" },
+  { key: "listings", price: 190, unit: "flat" },
 ];
 
 // Small work outside packages and plans
@@ -122,19 +133,19 @@ export function servicePrices() {
   return {
     website: packageByKey("launch").price,
     shop: packageByKey("business").price + addonPriceOf("shop"),
-    google: addonPriceOf("localSeo"),
+    google: GOOGLE_FIX,
     care: CARE_PLANS[0].monthly,
   };
 }
 
-// Local SEO add-on: the fixed listings every client gets. Brand names, so not
-// translated; 3 more are picked per industry (see Pricing.addons.localSeoInfo).
-export const LOCAL_SEO_LISTINGS = [
+// Map & Directory Listings add-on: the fixed listings every client gets (no
+// Google work: that is the Google Listing Fix). Brand names, so not
+// translated; 3-5 more are picked per country and industry (see
+// Pricing.addons.listingsInfo).
+export const DIRECTORY_LISTINGS = [
   "Apple Business Connect (Apple Maps)",
   "Bing Places",
-  "Waze",
   "Facebook",
-  "Instagram",
-  "LinkedIn",
   "Foursquare",
+  "Yelp",
 ];

@@ -38,7 +38,7 @@ import {
   pad2,
   type AddonUnit,
   type Cell,
-  LOCAL_SEO_LISTINGS,
+  DIRECTORY_LISTINGS,
 } from "../../../data/pricing";
 
 const BASE_URL = "https://bbgeorgiatech.com";
@@ -279,8 +279,13 @@ export default async function PricingPage({ params }: Props) {
             ))}
           </div>
 
+          {/* Three promises, right under the prices */}
+          <Reveal className="mt-6">
+            <TrustStrip items={t.raw("packages.trust") as string[]} start={0} />
+          </Reveal>
+
           {/* Custom projects */}
-          <div className="mt-4">
+          <div className="mt-6">
             <Reveal className="h-full">
               <div className="lucien-card h-full flex flex-col p-6 md:p-8">
                 <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{t("custom.title")}</div>
@@ -362,24 +367,43 @@ export default async function PricingPage({ params }: Props) {
                       <span className="text-sm text-neutral-300 leading-snug">{t(`addons.items.${item.key}`)}</span>
                       <span className="shrink-0 font-mono text-xs text-primary whitespace-nowrap">{addonPrice(item.price, item.unit)}</span>
                     </div>
-                    {item.key === "localSeo" && (
+                    {item.key === "googleFix" && (
                       <details className="group/info mt-3">
                         <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-primary hover:text-white transition-colors [&::-webkit-details-marker]:hidden">
                           <ChevronDown className="w-3.5 h-3.5 transition-transform group-open/info:rotate-180" aria-hidden="true" />
-                          {t("addons.localSeoInfo.summary")}
+                          {t("addons.googleFixInfo.summary")}
                         </summary>
                         <div className="mt-3 border-l border-white/10 pl-4 text-xs text-neutral-400 leading-relaxed">
-                          <p className="text-neutral-300">{t("addons.localSeoInfo.core")}</p>
+                          <ul className="space-y-1">
+                            {(t.raw("addons.googleFixInfo.items") as string[]).map((line) => (
+                              <li key={line} className="flex items-start gap-2 text-neutral-300">
+                                <span className="mt-[0.5em] w-1 h-1 shrink-0 bg-primary" aria-hidden="true" />
+                                {line}
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="mt-2 text-neutral-500">{t("addons.googleFixInfo.note")}</p>
+                        </div>
+                      </details>
+                    )}
+                    {item.key === "listings" && (
+                      <details className="group/info mt-3">
+                        <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-primary hover:text-white transition-colors [&::-webkit-details-marker]:hidden">
+                          <ChevronDown className="w-3.5 h-3.5 transition-transform group-open/info:rotate-180" aria-hidden="true" />
+                          {t("addons.listingsInfo.summary")}
+                        </summary>
+                        <div className="mt-3 border-l border-white/10 pl-4 text-xs text-neutral-400 leading-relaxed">
+                          <p className="text-neutral-300">{t("addons.listingsInfo.core")}</p>
                           <ul className="mt-2 space-y-1">
-                            {LOCAL_SEO_LISTINGS.map((name) => (
+                            {DIRECTORY_LISTINGS.map((name) => (
                               <li key={name} className="flex items-start gap-2">
                                 <span className="mt-[0.5em] w-1 h-1 shrink-0 bg-primary" aria-hidden="true" />
                                 {name}
                               </li>
                             ))}
                           </ul>
-                          <p className="mt-2">{t("addons.localSeoInfo.extra")}</p>
-                          <p className="mt-2 text-neutral-500">{t("addons.localSeoInfo.note")}</p>
+                          <p className="mt-2">{t("addons.listingsInfo.extra")}</p>
+                          <p className="mt-2 text-neutral-500">{t("addons.listingsInfo.note")}</p>
                         </div>
                       </details>
                     )}

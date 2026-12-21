@@ -75,7 +75,7 @@
     "badge3Title": "Bagauri Bonds",
     "badge3Val": "Group Backed",
     "badge4Title": "Cancel anytime",
-    "badge4Val": "30 days' notice"
+    "badge4Val": "Billing stops at month end"
   },
   "CoreCompetencies": {
     "precisionEngineering": "Website, sales, Google and care. In one place, at a fixed price.",
@@ -147,7 +147,7 @@
     "q1": "How much does a new website cost?",
     "a1": "The Launch package is {launch} and Business is {business}. You can pay in {parts} equal parts with 0% interest, from {part} each. Every project gets a fixed quote within 24 hours of a free consultation; see the Pricing page for every package and add-on.",
     "q2": "Do you offer monthly maintenance?",
-    "a2": "Yes. Care plans start at {care} a month and cover hosting, SSL, daily backups, security updates and 24/7 monitoring. Care+ adds monthly edits, a report and Google Business updates. Pay yearly and get 2 months free; cancel any time with 30 days' notice.",
+    "a2": "Yes. Care plans start at {care} a month and cover hosting, SSL, daily backups, security updates and 24/7 monitoring. Care+ adds monthly edits, a report and Google Care: posts, review requests and replies on your Google profile. Pay yearly and get 2 months free; cancel anytime, billing stops at the end of the month.",
     "q3": "How long does it take to build a website?",
     "a3": "Most business websites go live in about 3 weeks, from the first call to launch: Launch usually takes 2-3 weeks, Business 3-4, and larger custom projects 5-8. Your quote includes the exact launch date.",
     "q4": "Do you work with international clients?",
@@ -251,7 +251,7 @@
       "Texts: packages include writing the main texts of the website, based on one questionnaire or call with you. You review and approve them before launch.",
       "Installments: instead of the 50/50 payment above, you can pay the project price in 3 equal parts with 0% interest: the first when work starts, the second on design approval and the last at launch or 30 days after design approval, whichever comes first. The first part counts as the deposit for the partial refund guarantee.",
       "Ownership: after full payment, the website, its design, its code and admin access belong to you.",
-      "Care plans are billed in advance, monthly or yearly (yearly includes 2 months free), and can be cancelled with 30 days’ written notice. Unused hours do not roll over to the next month.",
+      "Care plans are billed in advance, monthly or yearly (yearly includes 2 months free). You can cancel a monthly plan at any time; billing stops at the end of the current month. Unused hours do not roll over to the next month.",
       "If you cancel a yearly care plan early, we refund the amount paid in proportion to the full months remaining.",
       "Portfolio: BBGeorgiaTech may show the finished website - its name, screenshots and a link - in its portfolio and marketing materials."
     ]
@@ -364,6 +364,11 @@
       "title1": "Website",
       "title2": "Packages",
       "subtitle": "Two packages. Pay once, or in 3 equal parts with 0% interest. The site is yours from launch.",
+      "trust": [
+        "Fixed price",
+        "Late? You pay less",
+        "Everything in your name"
+      ],
       "launch": {
         "name": "Launch",
         "tagline": "A professional site that gets you found and gets you calls.",
@@ -375,7 +380,7 @@
           "Mobile, tablet and desktop",
           "1 language",
           "Contact form, call & WhatsApp buttons, Google Maps",
-          "Basic SEO + Google Business Profile setup",
+          "Basic SEO + Google Listing Fix included ($290 value)",
           "30 days of free fixes after launch"
         ]
       },
@@ -408,7 +413,7 @@
         "revisions": "Design revisions",
         "contact": "Contact form, call & WhatsApp buttons",
         "seo": "SEO",
-        "gbp": "Google Business Profile setup",
+        "googleFix": "Google Listing Fix ($290 value)",
         "cms": "Self-editing (CMS)",
         "booking": "Online booking / quote form",
         "analytics": "Call & form tracking",
@@ -446,7 +451,7 @@
         },
         "carePlus": {
           "name": "Care+",
-          "tagline": "Plus monthly edits and reporting."
+          "tagline": "Care plus Google Care: monthly edits, reporting and your Google profile looked after."
         }
       },
       "rows": {
@@ -460,12 +465,13 @@
         "fixes": "Technical bug fixes",
         "edits": "Text, photo & price edits",
         "report": "Monthly report: visits, leads, speed",
-        "gbp": "Google Business Profile updates",
+        "googleCare": "Google Care: 2 posts a month, review requests, replies within 2 business days",
+        "mapScan": "Map ranking scan for 3 keywords",
         "seoCheck": "SEO health check",
         "response": "Response time"
       },
       "terms": [
-        "Billed monthly; cancel any time with 30 days' notice.",
+        "Billed monthly; cancel anytime, billing stops at the end of the month.",
         "Pay yearly and get 2 months free.",
         "Cancel a yearly plan early and get a refund for the remaining months.",
         "Unused hours don't roll over to the next month.",
@@ -486,18 +492,34 @@
         "payments": "Online payments: Stripe, PayPal or bank",
         "shop": "Online shop on top of Business",
         "logo": "Logo",
-        "localSeo": "Local SEO: Google Business optimization and listing your business on 10 maps and directories (Apple Maps, Bing, Facebook…)"
+        "googleFix": "Google Listing Fix: your Google profile set up right (already included in both packages)",
+        "listings": "Map & Directory Listings: your business on Apple Maps, Bing, Yelp and more (no Google work)"
       },
       "units": {
         "from": "from {price}",
         "perPage": "/ page",
         "perHour": "/ hour"
       },
-      "localSeoInfo": {
+      "listingsInfo": {
         "summary": "What's included",
         "core": "Listed on:",
-        "extra": "+ 3 picked for your industry, e.g. TripAdvisor, Booking.com or local business directories.",
+        "extra": "+ 3-5 picked for your country and industry, e.g. TripAdvisor, Booking.com or local business directories.",
         "note": "Profiles are created in your name and we're added as managers. Some platforms verify ownership by call, SMS or video, which can take a few days."
+      },
+      "googleFixInfo": {
+        "summary": "What's included",
+        "items": [
+          "Full audit and clean-up of your Google Business Profile",
+          "Primary category chosen by what your top competitors use",
+          "Services, products, attributes, hours and description",
+          "Replies to up to 50 existing reviews",
+          "Your photos uploaded and organised",
+          "Tracking link (UTM) so you see visits from Google",
+          "Name, address and phone checked against your website",
+          "Spam and fake listings around you reported to Google",
+          "Ranking comparison 30 days later"
+        ],
+        "note": "Done within 7 days from when we get manager access to a verified profile. A new profile first needs Google's verification, which can take 1-3 weeks. Photos come from you; a photo shoot in Tbilisi is available as an extra. Paid upfront."
       }
     },
     "guarantee": {
@@ -657,8 +679,8 @@
     },
     "trust": [
       "Fixed price",
-      "On-time guarantee",
-      "The site is yours"
+      "Late? You pay less",
+      "Everything in your name"
     ]
   },
   "Verticals": {
