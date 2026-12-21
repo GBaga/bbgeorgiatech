@@ -7,10 +7,10 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "../../i18n/routing";
 import { Reveal } from "../marketing/Reveal";
 import { ScanCard } from "../marketing/ScanCard";
-import { formatUsd, packageByKey } from "../../data/pricing";
+import { formatUsd, installment, packageByKey } from "../../data/pricing";
 
-// The payback maths uses Launch paid monthly.
-const LAUNCH_MONTHLY = packageByKey("launch").monthly;
+// The payback maths uses the Launch price, paid once.
+const LAUNCH_PRICE = packageByKey("launch").price;
 
 const PRESETS = [20, 50, 100, 300];
 
@@ -37,14 +37,14 @@ function Clock({ time }: { time: string }) {
 const MIN = 5;
 const MAX = 500;
 
-// "How many extra clients a month pay for the monthly plan?" - the visitor
+// "How many extra clients pay for the site?" - the visitor
 // types their own average order value, so the number is theirs, not ours.
 function PaybackCalculator() {
   const t = useTranslations("Pricing");
   const [value, setValue] = useState(70);
   const valid = Number.isFinite(value) && value > 0;
-  const clients = valid ? Math.max(1, Math.ceil(LAUNCH_MONTHLY / value)) : null;
-  const monthly = formatUsd(LAUNCH_MONTHLY);
+  const clients = valid ? Math.max(1, Math.ceil(LAUNCH_PRICE / value)) : null;
+  const price = formatUsd(LAUNCH_PRICE);
 
   return (
     <div className="relative h-full flex flex-col overflow-hidden border border-primary/60 bg-gradient-to-b from-surface-bright to-surface p-6 md:p-8 shadow-[0_0_60px_-16px_rgba(92,156,255,0.5)]">
@@ -93,7 +93,7 @@ function PaybackCalculator() {
       </div>
 
       <div className="mt-6 flex-1 border-t border-white/10 pt-5" aria-live="polite">
-        <p className="text-sm text-neutral-400">{t("why.calc.lead", { name: t("packages.launch.name"), monthly })}</p>
+        <p className="text-sm text-neutral-400">{t("why.calc.lead", { name: t("packages.launch.name"), price })}</p>
         <div className="mt-2 min-h-[3.5rem]">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.p
@@ -121,10 +121,10 @@ function PaybackCalculator() {
 export function WhyWebsite() {
   const t = useTranslations("Pricing");
   const scenarios = t.raw("why.scenarios") as { time: string; title: string; text: string; punch: string }[];
-  const monthly = formatUsd(LAUNCH_MONTHLY);
+  const part = formatUsd(installment(LAUNCH_PRICE));
   const doubts = (t.raw("why.doubts") as { q: string; a: string }[]).map((d) => ({
     q: d.q,
-    a: d.a.replaceAll("{monthly}", monthly),
+    a: d.a.replaceAll("{part}", part),
   }));
 
   return (

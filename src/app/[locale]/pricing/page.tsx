@@ -14,7 +14,6 @@ import { HeroBlueprint } from "../../../components/effects/HeroBlueprint";
 import { TrustStrip } from "../../../components/effects/TrustStrip";
 import { PointerGlow } from "../../../components/effects/PointerGlow";
 import { DrawLine } from "../../../components/effects/DrawLine";
-import { MonthsTrack } from "../../../components/effects/MonthsTrack";
 import { GuaranteeSeal } from "../../../components/effects/GuaranteeSeal";
 import { DelayTimeline } from "../../../components/effects/DelayTimeline";
 import { ChapterRail } from "../../../components/effects/ChapterRail";
@@ -30,7 +29,8 @@ import {
   HOURLY,
   LATE_CAP,
   LATE_STEP,
-  MONTHS,
+  INSTALLMENTS,
+  installment,
   PACKAGES,
   PACKAGE_ROWS,
   formatUsd,
@@ -87,19 +87,17 @@ export default async function PricingPage({ params }: Props) {
   const fill = (str: string) =>
     str
       .replaceAll("{rate}", `${formatUsd(HOURLY)} ${t("addons.units.perHour")}`)
-      .replaceAll("{monthly}", formatUsd(launch.monthly))
-      .replaceAll("{businessMonthly}", formatUsd(business.monthly))
-      .replaceAll("{months}", String(MONTHS))
+      .replaceAll("{parts}", String(INSTALLMENTS))
+      .replaceAll("{part}", formatUsd(installment(launch.price)))
+      .replaceAll("{businessPart}", formatUsd(installment(business.price)))
       .replaceAll("{care}", formatUsd(CARE_PLANS[0].monthly))
       .replaceAll("{custom}", formatUsd(CUSTOM_FROM));
   const faqs = (t.raw("faq.items") as { q: string; a: string }[]).map((f) => ({ q: f.q, a: fill(f.a) }));
-  const monthlyFeatures = (t.raw("monthly.features") as string[]).map(fill);
   const steps = t.raw("process.steps") as { title: string; text: string }[];
   const fromPattern = t("ui.from", { price: "§" });
   const chapters = [
     { id: "why", label: t("why.eyebrow") },
     { id: "packages", label: t("packages.eyebrow") },
-    { id: "monthly", label: t("monthly.eyebrow") },
     { id: "care", label: t("care.eyebrow") },
     { id: "add-ons", label: t("addons.eyebrow") },
     { id: "guarantee", label: t("guarantee.eyebrow") },
@@ -121,25 +119,12 @@ export default async function PricingPage({ params }: Props) {
           "@type": "OfferCatalog",
           name: t("packages.title2"),
           itemListElement: [
-            ...PACKAGES.flatMap((p) => [
-              {
-                "@type": "Offer",
-                name: t(`packages.${p.key}.name`),
-                description: t(`packages.${p.key}.tagline`),
-                priceSpecification: { "@type": "PriceSpecification", minPrice: p.price, priceCurrency: CURRENCY },
-              },
-              {
-                "@type": "Offer",
-                name: `${t(`packages.${p.key}.name`)} · ${t("monthly.eyebrow")}`,
-                priceSpecification: {
-                  "@type": "UnitPriceSpecification",
-                  price: p.monthly,
-                  priceCurrency: CURRENCY,
-                  unitCode: "MON",
-                  billingDuration: MONTHS,
-                },
-              },
-            ]),
+            ...PACKAGES.map((p) => ({
+              "@type": "Offer",
+              name: t(`packages.${p.key}.name`),
+              description: t(`packages.${p.key}.tagline`),
+              priceSpecification: { "@type": "PriceSpecification", minPrice: p.price, priceCurrency: CURRENCY },
+            })),
             ...CARE_PLANS.map((p) => ({
               "@type": "Offer",
               name: t(`care.plans.${p.key}.name`),
@@ -264,7 +249,7 @@ export default async function PricingPage({ params }: Props) {
                     <span>{t(`packages.${p.key}.weeks`)}</span>
                   </div>
                   <div className="relative mt-3 font-mono text-xs text-neutral-300">
-                    {t("ui.orMonthly", { monthly: formatUsd(p.monthly), months: MONTHS })}
+                    {t("ui.orInstallments", { parts: INSTALLMENTS, part: formatUsd(installment(p.price)) })}
                   </div>
 
                   <ul className="relative mt-8 space-y-3 flex-1">
@@ -312,69 +297,6 @@ export default async function PricingPage({ params }: Props) {
               </div>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* Pay monthly: either package with Care included, owned after 12 payments */}
-      <section id="monthly" className="relative py-24 px-6 bg-background-deep border-t border-white/5 lucien-blueprint">
-        <div className="relative z-10 max-w-6xl mx-auto">
-          <SectionHeader
-            eyebrow={t("monthly.eyebrow")}
-            title1={t("monthly.title1")}
-            title2={t("monthly.title2")}
-            subtitle={t("monthly.subtitle")}
-          />
-          <Reveal>
-            <article
-              style={{ ["--accent" as string]: "#5c9cff" }}
-              className="group relative isolate overflow-hidden border border-transparent border-orbit p-6 md:p-10 bg-gradient-to-b from-surface-bright to-surface shadow-[0_0_60px_-16px_rgba(92,156,255,0.55)]"
-            >
-              <PointerGlow />
-              <div aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-1 bg-primary" />
-              <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start">
-                <div>
-                  <span className="inline-block border border-primary/50 bg-primary/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
-                    {t("monthly.badge")}
-                  </span>
-                  <ul className="mt-6 space-y-3">
-                    {monthlyFeatures.map((f) => (
-                      <li key={f} className="flex gap-3 text-sm leading-relaxed text-neutral-300">
-                        <span className="mt-0.5 inline-flex w-5 h-5 shrink-0 items-center justify-center border border-primary/40 bg-primary/5 text-primary">
-                          <Check className="w-3 h-3" aria-hidden="true" />
-                        </span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-6 border-t border-white/10 pt-4 text-xs text-neutral-500 leading-relaxed">{t("monthly.note")}</p>
-                </div>
-
-                <div>
-                  <div className="divide-y divide-white/10 border border-white/10 bg-background-deep/60">
-                    {PACKAGES.map((p) => (
-                      <div key={p.key} className="flex items-baseline justify-between gap-4 p-5">
-                        <span className="font-logo text-lg uppercase tracking-tighter text-neutral-50">{t(`packages.${p.key}.name`)}</span>
-                        <span className="flex items-baseline gap-2">
-                          <span className="font-logo text-3xl tracking-tighter text-neutral-50 tabular-nums">
-                            <PricePattern pattern="§" value={p.monthly} />
-                          </span>
-                          <span className="font-mono text-xs text-neutral-500 whitespace-nowrap">{t("ui.perMonth")}</span>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <MonthsTrack months={MONTHS} label={t("monthly.track", { months: MONTHS })} />
-                  <Link
-                    href="/#contact"
-                    className="group/cta mt-8 inline-flex w-full justify-center items-center gap-2 border-2 border-primary bg-primary px-5 py-3 font-mono text-sm uppercase tracking-wider text-white transition-all hover:bg-primary/80"
-                  >
-                    {t("ui.getStarted")}
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover/cta:translate-x-0.5" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          </Reveal>
         </div>
       </section>
 
@@ -532,7 +454,7 @@ export default async function PricingPage({ params }: Props) {
             <Reveal className="h-full">
               <div className="lucien-card h-full p-6 md:p-8">
                 <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{t("process.payTitle")}</div>
-                <p className="mt-3 text-neutral-300 leading-relaxed">{t("process.payText", { months: MONTHS })}</p>
+                <p className="mt-3 text-neutral-300 leading-relaxed">{t("process.payText", { parts: INSTALLMENTS })}</p>
               </div>
             </Reveal>
             <Reveal delay={0.08} className="h-full">

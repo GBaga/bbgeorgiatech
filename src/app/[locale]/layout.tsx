@@ -9,7 +9,7 @@ import { AnalyticsGate } from "../../components/AnalyticsGate";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { buildAlternates, socialMeta } from '../../lib/seo';
-import { CARE_PLANS, CURRENCY, MONTHS, PACKAGES, formatUsd, packageByKey } from '../../data/pricing';
+import { CARE_PLANS, CURRENCY, PACKAGES, formatUsd, packageByKey } from '../../data/pricing';
 
 // Variables are --nf-* so they don't collide with Tailwind's --font-* theme
 // tokens in globals.css, which build the full stacks from them.
@@ -102,29 +102,12 @@ export default async function RootLayout({
           "url": `https://bbgeorgiatech.com/${resolvedParams.locale}/pricing`,
           // Same numbers as /pricing (src/data/pricing.ts)
           "itemListElement": [
-            ...PACKAGES.flatMap((p) => {
-              const name = `Website package: ${p.key[0].toUpperCase()}${p.key.slice(1)}`;
-              return [
-                {
-                  "@type": "Offer",
-                  "name": name,
-                  "itemOffered": { "@type": "Service", "name": "Website Design & Development" },
-                  "priceSpecification": { "@type": "PriceSpecification", "minPrice": p.price, "priceCurrency": CURRENCY },
-                },
-                {
-                  "@type": "Offer",
-                  "name": `${name}, paid monthly`,
-                  "itemOffered": { "@type": "Service", "name": "Website Design & Development with Maintenance" },
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": p.monthly,
-                    "priceCurrency": CURRENCY,
-                    "unitCode": "MON",
-                    "billingDuration": MONTHS,
-                  },
-                },
-              ];
-            }),
+            ...PACKAGES.map((p) => ({
+              "@type": "Offer",
+              "name": `Website package: ${p.key[0].toUpperCase()}${p.key.slice(1)}`,
+              "itemOffered": { "@type": "Service", "name": "Website Design & Development" },
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": p.price, "priceCurrency": CURRENCY },
+            })),
             {
               "@type": "Offer",
               "name": "Website care plans",

@@ -38,7 +38,7 @@
     "targetValue": "Hébergement, mises à jour et maintenance",
     "getAQuote": "Obtenir un devis gratuit",
     "initializeDeployment": "Voir Notre Travail →",
-    "pricingNote": "À partir de {launch} · ou {monthly} / mois",
+    "pricingNote": "À partir de {launch} · ou {parts} × {part}, sans intérêts",
     "circuitHint": "Choisissez votre secteur",
     "sectors": {
       "homeServices": "Artisans",
@@ -123,7 +123,7 @@
         ]
       }
     ],
-    "orMonthly": "ou {monthly} / mois",
+    "orInstallments": "ou {parts} × {part}, sans intérêts",
     "fromMonthly": "à partir de {price} / mois",
     "details": "En savoir plus",
     "more": "Aussi : logo, traduction, paiement en ligne",
@@ -145,7 +145,7 @@
     "title1": "Questions",
     "title2": "Fréquentes",
     "q1": "Combien coûte un nouveau site web ?",
-    "a1": "Le forfait Launch coûte {launch} et Business {business}, ou payez au mois à partir de {monthly} pendant {months} mois, plan Care inclus. Chaque projet reçoit un devis fixe sous 24 heures après une consultation gratuite ; tous les forfaits et options sont sur la page Tarifs.",
+    "a1": "Le forfait Launch coûte {launch} et Business {business}. Vous pouvez payer en {parts} fois sans intérêts, à partir de {part} par versement. Chaque projet reçoit un devis fixe sous 24 heures après une consultation gratuite ; tous les forfaits et options sont sur la page Tarifs.",
     "q2": "Proposez-vous une maintenance mensuelle ?",
     "a2": "Oui. Les plans de maintenance commencent à {care} par mois et couvrent l'hébergement, le SSL, les sauvegardes quotidiennes, les mises à jour de sécurité et la surveillance 24/7. Care+ ajoute des modifications mensuelles, un rapport et la mise à jour de la fiche Google Business. En annuel, 2 mois sont offerts ; résiliable à tout moment avec un préavis de 30 jours.",
     "q3": "Combien de temps faut-il pour créer un site web ?",
@@ -249,8 +249,7 @@
       "La date de lancement est décalée d’autant lorsqu’un retard vient de votre côté - par exemple contenu, documents, retours, validations ou paiements tardifs - ou d’une modification du périmètre convenu.",
       "Remboursement partiel : si le concept de design ne vous satisfait pas après deux séries de révisions, vous pouvez mettre fin au projet avant le début du développement. Nous remboursons alors 50 % de votre acompte ; le reste couvre le travail de design déjà réalisé. Une fois le développement commencé, l’acompte n’est plus remboursable.",
       "Textes : les forfaits incluent la rédaction des principaux textes du site, à partir d’un questionnaire ou d’un appel avec vous. Vous les relisez et les validez avant le lancement.",
-      "Paiement mensuel : au lieu du paiement 50/50 ci-dessus, le forfait Launch ou Business et le plan Care peuvent être payés en 12 mensualités, à partir du début des travaux. La garantie de remboursement partiel ne s’applique pas au paiement mensuel.",
-      "Vous pouvez résilier le paiement mensuel à tout moment avec un préavis de 30 jours, sans rien devoir de plus. À la résiliation, l’accès au site et aux services réalisés pour vous prend fin. Une fois toutes les mensualités payées, le site vous appartient et vous pouvez poursuivre avec un plan de maintenance ou l’héberger vous-même.",
+      "Paiement en plusieurs fois : au lieu du paiement 50/50 ci-dessus, vous pouvez régler le prix du projet en 3 versements égaux sans intérêts : le premier au début des travaux, le deuxième à la validation du design et le dernier au lancement ou 30 jours après la validation du design, selon ce qui arrive en premier. Le premier versement compte comme acompte pour la garantie de remboursement partiel.",
       "Propriété : après paiement complet, le site, son design, son code et l’accès à l’administration vous appartiennent.",
       "Les plans de maintenance sont facturés d’avance, au mois ou à l’année (l’annuel inclut 2 mois offerts), et peuvent être résiliés avec un préavis écrit de 30 jours. Les heures non utilisées ne sont pas reportées au mois suivant.",
       "Si vous résiliez un plan de maintenance annuel avant son terme, nous remboursons le montant payé au prorata des mois complets restants.",
@@ -336,7 +335,7 @@
   "Pricing": {
     "meta": {
       "title": "Tarifs - Forfaits Sites Web & Maintenance | BBGeorgiaTech",
-      "description": "Sites web à prix fixe dès {launch} : deux forfaits, paiement unique ou mensuel, maintenance dès {care}/mois et garantie de délai."
+      "description": "Sites web à prix fixe dès {launch} : deux forfaits, paiement unique ou en 3 fois sans intérêts, maintenance dès {care}/mois et garantie de délai."
     },
     "ui": {
       "from": "à partir de {price}",
@@ -346,14 +345,14 @@
       "included": "Inclus",
       "notIncluded": "Non inclus",
       "feature": "Fonctionnalité",
-      "orMonthly": "ou {monthly} / mois × {months}",
+      "orInstallments": "ou {parts} × {part}, sans intérêts",
       "perMonth": "/ mois"
     },
     "hero": {
       "eyebrow": "Tarifs",
       "title1": "Des Prix",
       "title2": "Clairs.",
-      "subtitle": "Des sites web à prix fixe pour les petites entreprises. Payez en une fois ou au mois - sans frais cachés, vous connaissez le prix avant de commencer.",
+      "subtitle": "Des sites web à prix fixe pour les petites entreprises. Payez en une fois ou en 3 fois sans intérêts - sans frais cachés, vous connaissez le prix avant de commencer.",
       "badges": [
         "Prix fixe",
         "Tous les prix en USD",
@@ -364,7 +363,7 @@
       "eyebrow": "Forfaits",
       "title1": "Forfaits",
       "title2": "Site Web",
-      "subtitle": "Deux forfaits. Payez en une fois, ou au mois sur 12 mois - après le dernier paiement, le site est à vous.",
+      "subtitle": "Deux forfaits. Payez en une fois, ou en 3 versements égaux sans intérêts. Le site est à vous dès le lancement.",
       "launch": {
         "name": "Launch",
         "tagline": "Un site professionnel qui vous rend visible et fait sonner le téléphone.",
@@ -524,7 +523,7 @@
           "text": "Un appel de 30 minutes sur votre activité, vos objectifs et votre budget. Vous recevez un devis fixe sous 24 heures."
         },
         {
-          "title": "Acompte de 50 % et design",
+          "title": "Acompte et design",
           "text": "Nous rédigeons les textes et créons un concept de design, puis nous l’affinons avec vous."
         },
         {
@@ -532,12 +531,12 @@
           "text": "Nous construisons le site et vous le validez sur un lien de prévisualisation privé."
         },
         {
-          "title": "Lancement et solde de 50 %",
-          "text": "Les 50 % restants sont dus au lancement - ou vos mensualités continuent simplement. Votre période de support commence ensuite."
+          "title": "Lancement et solde",
+          "text": "Le solde est dû au lancement, ou le dernier versement si vous payez en plusieurs fois. Votre période de support commence ensuite."
         }
       ],
       "payTitle": "Paiement",
-      "payText": "En une fois : 50 % à l’avance, 50 % au lancement. Ou au mois, sur {months} mois. Tous les prix sont en dollars américains.",
+      "payText": "En une fois : 50 % à l’avance, 50 % au lancement. Ou en {parts} versements égaux sans intérêts : au début, à la validation du design et au lancement. Tous les prix sont en dollars américains.",
       "provideTitle": "Ce que vous fournissez",
       "provide": [
         "Votre logo et vos couleurs (ou commandez un logo en option)",
@@ -555,8 +554,8 @@
           "a": "Le prix final dépend du nombre de pages, de langues et de fonctionnalités. Après une consultation gratuite, vous recevez un devis fixe, et le prix ne change pas tant que le périmètre reste le même."
         },
         {
-          "q": "Puis-je payer au mois plutôt qu’en une fois ?",
-          "a": "Oui. Launch coûte {monthly} par mois et Business {businessMonthly} par mois pendant {months} mois, plan Care inclus. Résiliable à tout moment avec un préavis de 30 jours, sans rien payer de plus ; l’accès au site prend alors fin. Après {months} mensualités, le site est à vous."
+          "q": "Puis-je payer en plusieurs fois ?",
+          "a": "Oui. Chaque forfait peut être réglé en {parts} versements égaux sans intérêts : Launch en {parts} × {part}, Business en {parts} × {businessPart}. Le premier versement est dû au début des travaux, le deuxième à la validation du design et le dernier au lancement ou 30 jours après la validation du design, selon ce qui arrive en premier."
         },
         {
           "q": "Le site m'appartient-il ?",
@@ -564,7 +563,7 @@
         },
         {
           "q": "Dois-je prendre un plan de maintenance ?",
-          "a": "Pas si vous payez en une fois : sans plan, nous vous remettons le site et vous l’hébergez et l’entretenez vous-même. Le paiement mensuel inclut le plan Care."
+          "a": "Non. Sans plan, nous vous remettons le site et vous l’hébergez et l’entretenez vous-même. Un plan de maintenance est là si vous préférez ne pas vous en occuper."
         },
         {
           "q": "Dois-je rédiger les textes moi-même ?",
@@ -585,21 +584,6 @@
       "title2": "les forfaits ?",
       "text": "Parlez-nous de votre activité. Nous vous recommandons le bon forfait et envoyons un devis fixe sous 24 heures.",
       "button": "Consultation gratuite"
-    },
-    "monthly": {
-      "eyebrow": "Paiement mensuel",
-      "title1": "Payez au Mois,",
-      "title2": "Propriétaire Après 12",
-      "subtitle": "Sans gros paiement initial : le forfait et le plan Care dans un seul prix mensuel.",
-      "features": [
-        "Launch ou Business, plan Care inclus : hébergement, SSL, sauvegardes, mises à jour et surveillance",
-        "Les paiements commencent au début des travaux",
-        "Après {months} mensualités, le site est à vous ; continuez avec Care pour {care} / mois ou hébergez-le vous-même",
-        "Résiliable à tout moment avec un préavis de 30 jours, sans rien payer de plus"
-      ],
-      "note": "En cas de résiliation, l’accès au site et aux services réalisés prend fin. La garantie de remboursement partiel ne s’applique pas au paiement mensuel.",
-      "track": "Après {months} mensualités, le site est à vous",
-      "badge": "Sans paiement initial"
     },
     "custom": {
       "title": "Besoin d’une boutique en ligne ou d’un projet plus important ?",
@@ -647,9 +631,9 @@
         "eyebrow": "Calcul simple",
         "title": "Est-ce rentable ?",
         "label": "Combien vous rapporte un client, en moyenne ?",
-        "lead": "{name} ({monthly} / mois) est remboursé avec",
-        "result": "{n, plural, one {# client supplémentaire} other {# clients supplémentaires}} par mois.",
-        "rest": "Tout le reste est du bénéfice.",
+        "lead": "{name} ({price}, en une fois) est remboursé avec",
+        "result": "{n, plural, one {# client supplémentaire} other {# clients supplémentaires}}.",
+        "rest": "Chaque client suivant est du bénéfice, tant que le site tourne.",
         "note": "Un exemple, pas une garantie."
       },
       "doubtsTitle": "Doutes fréquents",
@@ -664,7 +648,7 @@
         },
         {
           "q": "« C’est cher. »",
-          "a": "{monthly} par mois - souvent moins qu’un seul mois de publicité."
+          "a": "Payez en 3 fois {part}, sans intérêts. Le site travaille ensuite pour vous pendant des années."
         }
       ],
       "closing1": "Nous ne promettons pas de miracles.",
@@ -1445,9 +1429,9 @@
       "eyebrow": "Tarifs",
       "title1": "Des Prix",
       "title2": "Clairs",
-      "subtitle": "Deux forfaits : payez en une fois ou au mois sur 12 mois. Après le dernier paiement, le site est à vous.",
+      "subtitle": "Deux forfaits : payez en une fois ou en 3 versements égaux sans intérêts. Le site est à vous dès le lancement.",
       "all": "Voir tous les tarifs",
-      "popular": "Paiement mensuel"
+      "popular": "3 fois sans intérêts"
     }
   }
 }

@@ -7,7 +7,7 @@ import { Link, usePathname } from "../i18n/routing";
 import { useTranslations } from "next-intl";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { READY_VERTICALS } from "../data/verticals";
-import { formatUsd, packageByKey } from "../data/pricing";
+import { formatUsd, packageByKey, priceParams } from "../data/pricing";
 import { CONTACT_HREF, INDUSTRIES_AFTER, NAV_LINKS, type NavKey } from "../data/navigation";
 
 const BrandIcon = () => (
@@ -105,7 +105,7 @@ function IndustriesMenu({ active, open, setOpen }: { active: boolean; open: bool
   const tv = useTranslations("Verticals");
   const th = useTranslations("Home");
   const tp = useTranslations("Pricing");
-  const launchMonthly = packageByKey("launch").monthly;
+  const launch = packageByKey("launch");
   const rootRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
 
@@ -201,7 +201,7 @@ function IndustriesMenu({ active, open, setOpen }: { active: boolean; open: bool
                 </div>
 
                 <Link
-                  href="/pricing#monthly"
+                  href="/pricing#packages"
                   onClick={() => setOpen(false)}
                   className="group relative flex flex-col justify-between border-l border-white/10 bg-gradient-to-b from-primary/15 to-transparent p-6 transition-colors hover:from-primary/25"
                 >
@@ -211,9 +211,9 @@ function IndustriesMenu({ active, open, setOpen }: { active: boolean; open: bool
                     </span>
                     <div className="mt-4 font-heading text-sm font-semibold text-neutral-200">{tp("packages.launch.name")}</div>
                     <div className="mt-2 flex items-baseline gap-1.5 font-logo text-3xl tracking-tighter text-neutral-50">
-                      {formatUsd(launchMonthly)}
-                      <span className="font-mono text-xs tracking-normal text-neutral-500 whitespace-nowrap">{tp("ui.perMonth")}</span>
+                      {formatUsd(launch.price)}
                     </div>
+                    <div className="mt-2 font-mono text-xs text-neutral-300">{tp("ui.orInstallments", priceParams())}</div>
                   </div>
                   <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary group-hover:text-white transition-colors">
                     {tp("ui.getStarted")}

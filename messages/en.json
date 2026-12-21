@@ -38,7 +38,7 @@
     "targetValue": "Hosting, updates and care",
     "getAQuote": "Get a Free Quote",
     "initializeDeployment": "See Our Work →",
-    "pricingNote": "From {launch} · or {monthly} / month",
+    "pricingNote": "From {launch} · or {parts} × {part}, 0% interest",
     "circuitHint": "Pick your industry",
     "sectors": {
       "homeServices": "Trades",
@@ -123,7 +123,7 @@
         ]
       }
     ],
-    "orMonthly": "or {monthly} / month",
+    "orInstallments": "or {parts} × {part}, 0% interest",
     "fromMonthly": "from {price} / month",
     "details": "Details",
     "more": "Also: logo, translation, online payments",
@@ -145,7 +145,7 @@
     "title1": "Frequently Asked",
     "title2": "Questions",
     "q1": "How much does a new website cost?",
-    "a1": "The Launch package is {launch} and Business is {business}, or pay monthly from {monthly} for {months} months with the Care plan included. Every project gets a fixed quote within 24 hours of a free consultation; see the Pricing page for every package and add-on.",
+    "a1": "The Launch package is {launch} and Business is {business}. You can pay in {parts} equal parts with 0% interest, from {part} each. Every project gets a fixed quote within 24 hours of a free consultation; see the Pricing page for every package and add-on.",
     "q2": "Do you offer monthly maintenance?",
     "a2": "Yes. Care plans start at {care} a month and cover hosting, SSL, daily backups, security updates and 24/7 monitoring. Care+ adds monthly edits, a report and Google Business updates. Pay yearly and get 2 months free; cancel any time with 30 days' notice.",
     "q3": "How long does it take to build a website?",
@@ -249,8 +249,7 @@
       "The launch date moves accordingly when a delay is caused on your side - for example late content, materials, feedback, approvals or payments - or by changes to the agreed scope.",
       "Partial refund: if you are not satisfied with the design concept after two rounds of revisions, you may end the project before development starts. We then refund 50% of your deposit; the rest covers the design work already done. Once development has started, the deposit is no longer refundable.",
       "Texts: packages include writing the main texts of the website, based on one questionnaire or call with you. You review and approve them before launch.",
-      "Monthly payment plan: instead of the 50/50 payment above, the Launch or Business package and the Care plan can be paid in 12 monthly instalments, starting when work begins. The partial refund guarantee does not apply to the monthly payment plan.",
-      "You may cancel the monthly payment plan at any time with 30 days’ notice and you owe nothing further. On cancellation, access to the website and to the services built for you ends. Once all instalments are paid, the website belongs to you and you may continue with a care plan or host it yourself.",
+      "Installments: instead of the 50/50 payment above, you can pay the project price in 3 equal parts with 0% interest: the first when work starts, the second on design approval and the last at launch or 30 days after design approval, whichever comes first. The first part counts as the deposit for the partial refund guarantee.",
       "Ownership: after full payment, the website, its design, its code and admin access belong to you.",
       "Care plans are billed in advance, monthly or yearly (yearly includes 2 months free), and can be cancelled with 30 days’ written notice. Unused hours do not roll over to the next month.",
       "If you cancel a yearly care plan early, we refund the amount paid in proportion to the full months remaining.",
@@ -336,7 +335,7 @@
   "Pricing": {
     "meta": {
       "title": "Pricing - Website Packages & Care Plans | BBGeorgiaTech",
-      "description": "Fixed-price websites from {launch}: two packages, pay once or monthly, care plans from {care} and an on-time guarantee."
+      "description": "Fixed-price websites from {launch}: two packages, pay once or in 3 parts with 0% interest, care plans from {care} and an on-time guarantee."
     },
     "ui": {
       "from": "from {price}",
@@ -346,14 +345,14 @@
       "included": "Included",
       "notIncluded": "Not included",
       "feature": "Feature",
-      "orMonthly": "or {monthly} / month × {months}",
+      "orInstallments": "or {parts} × {part}, 0% interest",
       "perMonth": "/ month"
     },
     "hero": {
       "eyebrow": "Pricing",
       "title1": "Clear",
       "title2": "Prices.",
-      "subtitle": "Fixed-price websites for small businesses. Pay once or monthly - no hidden fees, and you know the cost before we start.",
+      "subtitle": "Fixed-price websites for small businesses. Pay once or in 3 parts with 0% interest - no hidden fees, and you know the cost before we start.",
       "badges": [
         "Fixed price",
         "All prices in USD",
@@ -364,7 +363,7 @@
       "eyebrow": "Packages",
       "title1": "Website",
       "title2": "Packages",
-      "subtitle": "Two packages. Pay once, or monthly over 12 months - after the last payment the site is yours.",
+      "subtitle": "Two packages. Pay once, or in 3 equal parts with 0% interest. The site is yours from launch.",
       "launch": {
         "name": "Launch",
         "tagline": "A professional site that gets you found and gets you calls.",
@@ -524,7 +523,7 @@
           "text": "A 30-minute call about your business, goals and budget. You get a fixed quote within 24 hours."
         },
         {
-          "title": "50% deposit & design",
+          "title": "Deposit & design",
           "text": "We write the texts and design a concept, then refine it together with you."
         },
         {
@@ -532,12 +531,12 @@
           "text": "We build the site and you review it on a private preview link."
         },
         {
-          "title": "Launch & final 50%",
-          "text": "The remaining 50% is due at launch - or your monthly payments simply continue. Then your support period begins."
+          "title": "Launch & final payment",
+          "text": "The rest is due at launch, or the last part if you pay in installments. Then your support period begins."
         }
       ],
       "payTitle": "Payment",
-      "payText": "Pay once: 50% upfront, 50% at launch. Or pay monthly over {months} months. All prices are in US dollars.",
+      "payText": "Pay once: 50% upfront, 50% at launch. Or in {parts} equal parts with 0% interest: at the start, on design approval and at launch. All prices are in US dollars.",
       "provideTitle": "What you provide",
       "provide": [
         "Your logo and brand colours (or order a logo as an add-on)",
@@ -555,8 +554,8 @@
           "a": "The final price depends on the number of pages, languages and features. After a free consultation you get a fixed quote, and the price doesn't change unless the scope does."
         },
         {
-          "q": "Can I pay monthly instead of upfront?",
-          "a": "Yes. Launch is {monthly} a month and Business {businessMonthly} a month for {months} months, with the Care plan included. Cancel any time with 30 days’ notice and pay nothing more; access to the site then ends. After {months} payments the site is yours."
+          "q": "Can I pay in installments?",
+          "a": "Yes. Any package can be paid in {parts} equal parts with 0% interest: Launch is {parts} × {part}, Business {parts} × {businessPart}. The first part is due when work starts, the second on design approval and the last at launch or 30 days after design approval, whichever comes first."
         },
         {
           "q": "Do I own the website?",
@@ -564,7 +563,7 @@
         },
         {
           "q": "Do I need a care plan?",
-          "a": "Not when you pay upfront: without a plan we hand over the site and you host and maintain it yourself. Monthly payment plans include Care."
+          "a": "No. Without a plan we hand over the site and you host and maintain it yourself. A care plan is there if you'd rather not deal with it."
         },
         {
           "q": "Do I have to write the texts myself?",
@@ -585,21 +584,6 @@
       "title2": "package fits?",
       "text": "Tell us about your business. We'll recommend the right package and send a fixed quote within 24 hours.",
       "button": "Get a free consultation"
-    },
-    "monthly": {
-      "eyebrow": "Pay monthly",
-      "title1": "Pay Monthly,",
-      "title2": "Own It After 12",
-      "subtitle": "No large upfront payment: the package and the Care plan in one monthly price.",
-      "features": [
-        "Launch or Business, with the Care plan included: hosting, SSL, backups, updates and monitoring",
-        "Payments start when work begins",
-        "After {months} payments the site is yours; continue on Care for {care} / month or host it yourself",
-        "Cancel any time with 30 days’ notice and pay nothing more"
-      ],
-      "note": "If you cancel, access to the website and the services built for you ends. The partial-refund guarantee doesn’t apply to monthly payment.",
-      "track": "After {months} payments the site is yours",
-      "badge": "No upfront payment"
     },
     "custom": {
       "title": "Need an online shop or something bigger?",
@@ -647,9 +631,9 @@
         "eyebrow": "Simple math",
         "title": "Does it pay off?",
         "label": "How much does one client bring you, on average?",
-        "lead": "{name} ({monthly} / month) pays for itself with",
-        "result": "{n, plural, one {# extra client} other {# extra clients}} a month.",
-        "rest": "Everything above that is profit.",
+        "lead": "{name} ({price}, one-time) pays for itself with",
+        "result": "{n, plural, one {# extra client} other {# extra clients}}.",
+        "rest": "Every client after that is profit, for as long as the site runs.",
         "note": "An example, not a guarantee."
       },
       "doubtsTitle": "Common doubts",
@@ -664,7 +648,7 @@
         },
         {
           "q": "“It’s expensive.”",
-          "a": "{monthly} a month - often less than a single month of advertising."
+          "a": "Pay in 3 parts of {part}, 0% interest. The site then works for you for years."
         }
       ],
       "closing1": "We don’t promise miracles.",
@@ -1445,9 +1429,9 @@
       "eyebrow": "Pricing",
       "title1": "Clear",
       "title2": "Prices",
-      "subtitle": "Two packages: pay once, or monthly over 12 months. After the last payment, the site is yours.",
+      "subtitle": "Two packages: pay once, or in 3 equal parts with 0% interest. The site is yours from launch.",
       "all": "See all pricing",
-      "popular": "Pay monthly"
+      "popular": "0% installments"
     }
   }
 }

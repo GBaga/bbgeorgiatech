@@ -6,7 +6,7 @@ import { MonitorSmartphone, ShoppingCart, LifeBuoy, MapPin, ChevronRight } from 
 import { useTranslations } from "next-intl";
 import { Link } from "../i18n/routing";
 import { PricePattern } from "./marketing/CountUp";
-import { formatUsd, packageByKey, servicePrices } from "../data/pricing";
+import { priceParams, servicePrices } from "../data/pricing";
 
 type ServiceCopy = { title: string; desc: string; chips: string[] };
 
@@ -39,13 +39,12 @@ export function CoreCompetencies() {
 
   const tp = useTranslations("Pricing");
   const prices = servicePrices();
-  const launchMonthly = packageByKey("launch").monthly;
   const copy = t.raw("services") as ServiceCopy[];
   const from = tp("ui.from", { price: "§" });
 
   // Order and prices follow the packages: site, shop, Google, care.
   const services = [
-    { icon: MonitorSmartphone, href: "/pricing#packages", price: <PricePattern pattern={from} value={prices.website} />, extra: t("orMonthly", { monthly: formatUsd(launchMonthly) }) },
+    { icon: MonitorSmartphone, href: "/pricing#packages", price: <PricePattern pattern={from} value={prices.website} />, extra: t("orInstallments", priceParams()) },
     { icon: ShoppingCart, href: "/pricing#packages", price: <PricePattern pattern={from} value={prices.shop} /> },
     { icon: MapPin, href: "/pricing#add-ons", price: <PricePattern pattern={from} value={prices.google} /> },
     { icon: LifeBuoy, href: "/pricing#care", price: <PricePattern pattern={t("fromMonthly", { price: "§" })} value={prices.care} /> },
