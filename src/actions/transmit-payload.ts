@@ -17,7 +17,9 @@ function escapeHtml(unsafe: string) {
 const payloadSchema = z.object({
   identifier: z.string().trim().min(1).max(100),
   transmission: z.string().trim().min(1).max(255).email(),
-  payload: z.string().trim().min(1).max(5000),
+  // Required for a normal inquiry; optional for a listing check, which
+  // needs the business name instead (checked below).
+  payload: z.string().trim().max(5000).optional().default(""),
   businessName: z.string().trim().max(150).optional().default(""),
   mapsUrl: z
     .string()
@@ -108,6 +110,10 @@ export async function transmitPayloadAction(formData: FormData) {
     source,
   } = parsed.data;
 
+  if (source === "google-listing" ? !businessName : !payloadData) {
+    return { error: source === "google-listing" ? "ERR_LISTING_NAME" : "ERR_VALIDATION" };
+  }
+
   // A filled honeypot means a bot filled the form. Report success without
   // sending anything, so scripted submitters get no signal to adapt to.
   if (honeypot) {
@@ -155,12 +161,12 @@ export async function transmitPayloadAction(formData: FormData) {
       to: companyEmail,
       replyTo: returnVector,
       subject,
-      text: `You have received a new project inquiry from the website.\n\nSource: ${source}\nName / Company: ${targetEntity}\nEmail Address: ${returnVector}${extraText ? `\n${extraText}` : ""}\n\nProject Details:\n${payloadData}`,
+      text: `You have received a new project inquiry from the website.\n\nSource: ${source}\nName / Company: ${targetEntity}\nEmail Address: ${returnVector}${extraText ? `\n${extraText}` : ""}${payloadData ? `\n\nProject Details:\n${payloadData}` : ""}`,
       html: `<p>You have received a new project inquiry from the website.</p>
         <p><strong>Source:</strong> ${escapeHtml(source)}<br>
         <strong>Name / Company:</strong> ${safeTargetEntity}<br>
         <strong>Email Address:</strong> ${safeReturnVector}${extraHtml ? `<br>${extraHtml}` : ""}</p>
-        <p><strong>Project Details:</strong><br>${safePayloadHtml}</p>`,
+        ${payloadData ? `<p><strong>Project Details:</strong><br>${safePayloadHtml}</p>` : ""}`,
     });
 
     return { success: true };

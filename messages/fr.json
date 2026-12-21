@@ -16,7 +16,8 @@
     "heritage": "À Propos",
     "initiateProtocol": "Devis gratuit",
     "pricing": "Tarifs",
-    "contact": "Contact"
+    "contact": "Contact",
+    "googleBusiness": "Fiche Google Business"
   },
   "Footer": {
     "terms": "Conditions Générales",
@@ -198,7 +199,7 @@
     "h1": "Collecte des données",
     "p1": "BBGeorgiaTech s'engage à protéger votre vie privée. Nous collectons un minimum de données personnelles, strictement nécessaires pour fournir nos services. Les types de données que nous collectons incluent :",
     "li1Title": "Informations de contact :",
-    "li1Desc": "Nom, adresse e-mail et détails du projet soumis volontairement via notre formulaire de contact.",
+    "li1Desc": "Nom, adresse e-mail, détails du projet et, si vous les ajoutez, le nom de votre entreprise et le lien Google Maps, soumis volontairement via notre formulaire de contact.",
     "li2Title": "Données d'utilisation :",
     "li2Desc": "Données d'utilisation anonymisées collectées via Google Analytics et Vercel pour surveiller les performances du site web et l'interaction des utilisateurs.",
     "h2": "Comment nous utilisons vos données",
@@ -317,7 +318,10 @@
     "errMapsUrl": "Ce lien ne ressemble pas à un lien Google Maps. Ouvrez votre entreprise dans Google Maps, touchez Partager et copiez le lien.",
     "placeholderListing": "Quelque chose à savoir ? (ex. horaires erronés, aucun avis, accès propriétaire perdu)",
     "gdpr": "Nous utilisons ces informations uniquement pour vous répondre. Nous ne les partageons pas, ne vous ajoutons à aucune liste d'envoi et les supprimons sur demande.",
-    "gdprLink": "Politique de confidentialité"
+    "gdprLink": "Politique de confidentialité",
+    "btnListing": "Obtenir ma vérification",
+    "successListing": "C'est noté ! Votre rapport d'une page arrive sous 48 heures.",
+    "errListingName": "Merci d'indiquer le nom de votre entreprise."
   },
   "EmailReceipt": {
     "subject": "Message bien reçu : BBGeorgiaTech",
@@ -527,7 +531,8 @@
           "Spam et fausses fiches autour de vous signalés à Google",
           "Comparaison des positions 30 jours plus tard"
         ],
-        "note": "Réalisé sous 7 jours à partir de notre accès gestionnaire à une fiche validée. Une nouvelle fiche doit d’abord être validée par Google, ce qui peut prendre 1 à 3 semaines. Les photos viennent de vous ; une séance photo à Tbilissi est possible en option. Payable d’avance."
+        "note": "Réalisé sous 7 jours à partir de notre accès gestionnaire à une fiche validée. Une nouvelle fiche doit d’abord être validée par Google, ce qui peut prendre 1 à 3 semaines. Les photos viennent de vous ; une séance photo à Tbilissi est possible en option. Payable d’avance.",
+        "learnMore": "En savoir plus sur le Google Listing Fix"
       }
     },
     "guarantee": {
@@ -1462,6 +1467,142 @@
       "subtitle": "Deux forfaits : payez en une fois ou en 3 versements égaux sans intérêts. Le site est à vous dès le lancement.",
       "all": "Voir tous les tarifs",
       "popular": "3 fois sans intérêts"
+    }
+  },
+  "GoogleBusiness": {
+    "meta": {
+      "title": "Fiche Google Business Profile : mise en place et suivi | BBGeorgiaTech",
+      "description": "Votre fiche Google Business Profile bien configurée : Google Listing Fix à {fix} une fois, Google Care à {care} / mois. Vérification gratuite, rapport d'une page sous 48 heures."
+    },
+    "name": "Fiche Google Business",
+    "breadcrumb": "Services",
+    "hero": {
+      "title1": "Votre fiche Google,",
+      "title2": "bien configurée",
+      "subtitle": "La plupart des clients voient votre fiche Google avant votre site. Nous la nettoyons, la complétons et la gardons active, pour que ceux qui vous trouvent sur Google et Maps aient toutes les raisons d'appeler.",
+      "cta": "Vérification gratuite en 48 h",
+      "secondary": "Voir les tarifs"
+    },
+    "chips": [
+      "Google Maps",
+      "Avis",
+      "Photos",
+      "Horaires et catégories"
+    ],
+    "problems": {
+      "eyebrow": "Ça vous parle ?",
+      "title1": "Problèmes",
+      "title2": "Fréquents",
+      "items": [
+        {
+          "title": "Informations fausses ou manquantes",
+          "text": "Horaires périmés, mauvais numéro ou aucun lien vers le site. Le client appelle, personne ne répond, il passe au résultat suivant."
+        },
+        {
+          "title": "Avis sans réponse",
+          "text": "Peu d'avis, ou des avis restés sans réponse. Les gens les lisent avant de choisir, et le silence donne l'impression qu'il n'y a personne."
+        },
+        {
+          "title": "Difficile à trouver sur la carte",
+          "text": "Catégorie vague, services vides, aucune photo. Google a peu de raisons de vous montrer, alors les concurrents proches passent devant."
+        }
+      ]
+    },
+    "fix": {
+      "eyebrow": "Une fois",
+      "title": "Google Listing Fix",
+      "text": "Un nettoyage complet de votre fiche Google Business Profile. Payé une fois, d'avance. Déjà inclus dans les deux forfaits site.",
+      "oneTime": "une fois"
+    },
+    "care": {
+      "eyebrow": "Mensuel",
+      "title": "Google Care",
+      "text": "Pour les entreprises qui n'ont besoin que du suivi Google. Si nous hébergeons aussi votre site, Care+ inclut tout cela.",
+      "perMonth": "/ mois",
+      "items": [
+        "2 publications Google par mois",
+        "Demandes d'avis : un lien et un QR code pour vos clients",
+        "Réponses aux nouveaux avis sous 2 jours ouvrés",
+        "Suivi du classement sur la carte pour 3 mots-clés",
+        "Rapport mensuel : appels, demandes d'itinéraire, clics vers le site"
+      ],
+      "note": "Résiliable à tout moment ; la facturation s'arrête à la fin du mois.",
+      "carePlus": "Votre site aussi a besoin de suivi ? Voir Care+"
+    },
+    "steps": {
+      "eyebrow": "Comment ça marche",
+      "title1": "Quatre",
+      "title2": "Étapes",
+      "items": [
+        {
+          "title": "Envoyez votre fiche",
+          "text": "Le nom de votre entreprise et le lien Google Maps via le formulaire ci-dessous. Gratuit, sans engagement."
+        },
+        {
+          "title": "Rapport d'une page en 48 h",
+          "text": "Ce qui ne va pas, ce qui manque et quoi corriger en premier. Il vous reste, que vous travailliez avec nous ou non."
+        },
+        {
+          "title": "Corrigée en 7 jours",
+          "text": "Vous nous ajoutez comme gestionnaires. Vous restez propriétaire et nous ne demandons jamais votre mot de passe."
+        },
+        {
+          "title": "Bilan après 30 jours",
+          "text": "Nous comparons votre classement sur la carte avec le premier jour, pour que vous voyiez ce qui a changé."
+        }
+      ]
+    },
+    "promise": {
+      "eyebrow": "Notre promesse honnête",
+      "title1": "Ce que nous",
+      "title2": "Promettons",
+      "do": "Nous promettons",
+      "dont": "Jamais",
+      "doItems": [
+        "Une fiche complète et exacte, conforme aux règles de Google",
+        "Tout reste à votre nom ; vous pouvez nous retirer à tout moment",
+        "Des rapports clairs : ce que nous avons fait et ce qui a changé"
+      ],
+      "dontItems": [
+        "Promettre la première place : personne ne le peut, c'est Google qui classe",
+        "Rédiger ou acheter de faux avis",
+        "Bourrer le nom de l'entreprise de mots-clés, ce qui peut faire suspendre une fiche"
+      ]
+    },
+    "faq": [
+      {
+        "q": "Quand verrai-je des résultats ?",
+        "a": "En général, les premiers changements apparaissent en 1 à 3 mois, et des résultats nets en 3 à 6 mois. Cela dépend de votre zone, de vos concurrents et du nombre d'avis que vous recueillez."
+      },
+      {
+        "q": "Pouvez-vous garantir le top 3 sur la carte ?",
+        "a": "Non, et méfiez-vous de ceux qui le font. Google classe selon la distance, la pertinence et la notoriété, et personne ne maîtrise la distance. Nous faisons en sorte que tout ce qui dépend de vous soit bien fait."
+      },
+      {
+        "q": "Dois-je vous donner mon mot de passe ?",
+        "a": "Non. Vous nous ajoutez comme gestionnaire de votre fiche Google Business Profile. Vous restez propriétaire et pouvez nous retirer à tout moment."
+      },
+      {
+        "q": "Et si je n'ai pas encore de fiche, ou qu'elle n'est pas validée ?",
+        "a": "Nous la créons avec vous. La validation par Google peut prendre 1 à 3 semaines ; nos 7 jours commencent quand nous avons l'accès gestionnaire à une fiche validée."
+      },
+      {
+        "q": "Ai-je besoin d'un site web ?",
+        "a": "Non. Le Fix et Google Care fonctionnent sans site. Un site aide, bien sûr, et nos deux forfaits incluent déjà le Google Listing Fix."
+      },
+      {
+        "q": "La vérification est-elle vraiment gratuite ?",
+        "a": "Oui. Vous recevez un rapport d'une page sous 48 heures, sans obligation d'achat."
+      }
+    ],
+    "faqTitle1": "Questions",
+    "faqTitle2": "Fréquentes",
+    "form": {
+      "eyebrow": "Vérification gratuite",
+      "title1": "Vérification",
+      "title2": "Gratuite",
+      "desc": "Envoyez-nous le nom de votre entreprise et le lien Google Maps. Sous 48 heures, vous recevez un rapport d'une page : ce qui ne va pas, ce qui manque et quoi corriger en premier.",
+      "desc2": "Gratuit. Sans engagement. Le rapport vous reste."
     }
   }
 }

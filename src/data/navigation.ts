@@ -16,6 +16,9 @@ export const INDUSTRIES_AFTER: NavKey = "competencies";
 
 export const CONTACT_HREF = "/#contact";
 
+// Service page for the Google Business Profile offer (Fix + Google Care).
+export const GOOGLE_BUSINESS_HREF = "/google-business";
+
 export const LEGAL_LINKS: { key: "terms" | "privacy" | "cookie"; href: string }[] = [
   { key: "terms", href: "/terms-and-conditions" },
   { key: "privacy", href: "/privacy-policy" },

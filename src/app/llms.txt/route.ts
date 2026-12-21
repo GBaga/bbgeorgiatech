@@ -1,5 +1,5 @@
 import en from "../../../messages/en.json";
-import { ADDONS, CARE_PLANS, CUSTOM_FROM, HOURLY, INSTALLMENTS, PACKAGES, formatUsd, installment } from "../../data/pricing";
+import { ADDONS, CARE_PLANS, CUSTOM_FROM, GOOGLE_CARE, GOOGLE_FIX, HOURLY, INSTALLMENTS, PACKAGES, formatUsd, installment } from "../../data/pricing";
 import { PROJECTS, READY_VERTICALS } from "../../data/verticals";
 
 // /llms.txt - a plain-Markdown summary for AI assistants. Generated from the
@@ -11,6 +11,7 @@ const BASE = "https://bbgeorgiatech.com/en";
 
 export function GET() {
   const p = en.Pricing;
+  const g = en.GoogleBusiness;
   const v = en.Verticals as unknown as Record<string, { name: string; hero: { subtitle: string } }>;
 
   const lines = [
@@ -43,6 +44,15 @@ export function GET() {
     "",
     ...p.care.terms.map((t) => `- ${t}`),
     "",
+    "### Google Business Profile",
+    "",
+    `Full details: [${g.name}](${BASE}/google-business)`,
+    "",
+    `- **${g.fix.title}** - ${formatUsd(GOOGLE_FIX)} one-time. ${g.fix.text} Includes: ${p.addons.googleFixInfo.items.join("; ")}.`,
+    `- **${g.care.title}** - ${formatUsd(GOOGLE_CARE)} / month. ${g.care.text} Includes: ${g.care.items.join("; ")}. ${g.care.note}`,
+    `- Free listing check: send your business name and Google Maps link, get a 1-page report within 48 hours.`,
+    `- ${g.faq[0].a}`,
+    "",
     "### Add-ons",
     "",
     ...ADDONS.map((a) => `- ${p.addons.items[a.key as keyof typeof p.addons.items]}: ${a.unit === "from" ? "from " : ""}${formatUsd(a.price)}${a.unit === "perPage" ? " / page" : ""}`),
@@ -65,6 +75,7 @@ export function GET() {
     "## Contact",
     "",
     `- [Contact form / free consultation](${BASE}#contact) - fixed quote within 24 hours`,
+    `- [Free Google listing check](${BASE}/google-business#check) - 1-page report within 48 hours`,
     "- Email: bbgeorgiatech@gmail.com",
     "",
     "## Legal",

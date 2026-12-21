@@ -383,6 +383,10 @@ export default async function PricingPage({ params }: Props) {
                             ))}
                           </ul>
                           <p className="mt-2 text-neutral-500">{t("addons.googleFixInfo.note")}</p>
+                          <Link href="/google-business" className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-primary hover:text-white transition-colors">
+                            {t("addons.googleFixInfo.learnMore")}
+                            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </Link>
                         </div>
                       </details>
                     )}

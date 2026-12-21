@@ -16,7 +16,8 @@
     "heritage": "About Us",
     "initiateProtocol": "Get a Free Quote",
     "pricing": "Pricing",
-    "contact": "Contact"
+    "contact": "Contact",
+    "googleBusiness": "Google Business Profile"
   },
   "Footer": {
     "terms": "Terms & Conditions",
@@ -198,7 +199,7 @@
     "h1": "Data Collection",
     "p1": "BBGeorgiaTech is committed to safeguarding your privacy. We collect minimal personal data strictly necessary for providing our services. The types of data we collect include:",
     "li1Title": "Contact Information:",
-    "li1Desc": "Name, email address, and project details voluntarily submitted via our contact form.",
+    "li1Desc": "Name, email address, project details and, if you add them, your business name and Google Maps link, voluntarily submitted via our contact form.",
     "li2Title": "Usage Data:",
     "li2Desc": "Anonymized usage data collected via Google Analytics and Vercel to monitor website performance and user interaction.",
     "h2": "How We Use Your Data",
@@ -317,7 +318,10 @@
     "errMapsUrl": "That doesn't look like a Google Maps link. Open your business in Google Maps, tap Share and copy the link.",
     "placeholderListing": "Anything we should know? (e.g. wrong hours, no reviews, can't find the owner login)",
     "gdpr": "We use these details only to reply to you. We don't share them or add you to a mailing list, and we delete them on request.",
-    "gdprLink": "Privacy Policy"
+    "gdprLink": "Privacy Policy",
+    "btnListing": "Get my free check",
+    "successListing": "Got it! Your 1-page report will arrive within 48 hours.",
+    "errListingName": "Please add your business name."
   },
   "EmailReceipt": {
     "subject": "We've received your message: BBGeorgiaTech",
@@ -527,7 +531,8 @@
           "Spam and fake listings around you reported to Google",
           "Ranking comparison 30 days later"
         ],
-        "note": "Done within 7 days from when we get manager access to a verified profile. A new profile first needs Google's verification, which can take 1-3 weeks. Photos come from you; a photo shoot in Tbilisi is available as an extra. Paid upfront."
+        "note": "Done within 7 days from when we get manager access to a verified profile. A new profile first needs Google's verification, which can take 1-3 weeks. Photos come from you; a photo shoot in Tbilisi is available as an extra. Paid upfront.",
+        "learnMore": "More about the Google Listing Fix"
       }
     },
     "guarantee": {
@@ -1462,6 +1467,142 @@
       "subtitle": "Two packages: pay once, or in 3 equal parts with 0% interest. The site is yours from launch.",
       "all": "See all pricing",
       "popular": "0% installments"
+    }
+  },
+  "GoogleBusiness": {
+    "meta": {
+      "title": "Google Business Profile Setup & Care | BBGeorgiaTech",
+      "description": "Your Google Business Profile set up right: Google Listing Fix for {fix} one-time, Google Care for {care} / month. Free listing check, 1-page report within 48 hours."
+    },
+    "name": "Google Business Profile",
+    "breadcrumb": "Services",
+    "hero": {
+      "title1": "Your Google listing,",
+      "title2": "set up right",
+      "subtitle": "Most customers see your Google profile before your website. We clean it up, fill it in and keep it active, so people who find you on Google and Maps have every reason to call.",
+      "cta": "Free check in 48 hours",
+      "secondary": "See prices"
+    },
+    "chips": [
+      "Google Maps",
+      "Reviews",
+      "Photos",
+      "Hours & categories"
+    ],
+    "problems": {
+      "eyebrow": "Sound familiar?",
+      "title1": "Common",
+      "title2": "Problems",
+      "items": [
+        {
+          "title": "Wrong or missing details",
+          "text": "Old hours, a wrong phone number or no website link. Customers call, nobody answers, and they go to the next result."
+        },
+        {
+          "title": "Reviews left unanswered",
+          "text": "Few reviews, or reviews nobody replied to. People read them before they choose, and silence looks like nobody's there."
+        },
+        {
+          "title": "Hard to find on the map",
+          "text": "A vague category, empty services and no photos. Google has little to show you for, so nearby competitors appear first."
+        }
+      ]
+    },
+    "fix": {
+      "eyebrow": "One-time",
+      "title": "Google Listing Fix",
+      "text": "A full clean-up of your Google Business Profile. Paid once, upfront. Already included in both website packages.",
+      "oneTime": "one-time"
+    },
+    "care": {
+      "eyebrow": "Monthly",
+      "title": "Google Care",
+      "text": "For businesses that only need Google looked after. If we also host your site, Care+ includes all of this.",
+      "perMonth": "/ month",
+      "items": [
+        "2 Google posts a month",
+        "Review requests: a link and QR code for your customers",
+        "Replies to new reviews within 2 business days",
+        "Map ranking scan for 3 keywords",
+        "Monthly report: calls, direction requests, website clicks"
+      ],
+      "note": "Cancel anytime; billing stops at the end of the month.",
+      "carePlus": "Need your website looked after too? See Care+"
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title1": "Four",
+      "title2": "Steps",
+      "items": [
+        {
+          "title": "Send your listing",
+          "text": "Your business name and Google Maps link through the form below. Free, no commitment."
+        },
+        {
+          "title": "1-page report in 48 hours",
+          "text": "What's wrong, what's missing and what to fix first. Yours to keep, whether you work with us or not."
+        },
+        {
+          "title": "We fix it in 7 days",
+          "text": "You add us as managers. You stay the owner, and we never ask for your password."
+        },
+        {
+          "title": "Check after 30 days",
+          "text": "We compare your map ranking with day one, so you see what changed."
+        }
+      ]
+    },
+    "promise": {
+      "eyebrow": "Our honest promise",
+      "title1": "What we",
+      "title2": "Promise",
+      "do": "We promise",
+      "dont": "We never",
+      "doItems": [
+        "A complete, accurate profile that follows Google's rules",
+        "Everything stays in your name; you can remove us at any time",
+        "Clear reports: what we did and what changed"
+      ],
+      "dontItems": [
+        "Promise first place: nobody can, Google decides the ranking",
+        "Write fake reviews or pay for them",
+        "Stuff keywords into your business name, which can get a profile suspended"
+      ]
+    },
+    "faq": [
+      {
+        "q": "How soon will I see results?",
+        "a": "Usually the first changes show within 1-3 months, and noticeable results within 3-6 months. It depends on your area, your competitors and how many reviews you collect."
+      },
+      {
+        "q": "Can you guarantee a top-3 spot on the map?",
+        "a": "No, and be careful with anyone who does. Google ranks by distance, relevance and prominence, and distance is out of anyone's hands. We make sure everything that is in your hands is done right."
+      },
+      {
+        "q": "Do I have to give you my password?",
+        "a": "No. You add us as a manager in your Google Business Profile. You stay the owner and can remove us at any time."
+      },
+      {
+        "q": "What if I don't have a profile yet, or it isn't verified?",
+        "a": "We create it with you. Google's verification can take 1-3 weeks; our 7 days start once we have manager access to a verified profile."
+      },
+      {
+        "q": "Do I need a website?",
+        "a": "No. The Fix and Google Care work without one. A website does help, and both of our website packages already include the Google Listing Fix."
+      },
+      {
+        "q": "Is the check really free?",
+        "a": "Yes. You get a 1-page report within 48 hours, with no obligation to buy anything."
+      }
+    ],
+    "faqTitle1": "Frequently Asked",
+    "faqTitle2": "Questions",
+    "form": {
+      "eyebrow": "Free check",
+      "title1": "Free Listing",
+      "title2": "Check",
+      "desc": "Send us your business name and Google Maps link. Within 48 hours you get a 1-page report: what's wrong, what's missing and what to fix first.",
+      "desc2": "Free. No commitment. Yours to keep."
     }
   }
 }

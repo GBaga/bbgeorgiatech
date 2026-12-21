@@ -46,7 +46,7 @@ export function CoreCompetencies() {
   const services = [
     { icon: MonitorSmartphone, href: "/pricing#packages", price: <PricePattern pattern={from} value={prices.website} />, extra: t("orInstallments", priceParams()) },
     { icon: ShoppingCart, href: "/pricing#packages", price: <PricePattern pattern={from} value={prices.shop} /> },
-    { icon: MapPin, href: "/pricing#add-ons", price: <PricePattern pattern={from} value={prices.google} /> },
+    { icon: MapPin, href: "/google-business", price: <PricePattern pattern={from} value={prices.google} /> },
     { icon: LifeBuoy, href: "/pricing#care", price: <PricePattern pattern={t("fromMonthly", { price: "§" })} value={prices.care} /> },
   ].map((s, i) => ({ ...s, ...copy[i] }));
 

@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "../i18n/routing";
 import { READY_VERTICALS } from "../data/verticals";
-import { CONTACT_HREF, LEGAL_LINKS, NAV_LINKS } from "../data/navigation";
+import { CONTACT_HREF, GOOGLE_BUSINESS_HREF, LEGAL_LINKS, NAV_LINKS } from "../data/navigation";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" stroke="none">
@@ -35,6 +35,7 @@ export function Footer() {
   // Same pages, labels and order as the header, plus contact.
   const links = [
     ...NAV_LINKS.map((l) => ({ label: tn(l.key), href: l.href })),
+    { label: tn("googleBusiness"), href: GOOGLE_BUSINESS_HREF },
     { label: tn("contact"), href: CONTACT_HREF },
   ];
 
