@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Terminal, Lock, ArrowRight, ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
 import { transmitPayloadAction } from "../actions/transmit-payload";
 import { useTranslations } from "next-intl";
 import { Link } from "../i18n/routing";
+import type { FormSource } from "@/lib/contact-form";
 
 const ERROR_MESSAGE_KEYS: Record<string, string> = {
   ERR_MISSING_PARAMETERS: "errValidation",
@@ -13,17 +14,34 @@ const ERROR_MESSAGE_KEYS: Record<string, string> = {
   ERR_RATE_LIMITED: "errRateLimited",
   ERR_SMTP_OFFLINE: "errSmtpOffline",
   ERR_TRANSMISSION_FAILED: "errTransmissionFailed",
+  ERR_MAPS_URL: "errMapsUrl",
 };
 
-export function ContactProtocol() {
+const INPUT_CLASS =
+  "w-full bg-transparent border border-white/10 px-5 py-5 text-neutral-50 focus:outline-none focus:border-primary transition-colors font-mono text-sm placeholder:text-neutral-600 disabled:cursor-not-allowed aria-[invalid=true]:border-red-500/60";
+const LABEL_CLASS =
+  "absolute -top-3 left-4 bg-background-deep px-2 text-[10px] font-mono text-neutral-400 group-focus-within:text-primary transition-colors tracking-widest z-10";
+
+type Props = {
+  // "google-listing" shows the listing fields up front and tags the email
+  // "[Google Listing Check]"; the default contact form tucks them away.
+  source?: FormSource;
+};
+
+export function ContactProtocol({ source = "contact" }: Props) {
   const t = useTranslations("ContactProtocol");
   const [status, setStatus] = useState<"idle" | "transmitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [mapsInvalid, setMapsInvalid] = useState(false);
+  const listingRef = useRef<HTMLDetailsElement>(null);
+  const mapsRef = useRef<HTMLInputElement>(null);
+  const isListing = source === "google-listing";
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("transmitting");
     setErrorMessage("");
+    setMapsInvalid(false);
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -32,11 +50,61 @@ export function ContactProtocol() {
     if (result.error) {
       setStatus("error");
       setErrorMessage(t(ERROR_MESSAGE_KEYS[result.error] ?? "errTransmissionFailed"));
+      if (result.error === "ERR_MAPS_URL") {
+        setMapsInvalid(true);
+        if (listingRef.current) listingRef.current.open = true;
+        // Wait for the fieldset to re-enable before moving focus.
+        requestAnimationFrame(() => mapsRef.current?.focus());
+      }
     } else {
       setStatus("success");
       form.reset();
     }
   }
+  const listingFields = (
+    <>
+      <div className="group relative">
+        <label htmlFor="businessName" className={LABEL_CLASS}>
+          {isListing && "[03] "}BUSINESS_NAME <span className="normal-case tracking-normal text-neutral-500">({t("optional")})</span>
+        </label>
+        <input
+          type="text"
+          id="businessName"
+          name="businessName"
+          maxLength={150}
+          autoComplete="organization"
+          className={INPUT_CLASS}
+          placeholder={t("placeholderBusiness")}
+        />
+        <div className="absolute top-0 left-0 w-[2px] h-0 bg-primary transition-all duration-300 group-focus-within:h-full" />
+      </div>
+
+      <div className="group relative">
+        <label htmlFor="mapsUrl" className={LABEL_CLASS}>
+          {isListing && "[04] "}GOOGLE_MAPS_LINK <span className="normal-case tracking-normal text-neutral-500">({t("optional")})</span>
+        </label>
+        <input
+          ref={mapsRef}
+          type="text"
+          inputMode="url"
+          id="mapsUrl"
+          name="mapsUrl"
+          maxLength={500}
+          autoComplete="url"
+          spellCheck={false}
+          aria-invalid={mapsInvalid}
+          aria-describedby="mapsUrl-hint"
+          className={INPUT_CLASS}
+          placeholder="https://maps.app.goo.gl/..."
+        />
+        <div className="absolute top-0 left-0 w-[2px] h-0 bg-primary transition-all duration-300 group-focus-within:h-full" />
+        <p id="mapsUrl-hint" className={`mt-2 font-mono text-[11px] leading-relaxed ${mapsInvalid ? "text-red-400" : "text-neutral-500"}`}>
+          {mapsInvalid ? t("errMapsUrl") : t("mapsHint")}
+        </p>
+      </div>
+    </>
+  );
+
   return (
     <section className="relative py-32 px-6 bg-background-deep overflow-hidden border-t border-white/5">
       {/* Background elements */}
@@ -150,6 +218,7 @@ export function ContactProtocol() {
                   <label htmlFor="website">Leave this field empty</label>
                   <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
                 </div>
+                <input type="hidden" name="source" value={source} />
 
                 <div className="group relative">
                   <label htmlFor="identifier" className="absolute -top-3 left-4 bg-background-deep px-2 text-[10px] font-mono text-neutral-400 group-focus-within:text-primary transition-colors tracking-widest z-10">
@@ -183,9 +252,21 @@ export function ContactProtocol() {
                   <div className="absolute top-0 left-0 w-[2px] h-0 bg-primary transition-all duration-300 group-focus-within:h-full" />
                 </div>
 
+                {isListing ? (
+                  listingFields
+                ) : (
+                  <details ref={listingRef} className="group/listing border border-white/10 open:pb-6">
+                    <summary className="cursor-pointer list-none px-5 py-4 font-mono text-xs text-neutral-400 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary flex items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                      <span>{t("mapsToggle")}</span>
+                      <span aria-hidden="true" className="text-primary transition-transform group-open/listing:rotate-45">+</span>
+                    </summary>
+                    <div className="px-5 pt-6 space-y-8">{listingFields}</div>
+                  </details>
+                )}
+
                 <div className="group relative">
                   <label htmlFor="payload" className="absolute -top-3 left-4 bg-background-deep px-2 text-[10px] font-mono text-neutral-400 group-focus-within:text-primary transition-colors tracking-widest z-10">
-                    [03] YOUR_PROJECT
+                    [{isListing ? "05" : "03"}] {isListing ? "ANYTHING_ELSE" : "YOUR_PROJECT"}
                   </label>
                   <textarea
                     id="payload"
@@ -194,14 +275,14 @@ export function ContactProtocol() {
                     maxLength={5000}
                     rows={5}
                     className="w-full bg-transparent border border-white/10 px-5 py-5 text-neutral-50 focus:outline-none focus:border-primary transition-colors font-mono text-sm resize-none placeholder:text-neutral-600 leading-relaxed disabled:cursor-not-allowed"
-                    placeholder={t("placeholder3")}
+                    placeholder={t(isListing ? "placeholderListing" : "placeholder3")}
                   ></textarea>
                   <div className="absolute top-0 left-0 w-[2px] h-0 bg-primary transition-all duration-300 group-focus-within:h-full" />
                 </div>
               </fieldset>
 
               {status === "error" && errorMessage && (
-                <div className="p-4 border border-red-500/20 bg-red-500/5 text-red-400 font-mono text-xs flex items-start gap-3">
+                <div role="alert" className="p-4 border border-red-500/20 bg-red-500/5 text-red-400 font-mono text-xs flex items-start gap-3">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <p>{t("errorPrefix")} {errorMessage}</p>
                 </div>
@@ -242,6 +323,13 @@ export function ContactProtocol() {
                 {status === "success" && <CheckCircle2 className="relative z-10 w-5 h-5 text-green-500" />}
                 {status === "error" && <AlertCircle className="relative z-10 w-5 h-5 text-red-500" />}
               </button>
+
+              <p className="font-mono text-[11px] leading-relaxed text-neutral-500">
+                {t("gdpr")}{" "}
+                <Link href="/privacy-policy" className="text-neutral-400 underline underline-offset-2 hover:text-primary">
+                  {t("gdprLink")}
+                </Link>
+              </p>
             </form>
           </div>
         </motion.div>

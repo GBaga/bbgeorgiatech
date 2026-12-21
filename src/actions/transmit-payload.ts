@@ -3,6 +3,7 @@
 import nodemailer from "nodemailer";
 import { z } from "zod";
 import { headers } from "next/headers";
+import { FORM_SOURCES, isGoogleMapsUrl, normalizeMapsUrl } from "@/lib/contact-form";
 
 function escapeHtml(unsafe: string) {
   return unsafe
@@ -17,6 +18,16 @@ const payloadSchema = z.object({
   identifier: z.string().trim().min(1).max(100),
   transmission: z.string().trim().min(1).max(255).email(),
   payload: z.string().trim().min(1).max(5000),
+  businessName: z.string().trim().max(150).optional().default(""),
+  mapsUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .optional()
+    .default("")
+    .transform(normalizeMapsUrl)
+    .refine((v) => v === "" || isGoogleMapsUrl(v), { message: "ERR_MAPS_URL" }),
+  source: z.enum(FORM_SOURCES).catch("contact"),
   // Honeypot: real visitors never see or fill this field. Any value means a bot.
   website: z.string().max(0).optional().default(""),
 });
@@ -76,14 +87,26 @@ export async function transmitPayloadAction(formData: FormData) {
     identifier: formData.get("identifier"),
     transmission: formData.get("transmission"),
     payload: formData.get("payload"),
-    website: formData.get("website"),
+    website: formData.get("website") ?? undefined,
+    businessName: formData.get("businessName") ?? undefined,
+    mapsUrl: formData.get("mapsUrl") ?? undefined,
+    source: formData.get("source") ?? undefined,
   });
 
   if (!parsed.success) {
-    return { error: "ERR_VALIDATION" };
+    const mapsOnly = parsed.error.issues.every((i) => i.path[0] === "mapsUrl");
+    return { error: mapsOnly ? "ERR_MAPS_URL" : "ERR_VALIDATION" };
   }
 
-  const { identifier: targetEntity, transmission: returnVector, payload: payloadData, website: honeypot } = parsed.data;
+  const {
+    identifier: targetEntity,
+    transmission: returnVector,
+    payload: payloadData,
+    website: honeypot,
+    businessName,
+    mapsUrl,
+    source,
+  } = parsed.data;
 
   // A filled honeypot means a bot filled the form. Report success without
   // sending anything, so scripted submitters get no signal to adapt to.
@@ -102,6 +125,26 @@ export async function transmitPayloadAction(formData: FormData) {
   const safeTargetEntity = escapeHtml(targetEntity);
   const safeReturnVector = escapeHtml(returnVector);
   const safePayloadHtml = escapeHtml(payloadData).replace(/\n/g, "<br>");
+  const isListingCheck = source === "google-listing";
+  const subjectName = businessName || targetEntity;
+  const subject = isListingCheck
+    ? `[Google Listing Check] ${subjectName}`
+    : `New Project Inquiry: ${subjectName}`;
+
+  const extraText = [
+    businessName && `Business: ${businessName}`,
+    mapsUrl && `Google Maps: ${mapsUrl}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  // The maps URL is shown as text, never as a clickable href: it is
+  // visitor input and we only checked its host.
+  const extraHtml = [
+    businessName && `<strong>Business:</strong> ${escapeHtml(businessName)}`,
+    mapsUrl && `<strong>Google Maps:</strong> ${escapeHtml(mapsUrl)}`,
+  ]
+    .filter(Boolean)
+    .join("<br>");
 
   try {
     // Notify the company only. We deliberately do not send an auto-reply to
@@ -111,11 +154,12 @@ export async function transmitPayloadAction(formData: FormData) {
       from: `"BBGeorgiaTech Website" <${emailUser}>`,
       to: companyEmail,
       replyTo: returnVector,
-      subject: `New Project Inquiry: ${targetEntity}`,
-      text: `You have received a new project inquiry from the website.\n\nName / Company: ${targetEntity}\nEmail Address: ${returnVector}\n\nProject Details:\n${payloadData}`,
+      subject,
+      text: `You have received a new project inquiry from the website.\n\nSource: ${source}\nName / Company: ${targetEntity}\nEmail Address: ${returnVector}${extraText ? `\n${extraText}` : ""}\n\nProject Details:\n${payloadData}`,
       html: `<p>You have received a new project inquiry from the website.</p>
-        <p><strong>Name / Company:</strong> ${safeTargetEntity}<br>
-        <strong>Email Address:</strong> ${safeReturnVector}</p>
+        <p><strong>Source:</strong> ${escapeHtml(source)}<br>
+        <strong>Name / Company:</strong> ${safeTargetEntity}<br>
+        <strong>Email Address:</strong> ${safeReturnVector}${extraHtml ? `<br>${extraHtml}` : ""}</p>
         <p><strong>Project Details:</strong><br>${safePayloadHtml}</p>`,
     });
 
